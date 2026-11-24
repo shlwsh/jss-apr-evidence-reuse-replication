@@ -1,0 +1,128 @@
+{
+  "schema_version": "2.0",
+  "plan_id": "native_value_plan_v6",
+  "created_at": "2026-11-22T03:43:25Z",
+  "status": "pre_registered",
+  "purpose": "T13 独立工程盲测：在 6 个零暴露、已通过 T10 无补丁结构化基线核验且完成 P0 封存（RUN-20261122T015722Z-35beba）的 Django train 实例（各重复 2 次 = 12 独立配对）上，验证 v30 B5 相对匹配 v30 B4 的质量非劣、全成本下降、机制可审计归因与安全零回归，并在前 2 题 repeat_1 同步检验 B3_fixed_order 强对照可执行性与增量对比。",
+  "supersedes": "native_value_plan_v5",
+  "metric_catalog_ref": {
+    "path": "mypaper/experiments/catalog/metric_catalog.yaml",
+    "sha256": "32ca198293237c09be1eb98719432d99a02b392b244ad23cbfa60056f8a6487b"
+  },
+  "exposure_audit": {
+    "ledger_path": "mypaper/experiments/catalog/native_exposure_ledger_v4.json",
+    "ledger_sha256": "c55cea8262531d6dc96d572e0878723c734bfb7a11435bb27c34fe07e82a91ae",
+    "clean": true,
+    "rule": "证据树中存在该实例的 session_events.jsonl 即视为已暴露；P0 环境观测与无补丁结构化基线核验不构成暴露。"
+  },
+  "baseline_qualification_audit": {
+    "path": "docs-md/audit-evidence/t13_django_train_baseline_qualification_20261121.json",
+    "sha256": "b02e169d25e01fcfd4100ecaa38d58b848f0bdb6ad210d13c2955b99b2cfabe2",
+    "qualified_count": 6,
+    "excluded_before_enrollment": 5
+  },
+  "algorithm_binding": {
+    "b4_config": {
+      "path": "mypaper/configs/execution/native_b4_evidence_v30.yaml",
+      "sha256": "361b4db4eebde45a42791cd634cfe84bd875b7081aba34da352209983e4b0f8e"
+    },
+    "b5_config": {
+      "path": "mypaper/configs/execution/native_b5_features_v30.yaml",
+      "sha256": "e227bf1a0cdc263b10d0113bd5b63dcde5d0f6fa21d4c7302f1ba6c7a208939e",
+      "stagnation_control": "on"
+    },
+    "b3_fixed_order_config": {
+      "path": "mypaper/configs/execution/native_b3_fixed_order_v30.yaml",
+      "sha256": "72cf7e5e79238e30647c83ce572ce567d904960e2a3589ef50b83a7cacb13a04",
+      "routing_policy": "fixed_order"
+    },
+    "probe_stats": {
+      "path": "mypaper/configs/execution/references/b5_probe_stats_measured_v1.json",
+      "sha256": "b26226c6dd759f6d161837da6fbfaf7d471d7462470f135031fa2d73c276f3af"
+    },
+    "runner_source": {
+      "path": "mypaper/experiments/runner/native_execution.py",
+      "sha256": "7edc6a3694bfcf5df7679792a9902381f51544819aeed85634e0ecd839b6cfe8"
+    },
+    "router_source": {
+      "path": "mypaper/experiments/runner/native_router.py",
+      "sha256": "249c409b3df6ca54296d9ab60cc2f89da82327949166e51916b539f11e0005e1"
+    },
+    "structured_tests_source": {
+      "path": "mypaper/experiments/runner/structured_tests.py",
+      "sha256": "48b1651d8bdd1ea9cf7c3455cd21f6edb928afd458b5d7a2863534b53984564d"
+    },
+    "metrics_source": {
+      "path": "mypaper/experiments/runner/native_metrics.py",
+      "sha256": "fef0d905dc328d046462700532f18eb82c86e601de323fe156d8f8a301fa9c25"
+    }
+  },
+  "sample_plan": {
+    "split": "train_unexposed_disjoint_from_dev_holdout",
+    "layer": "D1",
+    "exposure": "unexposed_by_algorithm_development",
+    "task_ids": [
+      "django__django-12858",
+      "django__django-13297",
+      "django__django-13810",
+      "django__django-13837",
+      "django__django-14034",
+      "django__django-14493"
+    ],
+    "task_splits": {
+      "django__django-12858": "train",
+      "django__django-13297": "train",
+      "django__django-13810": "train",
+      "django__django-13837": "train",
+      "django__django-14034": "train",
+      "django__django-14493": "train"
+    },
+    "p0_evidence": {
+      "django__django-12858": "RUN-20261122T015722Z-35beba",
+      "django__django-13297": "RUN-20261122T015722Z-35beba",
+      "django__django-13810": "RUN-20261122T015722Z-35beba",
+      "django__django-13837": "RUN-20261122T015722Z-35beba",
+      "django__django-14034": "RUN-20261122T015722Z-35beba",
+      "django__django-14493": "RUN-20261122T015722Z-35beba"
+    },
+    "repetitions": 2,
+    "planned_pairs": 12,
+    "b3_fixed_order_check_tasks": [
+      "django__django-12858",
+      "django__django-13297"
+    ],
+    "min_n_for_primary": 30,
+    "no_substitution_rule": "失败与阻断配对原样保留并计入分母，不替换任务、不事后改阈值。"
+  },
+  "statistics": {
+    "method": "task_clustered_paired_bootstrap",
+    "cluster_key": "instance_id",
+    "resamples": 10000,
+    "seed": 20261122,
+    "confidence": 0.95,
+    "secondary_tests": [
+      "exact_sign_test",
+      "exact_permutation_test",
+      "mcnemar_exact",
+      "wilson_interval"
+    ]
+  },
+  "acceptance": {
+    "engineering_signal": {
+      "effectiveness_non_inferiority_margin": 0.05,
+      "minimum_cost_reduction": 0.1,
+      "minimum_improved_tasks": 3,
+      "minimum_attributed_model_call_omissions": 6,
+      "minimum_auditable_share_of_paired_model_call_reduction": 0.25,
+      "require_omission_evidence_binding": true,
+      "require_zero_regression_and_missing": true,
+      "require_ci_lower_bound_above_zero": false
+    },
+    "primary_claim": {
+      "minimum_cost_reduction": 0.05,
+      "require_ci_lower_bound_above_zero": true,
+      "min_n_for_primary": 30,
+      "minimum_auditable_share_of_paired_model_call_reduction": 0.25
+    }
+  }
+}

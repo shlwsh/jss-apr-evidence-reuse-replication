@@ -1,0 +1,86 @@
+# 成本感知路由策略（CAR）
+#
+# 判定规则在评测前冻结。改动本文件即视为重新冻结，
+# 合同中的 router_policy_sha256 随之失效（须新建合同，不得就地改）。
+#
+# 核心不等式：cost(a) < p_a^L * c_LLM
+#   左边是一次确定性探针的真实代价（美元）
+#   右边是该探针保守成功概率下界所能避免的模型调用成本上界
+#   不等式成立才值得跑探针；否则直接调模型或阻塞。
+
+schema_version: "2.0"
+policy_id: mypaper-router
+version: v1
+applies_to_arms: [B5]
+frozen: true
+frozen_at: "2026-10-23T00:00:00Z"
+frozen_by: project_owner
+
+decision_procedure:
+  - step: 枚举合法候选探针
+    source: profiles/<repo>.yaml#probes
+    legal_definition: 仅 kind ∈ {static, dynamic} 且命令在 applicable_range 内
+  - step: 逐个求保守下界
+    formula: "p_a^L = max(0, p_a - z * se_a)"
+    source: mypaper/experiments/derived/probe_stats.json
+    allowed_source_splits: [train, dev]
+    gate: DQ-GATE-LEAK-001
+  - step: 单步充分条件
+    condition: "cost(a) < p_a^L * c_LLM"
+    c_LLM: 单次模型调用的期望成本，取 model_pricing.yaml 的 peak 单价
+    on_pass: 标记 WORTH_COST
+    on_fail: 标记 NOT_WORTH_COST
+  - step: 排序取首个
+    order_by: cost(a) / p_a^L 升序
+    on_equal: 按 probe_id 字典序，保证确定性
+  - step: 兜底
+    condition: 全部 NOT_WORTH_COST 且无可确定规则
+    action: CALL_LLM_OR_BLOCK
+    forbidden: 猜测成功
+
+abstain_conditions:
+  # 触发即 abstain，绝不「试试看」。这是防止把风险转嫁给概率估计的关键。
+  - 规则库版本不覆盖当前 commit
+  - 同一 scope 出现 CONFLICT 证据
+  - 连续 N 轮无进展（N 见 budget_policy.yaml）
+  - 预算剩余低于 per_call_min_reserve
+
+invariants:
+  - id: INV-1
+    statement: p_a^L 的 derived_from 只能引用 train/dev 划分
+    gate: DQ-GATE-LEAK-001
+  - id: INV-2
+    statement: 禁止使用未经验证的模型置信度作为真实成功概率
+    rationale: >
+      模型自报置信度无标定，与真实成功率无关。
+      用它做成本路由会让路由器「看起来省成本」实则错误率上升，
+      而错误率恰好是本研究要报告的核心指标之一。
+  - id: INV-3
+    statement: 无进展、规则冲突或循环上限一律回退模型或阻塞，不猜测成功
+  - id: INV-4
+    statement: 排序与选择必须确定性可复算，同输入同输出
+  - id: INV-5
+    statement: 每个路由决策落一条 routing_event，含候选集、成本、p_a^L、决策理由
+
+routing_event_required_fields:
+  - task_id
+  - base_commit
+  - candidate_probes
+  - selected_probe
+  - decision_rule
+  - cost_model_ref
+  - made_progress
+
+cost_model_ref:
+  pricing: mypaper/experiments/catalog/model_pricing.yaml
+  probe_stats: mypaper/experiments/derived/probe_stats.json
+  note: 两者的 SHA-256 都进入合同，改动即需新建合同。
+
+ablation_hooks:
+  # 消融实验通过关掉单个环节实现，不另写策略文件
+  A3_fixed_priority:
+    description: 关闭 step「排序取首个」，改为画像静态序
+  A4_point_estimate:
+    description: 把 p_a^L 换成 p_a（去掉保守下界）
+  A5_no_loop_detection:
+    description: 关闭 abstain_conditions 中的无进展检测

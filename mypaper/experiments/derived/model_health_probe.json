@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0",
+  "kind": "model_health_report",
+  "verdict": "degraded",
+  "passed": false,
+  "checked_at": "2026-10-24T03:03:04Z",
+  "endpoint_ref": "http://172.19.50.70:4000/v1",
+  "model_id": "deepseek-v4-flash-local",
+  "model_version": "deepseek-v4-flash-0731",
+  "alias": "deepseek-local",
+  "confirmed_failures": [
+    "longer",
+    "longest"
+  ],
+  "notes": "longer,longest 档复测后仍未取回标记；退化在长度上非单调，已跨 5 档判定",
+  "outcomes": [
+    {
+      "tier": "short",
+      "filler_repeats": 1,
+      "needle": "CODE-3B07A467",
+      "prompt_tokens": 56,
+      "completion_tokens": 8,
+      "latency_seconds": 0.439,
+      "hit": true,
+      "error": "",
+      "response_excerpt": "CODE-3B07A467"
+    },
+    {
+      "tier": "medium",
+      "filler_repeats": 3,
+      "needle": "CODE-50D712F6",
+      "prompt_tokens": 106,
+      "completion_tokens": 8,
+      "latency_seconds": 0.495,
+      "hit": true,
+      "error": "",
+      "response_excerpt": "CODE-50D712F6"
+    },
+    {
+      "tier": "long",
+      "filler_repeats": 5,
+      "needle": "CODE-348CE1A6",
+      "prompt_tokens": 156,
+      "completion_tokens": 24,
+      "latency_seconds": 1.663,
+      "hit": false,
+      "error": "",
+      "response_excerpt": "CODE-348CEcareer) 综合区截屏\nSeeinna bridtori:\n... \"eter"
+    },
+    {
+      "tier": "long",
+      "filler_repeats": 5,
+      "needle": "CODE-32972CC4",
+      "prompt_tokens": 155,
+      "completion_tokens": 7,
+      "latency_seconds": 0.473,
+      "hit": true,
+      "error": "",
+      "response_excerpt": "CODE-32972CC4"
+    },
+    {
+      "tier": "longer",
+      "filler_repeats": 10,
+      "needle": "CODE-01348F65",
+      "prompt_tokens": 278,
+      "completion_tokens": 24,
+      "latency_seconds": 1.657,
+      "hit": false,
+      "error": "",
+      "response_excerpt": "CODE-01348carefully position:=\\  (  ？？ damniyao \" /, D"
+    },
+    {
+      "tier": "longer",
+      "filler_repeats": 10,
+      "needle": "CODE-AA52AF9A",
+      "prompt_tokens": 279,
+      "completion_tokens": 24,
+      "latency_seconds": 1.655,
+      "hit": false,
+      "error": "",
+      "response_excerpt": "CODE-AA52carexamen _ _ ertnusz”no\n* ennettuna to the brain77."
+    },
+    {
+      "tier": "longest",
+      "filler_repeats": 20,
+      "needle": "CODE-1E32A9FD",
+      "prompt_tokens": 530,
+      "completion_tokens": 24,
+      "latency_seconds": 1.797,
+      "hit": false,
+      "error": "",
+      "response_excerpt": "CODE-1care》，. Under $a 63/ref 1ybrid\",\neduct:30d\","
+    },
+    {
+      "tier": "longest",
+      "filler_repeats": 20,
+      "needle": "CODE-09E45B4B",
+      "prompt_tokens": 530,
+      "completion_tokens": 24,
+      "latency_seconds": 1.735,
+      "hit": false,
+      "error": "",
+      "response_excerpt": "CODE-09E45care;\n\n1zGkz4fHBYT7程序 演魔罗"
+    }
+  ],
+  "stage": "MODEL_HEALTH_GATE",
+  "tier": "exploratory"
+}

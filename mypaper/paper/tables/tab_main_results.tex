@@ -1,0 +1,97 @@
+\begin{table}[!htbp]
+\centering
+\caption{Outcomes by study arm. Each group identifies the repository and phase. Mean cost is per attempt, and cost per resolution divides total estimated API cost by the number resolved.}
+\label{tab:formal-main-results}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Arm & Attempts & Resolved & Regressed & Mean cost & Cost per & Calls per & Wall time \\
+    & (evaluated) & & (S/T) & & resolution & task & P95 \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Django, Phase I}} \\
+\texttt{B4} v31 & 32 (30) & \ResultRval{RQ1_RESOLVED_RATE_DJANGO_DEV32_B4} & 1 / 1 & \ResultRval{RQ1_MEAN_COST_DJANGO_DEV32_B4} & \ResultRval{RQ1_COST_PER_RESOLVED_DJANGO_DEV32_B4} & \ResultRval{RQ1_LLM_CALLS_DJANGO_DEV32_B4} & \ResultRval{RQ1_WALL_P95_DJANGO_DEV32_B4} \\
+\texttt{B5} v31 & 32 (28) & \ResultRval{RQ1_RESOLVED_RATE_DJANGO_DEV32_B5} & 1 / 1 & \ResultRval{RQ1_MEAN_COST_DJANGO_DEV32_B5} & \ResultRval{RQ1_COST_PER_RESOLVED_DJANGO_DEV32_B5} & \ResultRval{RQ1_LLM_CALLS_DJANGO_DEV32_B5} & \ResultRval{RQ1_WALL_P95_DJANGO_DEV32_B5} \\
+\texttt{B3\_fixed}$^{\dagger}$ & 32 (32) & \ResultRval{RQ1_RESOLVED_RATE_DJANGO_DEV32_B3_FIXED} & 2 / 5 & \ResultRval{RQ1_MEAN_COST_DJANGO_DEV32_B3_FIXED} & \ResultRval{RQ1_COST_PER_RESOLVED_DJANGO_DEV32_B3_FIXED} & \ResultRval{RQ1_LLM_CALLS_DJANGO_DEV32_B3_FIXED} & \ResultRval{RQ1_WALL_P95_DJANGO_DEV32_B3_FIXED} \\
+\addlinespace[3pt]
+\multicolumn{8}{@{}l}{\textit{SymPy, Phase I}} \\
+\texttt{B4} v32 & 16 (13) & \ResultRval{RQ1_RESOLVED_RATE_SYMPY_FINAL16_B4} & 0 / 0 & \ResultRval{RQ1_MEAN_COST_SYMPY_FINAL16_B4} & \ResultRval{RQ1_COST_PER_RESOLVED_SYMPY_FINAL16_B4} & \ResultRval{RQ1_LLM_CALLS_SYMPY_FINAL16_B4} & \ResultRval{RQ1_WALL_P95_SYMPY_FINAL16_B4} \\
+\texttt{B5} v32 & 16 (11) & \ResultRval{RQ1_RESOLVED_RATE_SYMPY_FINAL16_B5} & 1 / 1 & \ResultRval{RQ1_MEAN_COST_SYMPY_FINAL16_B5} & \ResultRval{RQ1_COST_PER_RESOLVED_SYMPY_FINAL16_B5} & \ResultRval{RQ1_LLM_CALLS_SYMPY_FINAL16_B5} & \ResultRval{RQ1_WALL_P95_SYMPY_FINAL16_B5} \\
+\addlinespace[3pt]
+\multicolumn{8}{@{}l}{\textit{Django, Phase II}} \\
+\texttt{B4-v33} & 27 (25) & \ResultRval{RQ1_RESOLVED_RATE_DJANGO_DEV27_V33_B4} & 0 / 0 & \ResultRval{RQ1_MEAN_COST_DJANGO_DEV27_V33_B4} & \ResultRval{RQ1_COST_PER_RESOLVED_DJANGO_DEV27_V33_B4} & \ResultRval{RQ1_LLM_CALLS_DJANGO_DEV27_V33_B4} & \ResultRval{RQ1_WALL_P95_DJANGO_DEV27_V33_B4} \\
+\texttt{B5-v33} & 27 (25) & \ResultRval{RQ1_RESOLVED_RATE_DJANGO_DEV27_V33_B5} & 1 / 4 & \ResultRval{RQ1_MEAN_COST_DJANGO_DEV27_V33_B5} & \ResultRval{RQ1_COST_PER_RESOLVED_DJANGO_DEV27_V33_B5} & \ResultRval{RQ1_LLM_CALLS_DJANGO_DEV27_V33_B5} & \ResultRval{RQ1_WALL_P95_DJANGO_DEV27_V33_B5} \\
+\addlinespace[3pt]
+\multicolumn{8}{@{}l}{\textit{SymPy, Phase II}} \\
+\texttt{B4-v33} & 16 (13) & \ResultRval{RQ1_RESOLVED_RATE_SYMPY_FINAL16_V33_B4} & 1 / 1 & \ResultRval{RQ1_MEAN_COST_SYMPY_FINAL16_V33_B4} & \ResultRval{RQ1_COST_PER_RESOLVED_SYMPY_FINAL16_V33_B4} & \ResultRval{RQ1_LLM_CALLS_SYMPY_FINAL16_V33_B4} & \ResultRval{RQ1_WALL_P95_SYMPY_FINAL16_V33_B4} \\
+\texttt{B5-v33} & 16 (13) & \ResultRval{RQ1_RESOLVED_RATE_SYMPY_FINAL16_V33_B5} & 0 / 0 & \ResultRval{RQ1_MEAN_COST_SYMPY_FINAL16_V33_B5} & \ResultRval{RQ1_COST_PER_RESOLVED_SYMPY_FINAL16_V33_B5} & \ResultRval{RQ1_LLM_CALLS_SYMPY_FINAL16_V33_B5} & \ResultRval{RQ1_WALL_P95_SYMPY_FINAL16_V33_B5} \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\raggedright
+\footnotesize
+S/T gives the number of sessions with regressions and the number of regressed tests.
+P95 is the 95th percentile. $^{\dagger}$Phase~I fixed-order control for context only.
+\end{minipage}
+\end{table}
+
+\newcommand{\PairedCohortTable}{%
+\begin{table}[!htb]
+\centering
+\caption{Paired outcomes by cohort. Intervals are 95\% paired bootstrap intervals.
+Treatment was \texttt{B5} except for the Phase~I fixed-order comparison.}
+\label{tab:paired-summary}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textbf{(a) Benchmark resolution}} \\
+Cohort & Pairs & Difference [interval] & Both evaluated ($n_{\text{be}}$) & Paired outcomes ($p$) \\
+\midrule
+Phase I Django, \texttt{B5} & 32 & $-9.4$ [$-25.0,+6.3$] & $-7.4$ (27) & 18/2/5/7 (0.45) \\
+Phase I Django, fixed order & 32 & $+0.0$ [$-12.5,+12.5$] & $-3.3$ (30) & 21/2/2/7 (1.00) \\
+Phase I SymPy & 16 & $-18.8$ [$-37.5,0.0$] & $-10.0$ (10) & 9/0/3/4 (0.25) \\
+\addlinespace[3pt]
+Phase II Django, pooled & 27 & $+3.7$ [$-7.4,+14.8$] & $+0.0$ (24) & 21/2/1/3 (1.00) \\
+\quad First batch & 12 & $-8.3$ [$-25.0,0.0$] & $-10.0$ (10) & 9/0/1/2 (1.00) \\
+\quad Second batch & 15 & $+13.3$ [$0.0,+33.3$] & $+7.1$ (14) & 12/2/0/1 (0.50) \\
+\addlinespace[3pt]
+Phase II SymPy, pooled & 16 & $+12.5$ [$-12.5,+37.5$] & $+9.1$ (11) & 9/3/1/3 (0.63) \\
+\quad First batch & 6 & $+0.0$ [$-50.0,+50.0$] & $+0.0$ (4) & 3/1/1/1 (1.00) \\
+\quad Second batch & 10 & $+20.0$ [$0.0,+50.0$] & $+14.3$ (7) & 6/2/0/2 (0.50) \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{(b) Estimated API cost}} \\
+Cohort & Pooled reduction [interval] & Win/loss/tie & Sign-test $p$ & Median / LOO \\
+\midrule
+Phase I Django, \texttt{B5} & $+8.4\%$ [$-18.8,+28.8$] & 24/8/0 & 0.007/0.007 & $+20.0$/$+19.7$ \\
+Phase I Django, fixed order & $+5.3\%$ [$-26.7,+32.2$] & 25/7/0 & 0.002/0.002 & $+27.6$/$+15.0$ \\
+Phase I SymPy & $-47.8\%$ [$-159.6,+17.9$] & 8/8/0 & 1.00/1.00 & $-2.6$/$-3.4$ \\
+\addlinespace[3pt]
+Phase II Django, pooled & $+44.1\%$ [$+17.6,+58.0$] & 22/4/1 & 0.00053/0.00151 & $+20.9^*$/$+37.6$ \\
+\quad First batch & $+32.9\%$ [$+7.6,+46.0$] & 10/1/1 & 0.012/0.039 & $+19.4^*$/$+18.3$ \\
+\quad Second batch & $+47.5\%$ [$+11.2,+63.3$] & 12/3/0 & 0.035/0.035 & $+32.1$/$+39.6$ \\
+\addlinespace[3pt]
+Phase II SymPy, pooled & $+1.0\%$ [$-73.2,+35.2$] & 6/10/0 & 0.45/0.45 & $-10.5$/$-32.8$ \\
+\quad First batch & $-66.3\%$ [$-227.1,+11.4$] & 3/3/0 & 1.00/1.00 & $+2.4$/$-3.9$ \\
+\quad Second batch & $+19.2\%$ [$-21.7,+45.6$] & 3/7/0 & 0.34/0.34 & $-13.2$/$-15.6$ \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{(c) Wall time (Phase II Django, s; \texttt{B5-v33} minus \texttt{B4-v33})}} \\
+Cohort & Med.\ (\texttt{B4}/\texttt{B5}) & P95 (\texttt{B4}/\texttt{B5}) & Diff [IQR] & $>600$\,s \\
+\midrule
+Phase II Django, pooled & 154.8/225.3 & 538.3/928.7 & $+55.5$ [$+8.4,+236.2$] & 1/27 vs.\ 4/27 \\
+\quad First batch & 159.4/234.6 & 396.1/959.0 & $+99.5$ [$+4.7,+371.7$] & 0/12 vs.\ 3/12 \\
+\quad Second batch & 128.5/222.6 & 685.8/674.1 & $+46.6$ [$+23.7,+153.3$] & 1/15 vs.\ 1/15 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\raggedright
+\footnotesize
+Resolution differences are treatment minus baseline, in percentage points.
+Paired outcomes are both resolved, treatment only, baseline only, and neither, followed by the exact McNemar \(p\).
+The two-sided cost sign-test \(p\)-values exclude ties or treat them as non-wins, respectively.
+LOO is the pooled reduction after leaving out the pair with the highest combined cost.
+Median and LOO in (b) are percentages. $^*$Median excludes the blocked zero-cost tie (Django pooled \(n=26\); first batch \(n=11\)).
+In (c), $>600$\,s is a post hoc descriptive 10-minute threshold over all attempts; excluding the shared blocked pair (\texttt{django-15863}, \(n=26\)) gives paired median \(+62.8\)\,s [IQR \(+13.8,+251.4\)].
+\end{minipage}
+\end{table}
+}

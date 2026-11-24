@@ -1,0 +1,603 @@
+{
+  "schema_version": "1.1",
+  "generator_version": "t49-route-event-coverage-v2",
+  "generated_at": "2026-11-23T13:56:35Z",
+  "task_id": "T49",
+  "counting_unit": "cost_route_decision_record",
+  "binding_rule": "intervening_probe_events_between_cost_route_and_route_effect",
+  "session_roots": [
+    "docs-md/audit-evidence/t20_django_v33_fresh12_20261123",
+    "docs-md/audit-evidence/t21_django_v33_rem15_20261123",
+    "docs-md/audit-evidence/t20_sympy_v33_retest6_20261123",
+    "docs-md/audit-evidence/t21_sympy_v33_rem10_20261123",
+    "docs-md/audit-evidence/t17_sympy_formal_16_20261122"
+  ],
+  "definitions_for_t45": {
+    "route_decision_record": "One cost_route event. Counting unit for paper denominators that previously said '271 probe executions'. Not identical to a shell command execution.",
+    "pre_model_selection": "cost_route with phase=pre_model emitted before a model call. Optional cost routing among eligible probes; missing estimated_cost_usd candidates are skipped.",
+    "required_public_check": "Independent branch action RUN_REQUIRED_PUBLIC_CHECK; not counted in the syntax-probe RUN_PROBE decision totals.",
+    "terminal_verification_record": "cost_route with phase=terminal_verification and implemented_action=shared_required_check, logged after the shared post-agent syntax checks.",
+    "command_execution": "Intervening probe_executed event for the chosen probe_id between a pre_model cost_route and its matching route_effect, or a contiguous terminal probe_executed for the chosen probe_id. Final supervisor action status is not used (passed persists across later reuse of the same action_id).",
+    "evidence_reuse": "Intervening evidence_reuse event for the chosen probe_id between a pre_model cost_route and its matching route_effect, or contiguous terminal evidence_reuse for the chosen probe_id. Distinct from the decision-record count.",
+    "unknown_binding": "Decision record could not be uniquely joined to intervening probe events before its route_effect.",
+    "paper_consumption_rule": "Abstract/results/conclusion/figure copy for SymPy activation must say 'RUN_PROBE decision records' (pre_model + terminal_verification), and separately report verified command executions vs evidence reuse when claimed."
+  },
+  "minimal_fields_for_t46": {
+    "per_decision_record": [
+      "anonymous_session_id",
+      "repo",
+      "arm",
+      "phase",
+      "action",
+      "probe_id",
+      "implemented_action",
+      "decision_id_hash",
+      "execution_or_reuse",
+      "event_seq"
+    ],
+    "aggregate_enough_for_r8_p0": [
+      "repo",
+      "phase",
+      "action",
+      "probe_id",
+      "count",
+      "execution_or_reuse_counts"
+    ],
+    "recompute_entry": "mypaper/experiments/scripts/audit_route_event_coverage.py",
+    "author_side_inputs": [
+      "experiments/runs/<RUN>/raw/p1_sessions.jsonl",
+      "docs-md/audit-evidence/t20_* and t21_* session trees",
+      "docs-md/audit-evidence/t17_sympy_formal_16_20261122 for Phase I zero baseline"
+    ]
+  },
+  "freeze_verification": {
+    "django": {
+      "config_path": "mypaper/configs/execution/native_b5_features_v33.yaml",
+      "config_sha256": "d3d453fc32d6e53f8b3f92fd5567ab6ed32317aa4b8176fce56b44fd8ab74ba3",
+      "references": {
+        "native_router_source": {
+          "path": "mypaper/experiments/runner/native_router.py",
+          "declared_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed",
+          "actual_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed",
+          "match": true
+        },
+        "router_source": {
+          "path": "mypaper/src/cost_router.py",
+          "declared_sha256": "663c74cb46c6b96f7b835cf356fd2b6731286e99bc3ce3730ed3fc915fa863c9",
+          "actual_sha256": "663c74cb46c6b96f7b835cf356fd2b6731286e99bc3ce3730ed3fc915fa863c9",
+          "match": true
+        },
+        "profile_source": {
+          "path": "mypaper/profiles/django.yaml",
+          "declared_sha256": "565ecb0c4592b0ff8e8843a0815d41210043a51e41e0461cec92de3dec1610c2",
+          "actual_sha256": "565ecb0c4592b0ff8e8843a0815d41210043a51e41e0461cec92de3dec1610c2",
+          "match": true
+        },
+        "probe_stats": {
+          "path": "mypaper/configs/execution/references/b5_probe_stats_measured_v2.json",
+          "declared_sha256": "ff83168016b2021cd3991f62af3ab408a15eedc02e5abaddbc6749e9e9441d43",
+          "actual_sha256": "ff83168016b2021cd3991f62af3ab408a15eedc02e5abaddbc6749e9e9441d43",
+          "match": true
+        }
+      },
+      "probe_costs": [
+        {
+          "probe_id": "DJ-P01",
+          "kind": "static",
+          "estimated_cost_usd": 0.0,
+          "cost_missing": false
+        },
+        {
+          "probe_id": "DJ-P02",
+          "kind": "static",
+          "estimated_cost_usd": 0.0,
+          "cost_missing": false
+        },
+        {
+          "probe_id": "DJ-P03",
+          "kind": "dynamic",
+          "estimated_cost_usd": null,
+          "cost_missing": true
+        },
+        {
+          "probe_id": "DJ-P04",
+          "kind": "dynamic",
+          "estimated_cost_usd": null,
+          "cost_missing": true
+        }
+      ],
+      "all_reference_hashes_match": true,
+      "optional_test_probe_costs_null": true
+    },
+    "sympy": {
+      "config_path": "mypaper/configs/execution/native_b5_sympy_v33.yaml",
+      "config_sha256": "0f6120d4e4bb63b2ebe7a687645316ec8f724bb7cbd51ff7091fdf50e6b5ad5c",
+      "references": {
+        "native_router_source": {
+          "path": "mypaper/experiments/runner/native_router.py",
+          "declared_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed",
+          "actual_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed",
+          "match": true
+        },
+        "router_source": {
+          "path": "mypaper/src/cost_router.py",
+          "declared_sha256": "663c74cb46c6b96f7b835cf356fd2b6731286e99bc3ce3730ed3fc915fa863c9",
+          "actual_sha256": "663c74cb46c6b96f7b835cf356fd2b6731286e99bc3ce3730ed3fc915fa863c9",
+          "match": true
+        },
+        "profile_source": {
+          "path": "mypaper/profiles/sympy.yaml",
+          "declared_sha256": "50effde5c741645b8ef04cd4f45568866d477662b7e0999ce7e4dcf4a0f0975a",
+          "actual_sha256": "50effde5c741645b8ef04cd4f45568866d477662b7e0999ce7e4dcf4a0f0975a",
+          "match": true
+        },
+        "probe_stats": {
+          "path": "mypaper/configs/execution/references/b5_probe_stats_measured_v2.json",
+          "declared_sha256": "ff83168016b2021cd3991f62af3ab408a15eedc02e5abaddbc6749e9e9441d43",
+          "actual_sha256": "ff83168016b2021cd3991f62af3ab408a15eedc02e5abaddbc6749e9e9441d43",
+          "match": true
+        }
+      },
+      "probe_costs": [
+        {
+          "probe_id": "SY-P01",
+          "kind": "static",
+          "estimated_cost_usd": 0.0,
+          "cost_missing": false
+        },
+        {
+          "probe_id": "SY-P02",
+          "kind": "static",
+          "estimated_cost_usd": 0.0,
+          "cost_missing": false
+        },
+        {
+          "probe_id": "SY-P03",
+          "kind": "dynamic",
+          "estimated_cost_usd": null,
+          "cost_missing": true
+        },
+        {
+          "probe_id": "SY-P04",
+          "kind": "dynamic",
+          "estimated_cost_usd": null,
+          "cost_missing": true
+        }
+      ],
+      "all_reference_hashes_match": true,
+      "optional_test_probe_costs_null": true
+    }
+  },
+  "cohorts": {
+    "django_v33_b5": {
+      "label": "django_v33_b5",
+      "repo": "django",
+      "run_id": "RUN-20261123T025819Z-11da32",
+      "sealed_sessions": 27,
+      "match_status": {
+        "unique": 27
+      },
+      "blocked_or_empty_event_sessions": 0,
+      "duplicate_decision_ids": 0,
+      "action_counts": {
+        "CALL_LLM_OR_BLOCK": 248,
+        "RUN_REQUIRED_PUBLIC_CHECK": 31,
+        "RUN_PROBE": 129
+      },
+      "by_phase": {
+        "pre_model": {
+          "actions": {
+            "CALL_LLM_OR_BLOCK": 248,
+            "RUN_PROBE": 104,
+            "RUN_REQUIRED_PUBLIC_CHECK": 31
+          },
+          "run_probe_by_probe": {
+            "DJ-P02": 104
+          },
+          "records": [
+            {
+              "action": "CALL_LLM_OR_BLOCK",
+              "probe_id": "-",
+              "implemented_action": "-",
+              "count": 248
+            },
+            {
+              "action": "RUN_PROBE",
+              "probe_id": "DJ-P02",
+              "implemented_action": "-",
+              "count": 104
+            },
+            {
+              "action": "RUN_REQUIRED_PUBLIC_CHECK",
+              "probe_id": "public_reproduction",
+              "implemented_action": "-",
+              "count": 31
+            }
+          ]
+        },
+        "terminal_verification": {
+          "actions": {
+            "RUN_PROBE": 25
+          },
+          "run_probe_by_probe": {
+            "DJ-P02": 25
+          },
+          "records": [
+            {
+              "action": "RUN_PROBE",
+              "probe_id": "DJ-P02",
+              "implemented_action": "shared_required_check",
+              "count": 25
+            }
+          ]
+        }
+      },
+      "run_probe_decision_records": {
+        "pre_model": 104,
+        "terminal_verification": 25,
+        "total": 129
+      },
+      "execution_or_reuse_binding": [
+        {
+          "phase": "pre_model",
+          "probe_id": "DJ-P02",
+          "execution_or_reuse": "executed",
+          "count": 14
+        },
+        {
+          "phase": "pre_model",
+          "probe_id": "DJ-P02",
+          "execution_or_reuse": "reused",
+          "count": 90
+        },
+        {
+          "phase": "terminal_verification",
+          "probe_id": "DJ-P02",
+          "execution_or_reuse": "reused",
+          "count": 25
+        }
+      ],
+      "r8_reconciliation": {
+        "target_pre_model_run_probe": 104,
+        "target_terminal_verification_run_probe": 25,
+        "observed_pre_model_run_probe": 104,
+        "observed_terminal_verification_run_probe": 25,
+        "match": true,
+        "target_probe_id": "DJ-P02"
+      },
+      "anomalies": [],
+      "anomaly_count": 0
+    },
+    "sympy_v33_b5": {
+      "label": "sympy_v33_b5",
+      "repo": "sympy",
+      "run_id": "RUN-20261123T025819Z-dd877f",
+      "sealed_sessions": 16,
+      "match_status": {
+        "unique": 16
+      },
+      "blocked_or_empty_event_sessions": 0,
+      "duplicate_decision_ids": 0,
+      "action_counts": {
+        "CALL_LLM_OR_BLOCK": 213,
+        "RUN_PROBE": 271,
+        "EXPAND_NEGATIVE_LOOKUP": 14
+      },
+      "by_phase": {
+        "pre_model": {
+          "actions": {
+            "CALL_LLM_OR_BLOCK": 213,
+            "RUN_PROBE": 258
+          },
+          "run_probe_by_probe": {
+            "SY-P02": 258
+          },
+          "records": [
+            {
+              "action": "CALL_LLM_OR_BLOCK",
+              "probe_id": "-",
+              "implemented_action": "-",
+              "count": 213
+            },
+            {
+              "action": "RUN_PROBE",
+              "probe_id": "SY-P02",
+              "implemented_action": "-",
+              "count": 258
+            }
+          ]
+        },
+        "terminal_verification": {
+          "actions": {
+            "RUN_PROBE": 13
+          },
+          "run_probe_by_probe": {
+            "SY-P02": 13
+          },
+          "records": [
+            {
+              "action": "RUN_PROBE",
+              "probe_id": "SY-P02",
+              "implemented_action": "shared_required_check",
+              "count": 13
+            }
+          ]
+        },
+        "unknown": {
+          "actions": {
+            "EXPAND_NEGATIVE_LOOKUP": 14
+          },
+          "run_probe_by_probe": {},
+          "records": [
+            {
+              "action": "EXPAND_NEGATIVE_LOOKUP",
+              "probe_id": "repository_lookup",
+              "implemented_action": "-",
+              "count": 14
+            }
+          ]
+        }
+      },
+      "run_probe_decision_records": {
+        "pre_model": 258,
+        "terminal_verification": 13,
+        "total": 271
+      },
+      "execution_or_reuse_binding": [
+        {
+          "phase": "pre_model",
+          "probe_id": "SY-P02",
+          "execution_or_reuse": "executed",
+          "count": 47
+        },
+        {
+          "phase": "pre_model",
+          "probe_id": "SY-P02",
+          "execution_or_reuse": "reused",
+          "count": 211
+        },
+        {
+          "phase": "terminal_verification",
+          "probe_id": "SY-P02",
+          "execution_or_reuse": "reused",
+          "count": 13
+        }
+      ],
+      "r8_reconciliation": {
+        "target_pre_model_run_probe": 258,
+        "target_terminal_verification_run_probe": 13,
+        "observed_pre_model_run_probe": 258,
+        "observed_terminal_verification_run_probe": 13,
+        "match": true,
+        "target_probe_id": "SY-P02"
+      },
+      "anomalies": [],
+      "anomaly_count": 0
+    },
+    "phase1_sympy_b5": {
+      "label": "phase1_sympy_b5",
+      "repo": "sympy",
+      "run_id": "RUN-20261122T143905Z-f5e68a",
+      "sealed_sessions": 16,
+      "match_status": {
+        "unique": 16
+      },
+      "blocked_or_empty_event_sessions": 0,
+      "duplicate_decision_ids": 0,
+      "action_counts": {
+        "CALL_LLM_OR_BLOCK": 473
+      },
+      "by_phase": {
+        "pre_model": {
+          "actions": {
+            "CALL_LLM_OR_BLOCK": 462
+          },
+          "run_probe_by_probe": {},
+          "records": [
+            {
+              "action": "CALL_LLM_OR_BLOCK",
+              "probe_id": "-",
+              "implemented_action": "-",
+              "count": 462
+            }
+          ]
+        },
+        "terminal_verification": {
+          "actions": {
+            "CALL_LLM_OR_BLOCK": 11
+          },
+          "run_probe_by_probe": {},
+          "records": [
+            {
+              "action": "CALL_LLM_OR_BLOCK",
+              "probe_id": "-",
+              "implemented_action": "shared_required_check",
+              "count": 11
+            }
+          ]
+        }
+      },
+      "run_probe_decision_records": {
+        "pre_model": 0,
+        "terminal_verification": 0,
+        "total": 0
+      },
+      "execution_or_reuse_binding": [],
+      "r8_reconciliation": {
+        "target_pre_model_run_probe": 0,
+        "target_terminal_verification_run_probe": 0,
+        "observed_pre_model_run_probe": 0,
+        "observed_terminal_verification_run_probe": 0,
+        "match": true,
+        "target_probe_id": null
+      },
+      "anomalies": [
+        {
+          "task_id": "sympy__sympy-12419",
+          "run_id": "RUN-20261122T143905Z-f5e68a",
+          "issue": "session_freeze_ref_mismatch",
+          "key": "native_router_source",
+          "session_sha256": "249c409b3df6ca54296d9ab60cc2f89da82327949166e51916b539f11e0005e1",
+          "freeze_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed"
+        },
+        {
+          "task_id": "sympy__sympy-12481",
+          "run_id": "RUN-20261122T143905Z-f5e68a",
+          "issue": "session_freeze_ref_mismatch",
+          "key": "native_router_source",
+          "session_sha256": "249c409b3df6ca54296d9ab60cc2f89da82327949166e51916b539f11e0005e1",
+          "freeze_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed"
+        },
+        {
+          "task_id": "sympy__sympy-12489",
+          "run_id": "RUN-20261122T143905Z-f5e68a",
+          "issue": "session_freeze_ref_mismatch",
+          "key": "native_router_source",
+          "session_sha256": "249c409b3df6ca54296d9ab60cc2f89da82327949166e51916b539f11e0005e1",
+          "freeze_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed"
+        },
+        {
+          "task_id": "sympy__sympy-13031",
+          "run_id": "RUN-20261122T143905Z-f5e68a",
+          "issue": "session_freeze_ref_mismatch",
+          "key": "native_router_source",
+          "session_sha256": "249c409b3df6ca54296d9ab60cc2f89da82327949166e51916b539f11e0005e1",
+          "freeze_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed"
+        },
+        {
+          "task_id": "sympy__sympy-13480",
+          "run_id": "RUN-20261122T143905Z-f5e68a",
+          "issue": "session_freeze_ref_mismatch",
+          "key": "native_router_source",
+          "session_sha256": "249c409b3df6ca54296d9ab60cc2f89da82327949166e51916b539f11e0005e1",
+          "freeze_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed"
+        },
+        {
+          "task_id": "sympy__sympy-13551",
+          "run_id": "RUN-20261122T143905Z-f5e68a",
+          "issue": "session_freeze_ref_mismatch",
+          "key": "native_router_source",
+          "session_sha256": "249c409b3df6ca54296d9ab60cc2f89da82327949166e51916b539f11e0005e1",
+          "freeze_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed"
+        },
+        {
+          "task_id": "sympy__sympy-14711",
+          "run_id": "RUN-20261122T143905Z-f5e68a",
+          "issue": "session_freeze_ref_mismatch",
+          "key": "native_router_source",
+          "session_sha256": "249c409b3df6ca54296d9ab60cc2f89da82327949166e51916b539f11e0005e1",
+          "freeze_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed"
+        },
+        {
+          "task_id": "sympy__sympy-15017",
+          "run_id": "RUN-20261122T143905Z-f5e68a",
+          "issue": "session_freeze_ref_mismatch",
+          "key": "native_router_source",
+          "session_sha256": "249c409b3df6ca54296d9ab60cc2f89da82327949166e51916b539f11e0005e1",
+          "freeze_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed"
+        },
+        {
+          "task_id": "sympy__sympy-15345",
+          "run_id": "RUN-20261122T143905Z-f5e68a",
+          "issue": "session_freeze_ref_mismatch",
+          "key": "native_router_source",
+          "session_sha256": "249c409b3df6ca54296d9ab60cc2f89da82327949166e51916b539f11e0005e1",
+          "freeze_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed"
+        },
+        {
+          "task_id": "sympy__sympy-15809",
+          "run_id": "RUN-20261122T143905Z-f5e68a",
+          "issue": "session_freeze_ref_mismatch",
+          "key": "native_router_source",
+          "session_sha256": "249c409b3df6ca54296d9ab60cc2f89da82327949166e51916b539f11e0005e1",
+          "freeze_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed"
+        },
+        {
+          "task_id": "sympy__sympy-15976",
+          "run_id": "RUN-20261122T143905Z-f5e68a",
+          "issue": "session_freeze_ref_mismatch",
+          "key": "native_router_source",
+          "session_sha256": "249c409b3df6ca54296d9ab60cc2f89da82327949166e51916b539f11e0005e1",
+          "freeze_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed"
+        },
+        {
+          "task_id": "sympy__sympy-16766",
+          "run_id": "RUN-20261122T143905Z-f5e68a",
+          "issue": "session_freeze_ref_mismatch",
+          "key": "native_router_source",
+          "session_sha256": "249c409b3df6ca54296d9ab60cc2f89da82327949166e51916b539f11e0005e1",
+          "freeze_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed"
+        },
+        {
+          "task_id": "sympy__sympy-16792",
+          "run_id": "RUN-20261122T143905Z-f5e68a",
+          "issue": "session_freeze_ref_mismatch",
+          "key": "native_router_source",
+          "session_sha256": "249c409b3df6ca54296d9ab60cc2f89da82327949166e51916b539f11e0005e1",
+          "freeze_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed"
+        },
+        {
+          "task_id": "sympy__sympy-16886",
+          "run_id": "RUN-20261122T143905Z-f5e68a",
+          "issue": "session_freeze_ref_mismatch",
+          "key": "native_router_source",
+          "session_sha256": "249c409b3df6ca54296d9ab60cc2f89da82327949166e51916b539f11e0005e1",
+          "freeze_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed"
+        },
+        {
+          "task_id": "sympy__sympy-17318",
+          "run_id": "RUN-20261122T143905Z-f5e68a",
+          "issue": "session_freeze_ref_mismatch",
+          "key": "native_router_source",
+          "session_sha256": "249c409b3df6ca54296d9ab60cc2f89da82327949166e51916b539f11e0005e1",
+          "freeze_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed"
+        },
+        {
+          "task_id": "sympy__sympy-17655",
+          "run_id": "RUN-20261122T143905Z-f5e68a",
+          "issue": "session_freeze_ref_mismatch",
+          "key": "native_router_source",
+          "session_sha256": "249c409b3df6ca54296d9ab60cc2f89da82327949166e51916b539f11e0005e1",
+          "freeze_sha256": "6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed"
+        }
+      ],
+      "anomaly_count": 16
+    }
+  },
+  "paper_claim_numbers": {
+    "django_v33_b5_pre_model_run_probe": 104,
+    "django_v33_b5_terminal_verification_run_probe": 25,
+    "django_v33_b5_pre_model_executed": 14,
+    "django_v33_b5_pre_model_reused": 90,
+    "sympy_v33_b5_pre_model_run_probe": 258,
+    "sympy_v33_b5_terminal_verification_run_probe": 13,
+    "sympy_v33_b5_pre_model_executed": 47,
+    "sympy_v33_b5_pre_model_reused": 211,
+    "sympy_v33_b5_total_run_probe_decision_records": 271,
+    "phase1_sympy_b5_total_run_probe_decision_records": 0,
+    "sympy_activation_0_to_total": {
+      "phase1": 0,
+      "v33": 271,
+      "note": "Previously written as 0→271 probe executions; both ends are decision records."
+    }
+  },
+  "input_hashes": {
+    "sealed_raw_sha256": {
+      "RUN-20261123T025819Z-11da32": "276228c807f9af544b78ce866e843bcbedabdd65d8980b11886c14b37abc38fc",
+      "RUN-20261123T025819Z-dd877f": "1102022f1cab88e7dc02d9349025b27bffc12be5b3f54229d72ce21c22a99115",
+      "RUN-20261122T143905Z-f5e68a": "a213bad3f77313e4cbf3c39f02e7d94e9cd3fd1eb39093848a0ee2708861840f"
+    },
+    "freeze_config_sha256": {
+      "django": "d3d453fc32d6e53f8b3f92fd5567ab6ed32317aa4b8176fce56b44fd8ab74ba3",
+      "sympy": "0f6120d4e4bb63b2ebe7a687645316ec8f724bb7cbd51ff7091fdf50e6b5ad5c"
+    }
+  },
+  "acceptance": {
+    "v33_b5_sessions_unique_match": true,
+    "phase1_sympy_unique_match": true,
+    "r8_counts_match": true,
+    "r10_pre_model_binding_match": true,
+    "freeze_refs_match": true,
+    "optional_test_probe_costs_null": true
+  }
+}

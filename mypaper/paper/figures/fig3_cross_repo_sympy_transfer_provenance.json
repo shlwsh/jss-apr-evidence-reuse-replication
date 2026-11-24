@@ -1,0 +1,88 @@
+{
+  "schema_version": "2.0",
+  "artifact_id": "fig3_cross_repo_sympy_transfer",
+  "artifact_type": "figure",
+  "artifact_path": "paper/figures/fig3_cross_repo_sympy_transfer.pdf",
+  "artifact_sha256": "dc4620fac79c065813b01a7470000fc40dcadff102ca3f5388aca8a17c4a8d43",
+  "png_sha256": "753325f4cabe6854680e7fecfed458e97c9f625eed3b600b2c2204246cef5920",
+  "dpi": 300,
+  "generated_at": "2026-11-24T03:14:41Z",
+  "generator": {
+    "path": "experiments/scripts/generate_jss_paper_artifacts.py",
+    "commit": "52d81efc2b8aaccb495683fc65f29054f603f6ae",
+    "version": "1.2"
+  },
+  "inputs": [
+    {
+      "result_id": "RQ1_RESOLVED_RATE_SYMPY_FINAL16_B4",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_RESOLVED_RATE_SYMPY_FINAL16_B5",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_RESOLVED_RATE_SYMPY_FINAL16_V33_B4",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_RESOLVED_RATE_SYMPY_FINAL16_V33_B5",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_COST_PER_RESOLVED_SYMPY_FINAL16_B4",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_COST_PER_RESOLVED_SYMPY_FINAL16_B5",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_COST_PER_RESOLVED_SYMPY_FINAL16_V33_B4",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_COST_PER_RESOLVED_SYMPY_FINAL16_V33_B5",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    }
+  ],
+  "transform": {
+    "transform_id": "jss_sympy_same_task_dumbbells",
+    "script_sha256": "94585d26f1ffa6e065b3bf0c0241e25690efa03af4a4b5e5faec930d7b9270db",
+    "style_module": "paper/figures/plot_style.py",
+    "parameters": {
+      "style_sha256": "48a18870c39387c71c3f43ed0898aed61d9b3dd6d3ea3401275e834d70d0c308",
+      "python": "3.12.3",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5"
+    }
+  },
+  "gate_check": {
+    "exit_code": 0,
+    "checked_at": "2026-11-24T03:14:41Z"
+  }
+}

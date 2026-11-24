@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this replication package or code, please cite it as below."
+title: "Evidence Reuse, Test-Identity Verification, and Estimated API Cost Trade-offs in Repository-Level Program Repair"
+type: software
+authors:
+  - family-names: "Shi"
+    given-names: "Honglei"
+    orcid: "https://orcid.org/0009-0009-7640-0303"
+    email: "shihonglei0042@link.tyut.edu.cn"
+    affiliation: "Taiyuan University of Technology"
+  - family-names: "Zhao"
+    given-names: "Juanjuan"
+    email: "zh_juanjuan@126.com"
+    affiliation: "Taiyuan University of Technology"
+repository-code: "https://github.com/shlwsh/jss-apr-evidence-reuse-replication"
+license: "MIT"
+keywords:
+  - "automated program repair"
+  - "coding agents"
+  - "test execution"
+  - "evidence reuse"
+  - "empirical software engineering"

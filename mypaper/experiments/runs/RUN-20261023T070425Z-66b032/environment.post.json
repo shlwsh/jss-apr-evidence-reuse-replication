@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.0",
+  "phase": "post",
+  "capture_mode": "observed",
+  "captured_at": "2026-10-23T07:14:53Z",
+  "run_id": "RUN-20261023T070425Z-66b032",
+  "host": {
+    "host_id": "REF-CPU-LAPTOP",
+    "os_family": "windows",
+    "os_release": "Windows-11-10.0.26300-SP0",
+    "kernel_version": "10.0.26300",
+    "cpu_model": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 32,
+    "container_runtime": "docker 29.8.1"
+  },
+  "runtime": {
+    "python_version": "3.13.7",
+    "python_implementation": "CPython",
+    "locale": "",
+    "timezone": ""
+  },
+  "environment_variables": {},
+  "git": {
+    "commit": "9a3d2df34a8b57c3f72af02bea0b417c2cdb64f5",
+    "clean_tree": false,
+    "dirty_paths": [
+      "docs-md/v1.0_20261022-221617_\\350\\257\\201\\346\\215\\256\\346\\204\\237\\347\\237\\245\\344\\275\\216\\346\\210\\220\\346\\234\\254Skill\\346\\211\\247\\350\\241\\214_\\345\\205\\267\\344\\275\\223\\345\\256\\236\\346\\226\\275\\346\\226\\271\\346\\241\\210.md",
+      "mypaper/experiments/catalog/dataset_policy.yaml",
+      "mypaper/experiments/catalog/metric_catalog.yaml",
+      "mypaper/experiments/contracts/EXP-ENV-P0-DJANGO.json",
+      "mypaper/experiments/registry/result_registry.jsonl",
+      "mypaper/experiments/schemas/experiment_contract.schema.json",
+      "mypaper/experiments/schemas/result_record.schema.json",
+      "mypaper/experiments/scripts/derive_p0_infra_valid.py",
+      "mypaper/experiments/tools/datactl/gate_cmd.py",
+      "mypaper/experiments/tools/datactl/preflight_cmd.py",
+      "mypaper/experiments/tools/datactl/registry_cmd.py",
+      "mypaper/experiments/tools/datactl/schema_cmd.py",
+      "mypaper/paper/derived/result_master.csv",
+      "mypaper/tests/datactl/test_preflight.py",
+      "mypaper/tests/datactl/test_schema.py",
+      "mypaper/datasets/baselines/",
+      "mypaper/experiments/contracts/EXP-ENV-P0-DJANGO-V2.json",
+      "mypaper/experiments/contracts/EXP-ENV-P0-DJANGO-V3.json",
+      "mypaper/experiments/contracts/EXP-ENV-P0-DJANGO-V4.json",
+      "mypaper/experiments/contracts/EXP-ENV-P0-DJANGO-V5.json",
+      "mypaper/experiments/contracts/EXP-ENV-P0-DJANGO-V6.json",
+      "mypaper/experiments/derived/",
+      "mypaper/experiments/runs/",
+      "mypaper/experiments/runs_quarantine/",
+      "mypaper/experiments/scripts/p0_env_verification_container.py",
+      "mypaper/experiments/scripts/publish_p0_registry_record.py",
+      "mypaper/experiments/scripts/run_p0_formal.py",
+      "mypaper/scripts/build_baseline_registry.py",
+      "mypaper/scripts/create_p0_contract.py",
+      "mypaper/tests/datactl/test_p0_container_verification.py",
+      "mypaper/tests/datactl/test_p0_run_bundle.py"
+    ]
+  },
+  "redaction": {
+    "redacted_key_count": 0
+  },
+  "images": {
+    "django__django-10554": "sha256:3e799bbbf2aa8ad8201cf7fa1302d3a8c2d0885bcd8141dbfcf67ae9d68ab2d1",
+    "django__django-10880": "sha256:94e6ba5d96b1a1db8bc6fd117c03728d6a7453ddb723dc4484f48bd22efc968d",
+    "django__django-10914": "sha256:f26f0db931c6c1e785ab8287e1ea4f5f948846267db159deaf90b3fe7adea4e9",
+    "django__django-10999": "sha256:22a35ae325dc5abdd397b1d474d66aad62da6d23c4e9c8763478e82bcf63af7b",
+    "django__django-11066": "sha256:533a239ec38726f2cfe0ed08a18d081f71cfc9ec7c459e08fbfc0f39d19112bd",
+    "django__django-11119": "sha256:19e88bd69fb66bbf1b1ee7502c185fd074726eebf384f4c5334135acc9a297f3",
+    "django__django-11141": "sha256:f2decac6250608a5fa4edd0d388d34983a612c7d9951e6246591a7d3a61a8d66",
+    "django__django-11179": "sha256:23e061f0071647d4c459b2c3aa84081011080f57a4580727c16997cf01e0d477",
+    "django__django-11211": "sha256:22312ea6c7a536440aa0bae32e97a213d617b58dcbba962d7630c1b6ea635e0c",
+    "django__django-11276": "sha256:727317e7a8eb50abb663af37206c595a9171295157add746c3f2b3cc42da7323"
+  }
+}

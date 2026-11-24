@@ -1,0 +1,39 @@
+# P1 正式实验容器定义（Django / SymPy 主算法 B5、主对照 B4、强对照 B3 与组件消融）
+#
+# 铁律：
+#   - 禁止使用 :latest 或可变 tag；镜像一律按合同 images[].digest 强制注入。
+#   - 默认断网（network_mode: "none"），隐藏测试仅在独立派生评测镜像中运行。
+#   - 固定 locale / TZ / PYTHONHASHSEED，保障跨轮次确定性。
+
+name: mypaper-p1-formal
+
+services:
+  agent_sandbox:
+    image: ${MYPAPER_IMAGE_REF:?必须由调用方以 digest 形式注入}
+    cpus: "2.0"
+    mem_limit: 8g
+    network_mode: "none"
+    read_only: false
+    tmpfs:
+      - /tmp:size=2g
+    working_dir: /testbed
+    environment:
+      TZ: UTC
+      LC_ALL: C.UTF-8
+      LANG: C.UTF-8
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONHASHSEED: "0"
+      MYPAPER_ARM: ${MYPAPER_ARM:?必须显式声明执行臂 B4/B5/B3_fixed_order/A_*}
+    volumes:
+      - ${MYPAPER_OUT_ROOT:?必须由调用方注入宿主侧 raw 产物目录}:/workspace/out
+    command: >
+      sh -lc "
+        set -eu;
+        cd /testbed && git rev-parse HEAD > /workspace/out/container_head.txt;
+      "
+    stop_grace_period: 10s
+
+x-required-env:
+  MYPAPER_IMAGE_REF: "sha256:<64 hex>，单实例镜像 digest，来自冻结正式合同 images 段"
+  MYPAPER_ARM: "执行臂标识（B4 / B5 / B3_fixed_order / A_*）"
+  MYPAPER_OUT_ROOT: "宿主侧 raw 产物输出目录绝对路径"

@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0",
+  "kind": "model_health_report",
+  "verdict": "degraded",
+  "passed": false,
+  "checked_at": "2026-10-24T03:43:01Z",
+  "endpoint_ref": "http://172.19.50.70:4000/v1",
+  "model_id": "deepseek-v4-flash-local",
+  "model_version": "deepseek-v4-flash-0731",
+  "alias": "deepseek-local",
+  "confirmed_failures": [
+    "longer",
+    "longest"
+  ],
+  "notes": "longer,longest 档复测后仍未取回标记；退化在长度上非单调，已跨 5 档判定",
+  "outcomes": [
+    {
+      "tier": "short",
+      "filler_repeats": 1,
+      "needle": "CODE-3B07A467",
+      "prompt_tokens": 56,
+      "completion_tokens": 8,
+      "latency_seconds": 0.542,
+      "hit": true,
+      "error": "",
+      "response_excerpt": "CODE-3B07A467"
+    },
+    {
+      "tier": "medium",
+      "filler_repeats": 3,
+      "needle": "CODE-50D712F6",
+      "prompt_tokens": 106,
+      "completion_tokens": 8,
+      "latency_seconds": 0.492,
+      "hit": true,
+      "error": "",
+      "response_excerpt": "CODE-50D712F6"
+    },
+    {
+      "tier": "long",
+      "filler_repeats": 5,
+      "needle": "CODE-348CE1A6",
+      "prompt_tokens": 156,
+      "completion_tokens": 24,
+      "latency_seconds": 1.71,
+      "hit": false,
+      "error": "",
+      "response_excerpt": "CODE-348CEcare: 回答\n\n;?- \nog  test-Fall - ITCll; Lev"
+    },
+    {
+      "tier": "long",
+      "filler_repeats": 5,
+      "needle": "CODE-32972CC4",
+      "prompt_tokens": 155,
+      "completion_tokens": 7,
+      "latency_seconds": 0.498,
+      "hit": true,
+      "error": "",
+      "response_excerpt": "CODE-32972CC4"
+    },
+    {
+      "tier": "longer",
+      "filler_repeats": 10,
+      "needle": "CODE-01348F65",
+      "prompt_tokens": 278,
+      "completion_tokens": 24,
+      "latency_seconds": 1.7,
+      "hit": false,
+      "error": "",
+      "response_excerpt": "CODE-01348carefully-hand7 units: — ? REM ertempana.整形的--. 72"
+    },
+    {
+      "tier": "longer",
+      "filler_repeats": 10,
+      "needle": "CODE-AA52AF9A",
+      "prompt_tokens": 279,
+      "completion_tokens": 24,
+      "latency_seconds": 1.698,
+      "hit": false,
+      "error": "",
+      "response_excerpt": "CODE-AA52carenergyes. Capital _-1 -WE^XAAA0fq 0 ("
+    },
+    {
+      "tier": "longest",
+      "filler_repeats": 20,
+      "needle": "CODE-1E32A9FD",
+      "prompt_tokens": 530,
+      "completion_tokens": 24,
+      "latency_seconds": 1.644,
+      "hit": false,
+      "error": "",
+      "response_excerpt": "CODE-1career- given theralsonow  growths 0XTERS 3Dai8"
+    },
+    {
+      "tier": "longest",
+      "filler_repeats": 20,
+      "needle": "CODE-09E45B4B",
+      "prompt_tokens": 530,
+      "completion_tokens": 24,
+      "latency_seconds": 1.538,
+      "hit": false,
+      "error": "",
+      "response_excerpt": "CODE-09E45careminecolinsliq uentellh-全. &姿下\", material"
+    }
+  ],
+  "stage": "MODEL_HEALTH_GATE",
+  "tier": "exploratory"
+}

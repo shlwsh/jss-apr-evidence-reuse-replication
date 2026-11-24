@@ -1,0 +1,140 @@
+# 工作流契约（ESM 状态机）
+#
+# 状态、转移与强制守卫的唯一权威。运行时实现（src/state_machine.py）
+# 必须逐条对应本文件；本文件的 mandatory 守卫由
+# DQ-GATE-CONFLICT-001 与 DQ-GATE-EVID-001 机器验证。
+
+schema_version: "2.0"
+contract_id: mypaper-workflow
+version: v1
+applies_to_arms: [B2, B3, B4, B5]
+
+states:
+  - id: INIT
+    entry_condition: 收到任务
+    allowed_actions: [prepare_env, load_profile, pin_commit]
+    exit_to: [LOCALIZE, BLOCKED]
+    exit_condition: 环境就绪
+
+  - id: LOCALIZE
+    entry_condition: 环境就绪
+    allowed_actions: [llm_locate, code_search, static_probe]
+    exit_to: [GENERATE, ROUTE, BLOCKED]
+    exit_condition: 获得候选上下文
+
+  - id: GENERATE
+    entry_condition: 定位完成，或 ROUTE 要求修订
+    allowed_actions: [llm_generate]
+    exit_to: [PRECHECK, BLOCKED]
+    exit_condition: 产生 diff 与候选补丁哈希
+
+  - id: PRECHECK
+    entry_condition: 有候选补丁
+    allowed_actions: [diff_check, syntax_check, path_check]
+    exit_to: [VERIFY, GENERATE, BLOCKED]
+    exit_condition: 预检查通过
+
+  - id: VERIFY
+    entry_condition: 预检查通过
+    allowed_actions: [select_tests, run_tests, record_evidence]
+    exit_to: [ROUTE, FINALIZE, BLOCKED]
+    exit_condition: 获得可解释结果
+
+  - id: ROUTE
+    entry_condition: 任意反馈需要决策
+    allowed_actions: [eval_rules, acquire_fact, cost_route]
+    exit_to: [PRECHECK, GENERATE, VERIFY, FINALIZE, BLOCKED]
+    exit_condition: 完成决策
+
+  - id: FINALIZE
+    entry_condition: 通过完成门控
+    allowed_actions: [emit_patch, emit_evidence_summary]
+    exit_to: []
+    exit_condition: 终止
+
+  - id: BLOCKED
+    entry_condition: 环境无效、证据冲突或预算耗尽
+    allowed_actions: [report_blocked]
+    exit_to: []
+    exit_condition: 终止
+
+# ---------------------------------------------------------------------------
+# 四值谓词
+# ---------------------------------------------------------------------------
+predicates:
+  - name: validated
+    domain: candidate
+    values: [TRUE, FALSE, UNKNOWN, CONFLICT]
+    true_requires:
+      - 该 candidate 至少有一条 status == PASS 的证据
+      - 该证据的 h_patch == 当前 patch_hash
+      - 该证据的 h_env == 当前 env_hash
+      - 不存在同 scope 的 CONFLICT 证据
+      - 该证据未超过 valid_until
+    false_requires:
+      - 存在明确失败的证据且版本一致
+    unknown_triggers: [证据缺失, 环境快照不可用]
+    conflict_triggers:
+      - 同一 h_patch 下同一 scope 出现互相矛盾的可信结果
+    note: UNKNOWN 与 CONFLICT 一律不得当作 TRUE（硬约束 I4）。
+
+# ---------------------------------------------------------------------------
+# 强制守卫（不可跨越）
+# ---------------------------------------------------------------------------
+mandatory:
+  I1:
+    statement: 补丁未通过 diff_check 与 syntax_check 不得进入 VERIFY
+    enforced_by: [R01, R02]
+    gate: DQ-GATE-RULECAT-001
+
+  I2:
+    statement: 证据的 h_patch 与当前 patch_hash 不一致时不得支持新候选提交
+    enforced_by: [R03, R08]
+    gate: DQ-GATE-EVID-001
+
+  I3:
+    statement: 未获得 validated(candidate) == TRUE 不得 emit_patch
+    enforced_by: [R09]
+    gate: DQ-GATE-EVAL-001
+
+  I4:
+    statement: CONFLICT 不得被当作 TRUE 执行动作
+    enforced_by: [R12]
+    gate: DQ-GATE-CONFLICT-001
+
+  I5:
+    statement: collected == 0 且画像声明应有测试时不得标记成功
+    enforced_by: [R05]
+    gate: DQ-GATE-RULECAT-001
+
+  I6:
+    statement: 证据复用必须同时满足 command_sha256、h_patch、h_env 三者相等
+    enforced_by: [R07]
+    gate: DQ-GATE-EVID-001
+
+  I7:
+    statement: 只能声明「已运行测试集合通过」，禁止声明任务已修复
+    enforced_by: [R11]
+    gate: DQ-GATE-EVAL-001
+
+# ---------------------------------------------------------------------------
+# 泄漏边界
+# ---------------------------------------------------------------------------
+isolation:
+  agent_visible_during_execute:
+    - base_commit 检出的源码（只读挂载）
+    - 画像 facts
+    - 公开 issue 文本（不含 test_patch 与 gold patch）
+  agent_invisible_until_evaluate:
+    - test_patch
+    - FAIL_TO_PASS / PASS_TO_PASS 清单
+    - gold patch
+  enforcement:
+    - SEAL-RUNTIME 在 EVALUATE 之前对 Agent 侧文件系统封印
+    - EVALUATE 在独立容器中执行，镜像 digest 必须与 Agent 侧不同
+    - 判定方式见 DQ-GATE-EVAL-001
+
+event_log:
+  path: raw/events.jsonl
+  schema: mypaper/experiments/schemas/routing_event.schema.json
+  note: 每一个动作决策都必须落一条事件，否则该 RUN 不得进入注册表。

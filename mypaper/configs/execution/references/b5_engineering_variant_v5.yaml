@@ -1,0 +1,12 @@
+schema_version: '1.0'
+variant_id: B5-REAL-DJANGO-V23-ITERATION-2-JSON-OBJECT
+optimization_series_id: B5-V23-REAL-DJANGO-D1
+iteration: 2
+arm: B5
+scope: engineering_diagnostic
+algorithm_plan: docs-md/v2.3_20261025-160959_B5卡点优化与后续实施技术方案.md
+algorithm_revision: 'v2.3 iteration 2: use JSON object output after structured-output
+  parse failures'
+source_manifest:
+  path: mypaper/configs/execution/references/b5_engineering_source_manifest_v2.json
+  sha256: 7d6c357260f725f0dcc05a1e5c2a3062999ca8d081ad0e0e7c26e4616b7c3b5c

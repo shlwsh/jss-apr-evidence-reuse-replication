@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "唯一原生框架探索执行配置",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "backend", "tier", "task_id", "references", "model", "runtime", "evaluate"],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "backend": {"const": "mini-swe-agent-native"},
+    "tier": {"const": "exploratory"},
+    "task_id": {"type": "string", "minLength": 1},
+    "evaluate": {"type": "boolean"},
+    "features": {"type": "object", "additionalProperties": false,
+      "required": ["arm", "evidence_check", "cost_router"],
+      "properties": {"arm": {"enum": ["B4", "B5", "B3_fixed_order", "A_cheapest_first", "A_reuse_only", "A_no_stagnation", "A_no_early_submit"]},
+        "evidence_check": {"type": "boolean"}, "cost_router": {"type": "boolean"},
+        "routing_policy": {"enum": ["dynamic_cost", "fixed_order", "cheapest_first", "reuse_only"]},
+        "supervisor": {"type": "boolean"}, "probe_execution": {"type": "boolean"},
+        "early_submit": {"type": "boolean"}, "public_reproduction": {"type": "boolean"},
+        "stagnation_control": {"enum": ["off", "shadow", "on"]}}},
+    "references": {
+      "type": "object",
+      "required": ["baseline_registry", "manifest", "p0_evidence", "pricing", "runner_source", "schema_source", "source_helper"],
+      "additionalProperties": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+        "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}
+    },
+    "model": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "catalog_id", "api_base", "framework_version", "temperature", "max_tokens", "thinking", "upstream_config", "upstream_config_sha256", "submission_source"],
+      "properties": {
+        "upstream_config": {"type": "string", "minLength": 1},
+        "upstream_config_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "submission_source": {"enum": ["native_submission", "tracked_diff"]},
+        "name": {"type": "string", "minLength": 1}, "catalog_id": {"type": "string", "minLength": 1},
+        "api_base": {"const": "https://api.deepseek.com"}, "framework_version": {"type": "string", "minLength": 1},
+        "temperature": {"type": "number", "minimum": 0, "maximum": 2},
+        "max_tokens": {"type": "integer", "minimum": 1}, "thinking": {"enum": ["disabled", "enabled"]}
+      }
+    },
+    "runtime": {
+      "type": "object", "additionalProperties": false,
+      "required": ["step_limit", "cost_limit", "wall_time_limit_seconds", "tool_timeout", "model_timeout", "evaluator_timeout", "proxy"],
+      "properties": {
+        "step_limit": {"type": "integer", "minimum": 1}, "cost_limit": {"type": "number", "exclusiveMinimum": 0},
+        "wall_time_limit_seconds": {"type": "integer", "minimum": 1},
+        "tool_timeout": {"type": "integer", "minimum": 1}, "model_timeout": {"type": "integer", "minimum": 1},
+        "evaluator_timeout": {"type": "integer", "minimum": 1},
+        "model_max_attempts": {"type": "integer", "minimum": 1, "maximum": 5},
+        "model_retry_backoff_seconds": {"type": "number", "minimum": 0, "maximum": 60},
+        "reproduction_step_limit": {"type": "integer", "minimum": 1},
+        "reproduction_repeat_limit": {"type": "integer", "minimum": 2},
+        "reproduction_exploration_steps": {"type": "integer", "minimum": 1},
+        "reproduction_stagnation_abort_notices": {"type": "integer", "minimum": 1, "maximum": 10},
+        "reproduction_stagnation_abort_min_step_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+        "repair_stagnation_window_w": {"type": "integer", "minimum": 2, "maximum": 30},
+        "repair_stagnation_hits_k": {"type": "integer", "minimum": 1, "maximum": 10},
+        "proxy": {"enum": ["http://127.0.0.1:7897", "http://127.0.0.1:7890"]}
+      }
+    }
+  }
+}

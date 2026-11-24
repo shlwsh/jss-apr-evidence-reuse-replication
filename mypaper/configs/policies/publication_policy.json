@@ -1,0 +1,177 @@
+{
+  "schema_version": "2.0",
+  "policy_id": "mypaper-publication-policy",
+  "effective_from": "2026-10-22T00:00:00Z",
+  "description": "mypaper 唯一生产策略。claim_status 由本文件的规则按优先级顺序计算，第一条匹配者生效。禁止手写 claim_status。",
+  "enums": {
+    "claim_status": ["primary", "supporting", "context_only", "blocked"],
+    "integrity_status": ["verified", "reconstructed", "incomplete", "invalid"],
+    "capture_mode": ["observed", "reconstructed"],
+    "analysis_profile": [
+      "proportion",
+      "paired_numeric",
+      "latency_distribution",
+      "descriptive",
+      "null_informative"
+    ]
+  },
+  "rules": [
+    {
+      "rule_id": "PUB-INVALID-001",
+      "priority": 10,
+      "when": {"integrity_status": "invalid"},
+      "then": {"claim_status": "blocked", "reason": "integrity_status=invalid 一律 blocked"}
+    },
+    {
+      "rule_id": "PUB-MISSINGSTATS-001",
+      "priority": 20,
+      "when": {"stats_missing": true},
+      "then": {"claim_status": "blocked", "reason": "缺统计量或统计量非法"}
+    },
+    {
+      "rule_id": "PUB-CONFLICT-001",
+      "priority": 30,
+      "when": {"conflict": true},
+      "then": {"claim_status": "blocked", "reason": "同 result_id 多来源冲突，保留所有来源并阻塞，等待人工裁决"}
+    },
+    {
+      "rule_id": "PUB-EVALLEAK-001",
+      "priority": 40,
+      "when": {"y_source": "runtime_own_result"},
+      "then": {"claim_status": "blocked", "reason": "DQ-GATE-EVAL-001：Y 取自运行时自身结果而非隔离评测器"}
+    },
+    {
+      "rule_id": "PUB-PROFILELEAK-001",
+      "priority": 50,
+      "when": {"profile_ancestor_of_base_commit": false},
+      "then": {"claim_status": "blocked", "reason": "DQ-GATE-PROFILE-001：画像来源 commit 非 base_commit 祖先"}
+    },
+    {
+      "rule_id": "PUB-PROBESTATLEAK-001",
+      "priority": 60,
+      "when": {"probe_stats_reference_eval_split": true},
+      "then": {"claim_status": "blocked", "reason": "DQ-GATE-LEAK-001：探针统计量引用 test/eval 划分"}
+    },
+    {
+      "rule_id": "PUB-ARMATTR-001",
+      "priority": 70,
+      "when": {"main_algorithm_gain": true, "arms_not_both": true},
+      "then": {"claim_status": "blocked", "reason": "DQ-GATE-ARM-001：主算法增益未同时引用 B5 与 B4"}
+    },
+    {
+      "rule_id": "PUB-INVALIDUSE-001",
+      "priority": 80,
+      "when": {"invalid_evidence_use_count_gt": 0},
+      "then": {"claim_status": "blocked", "reason": "DQ-GATE-EVID-002：N_invalid_use > 0"}
+    },
+    {
+      "rule_id": "PUB-EVIDSTALE-001",
+      "priority": 90,
+      "when": {"stale_evidence_reused": true},
+      "then": {"claim_status": "blocked", "reason": "DQ-GATE-EVID-001：跨补丁复用过期证据"}
+    },
+    {
+      "rule_id": "PUB-CONFLICTDOWNGRADE-001",
+      "priority": 100,
+      "when": {"predicate_conflict_treated_as_true": true},
+      "then": {"claim_status": "blocked", "reason": "DQ-GATE-CONFLICT-001：CONFLICT 被降级为 TRUE"}
+    },
+    {
+      "rule_id": "PUB-PROXY-WRONG-ROUTE-001",
+      "priority": 105,
+      "when": {"wrong_route_proxy_substituted": true},
+      "then": {"claim_status": "blocked", "reason": "DQ-PUB-WRONG-ROUTE-PROXY-001：禁止以尝试级未解题比例或无真值置零替代决策级 wrong_route_rate"}
+    },
+    {
+      "rule_id": "PUB-SIMULATED-001",
+      "priority": 110,
+      "when": {"run_kind": "simulated"},
+      "then": {"claim_status": "context_only", "reason": "DQ-GATE-POLICY-001：simulated 结果上限 context_only"}
+    },
+    {
+      "rule_id": "PUB-RECONSTRUCTED-001",
+      "priority": 120,
+      "when": {"capture_mode": "reconstructed"},
+      "then": {"claim_status_cap": "supporting", "reason": "DQ-GATE-POLICY-002：reconstructed 上限 supporting"}
+    },
+    {
+      "rule_id": "PUB-INFERRED-001",
+      "priority": 130,
+      "when": {"value_origin": "inferred"},
+      "then": {"claim_status": "context_only", "reason": "规划文档示意数字不得成为论文主张，仅可作 method worked example"}
+    },
+    {
+      "rule_id": "PUB-INCOMPLETE-001",
+      "priority": 140,
+      "when": {"integrity_status": "incomplete"},
+      "then": {"claim_status_cap": "supporting", "reason": "证据不完整"}
+    },
+    {
+      "rule_id": "PUB-NOTREPRODUCED-001",
+      "priority": 150,
+      "when": {"claim_verdict": ["NOT_REPRODUCED", "NOT_EXECUTABLE"]},
+      "then": {"claim_status": "blocked", "reason": "复现判定未通过"}
+    },
+    {
+      "rule_id": "PUB-WITHCAVEAT-001",
+      "priority": 160,
+      "when": {"claim_verdict": ["REPRODUCED_WITH_CAVEAT", "REPRODUCED_PARTIAL"]},
+      "then": {"claim_status_cap": "supporting", "reason": "自动降级：含 WARN 或非关键 FAIL"}
+    },
+    {
+      "rule_id": "PUB-NOTAPPLICABLE-001",
+      "priority": 170,
+      "when": {"claim_verdict": "NOT_APPLICABLE"},
+      "then": {"claim_status": "context_only", "reason": "无 result_id 或无 baseline"}
+    },
+    {
+      "rule_id": "PUB-PRIMARY-TIER-001",
+      "priority": 200,
+      "when": {
+        "integrity_status": "verified",
+        "capture_mode": "observed",
+        "run_kind": "observed",
+        "tier": "paper_primary",
+        "claim_verdict": "REPRODUCED",
+        "stats_missing": false,
+        "conflict": false
+      },
+      "then": {"claim_status": "primary", "reason": "verified + observed + paper_primary + REPRODUCED"}
+    },
+    {
+      "rule_id": "PUB-SUPPORTING-DEFAULT",
+      "priority": 900,
+      "when": {},
+      "then": {"claim_status": "context_only", "reason": "兜底：未达 primary 条件的证据按 context_only 处理，禁止插入 catch-all primary"}
+    }
+  ],
+  "cap_order": ["context_only", "supporting", "primary"],
+  "cap_resolution": "min",
+  "derived_claim_rules": {
+    "null_informative": {
+      "when": {"denominator_is_zero": true},
+      "then": {"claim_status": "context_only", "record_as": "null", "forbid_zero_substitution": true},
+      "note": "cost_per_resolved 在 sum(Y)=0 时记 null，禁止设 0"
+    }
+  },
+  "required_report_metrics": [
+    "resolved_rate",
+    "mean_cost_per_task",
+    "cost_per_resolved",
+    "wall_time_p95"
+  ],
+  "conditional_report_metrics": {
+    "wrong_route_rate": {
+      "observation_unit": "decision",
+      "required_denominator": "decisions_with_truth > 0",
+      "when_unmeasured": {
+        "claim_status": "context_only",
+        "record_as": "null",
+        "usable_in_paper": false,
+        "forbid_zero_substitution": true,
+        "forbid_attempt_unresolved_proxy": true
+      },
+      "note": "仅当具备独立可判定的决策级真值(decisions_with_truth > 0)时可作为 primary/supporting 报告；缺失真值时记 null 与 context_only，严禁置 0 或用尝试级未解题比例代理。"
+    }
+  }
+}

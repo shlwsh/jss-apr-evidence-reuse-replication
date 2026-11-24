@@ -1,0 +1,64 @@
+schema_version: "2.0"
+config_id: b5_engineering_v1
+status: draft
+execution_enabled: false
+contract:
+  phase: null
+  tier: null
+contract_ref: null
+references: []
+assets:
+  dataset_ref: null
+  manifest_ref: null
+  baseline_ref: null
+  profile_ref: null
+model:
+  alias: null
+  model_id: null
+  model_version: null
+  temperature: null
+  top_p: null
+  seed: null
+  thinking_mode: null
+  response_format: null
+  max_output_tokens: null
+  expected_input_tokens: null
+  timeout_seconds: null
+  pricing_ref: null
+  endpoint_ref: null
+generation:
+  action_schedule: []
+  max_operations: null
+  max_turns_per_state: null
+  retry_policy_ref: null
+context:
+  window_max_chars: null
+  window_count: null
+  expansion_step: null
+candidate:
+  retry_base: null
+  max_retained: null
+  repeat_threshold: null
+verification:
+  command_ref: null
+  parser_ref: null
+  coverage_policy_ref: null
+routing:
+  router_policy_ref: null
+  probe_stats_ref: null
+  cost_model_ref: null
+budget:
+  max_calls: null
+  max_output_tokens: null
+  max_usd: null
+  max_tool_seconds: null
+  max_iterations: null
+  token_soft_limit: null
+  token_hard_limit: null
+  usd_soft_limit: null
+diagnostic:
+  cohort_ref: null
+  variant_ref: null
+  output_root: null
+  pause_after_unsuccessful_iterations: null
+authorization_ref: null

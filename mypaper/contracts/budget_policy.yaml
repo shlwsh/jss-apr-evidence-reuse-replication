@@ -1,0 +1,73 @@
+# 预算策略（budget_policy.yaml）
+#
+# 预算是「成本上界」的执行形式，不是事后统计口径。
+# 所有上限在评测前冻结；超限一律阻塞，不得「跑完再算」。
+#
+# token 侧阈值取自 docs-md/llm/token_policy.json（网关侧会话限额），
+# 两侧口径必须一致：网关限额是硬墙，本文件是研究口径的可复算声明。
+
+schema_version: "2.0"
+policy_id: mypaper-budget
+version: v1
+frozen: true
+frozen_at: "2026-10-23T00:00:00Z"
+frozen_by: project_owner
+
+applies_to_arms: [B1, B2, B3, B4, B5]
+
+token_budget:
+  per_task_soft_limit: 32000
+  per_task_hard_limit: 64000
+  per_call_min_reserve: 1024
+  estimator_safety_factor: 1.25
+  source_of_record: docs-md/llm/token_policy.json
+  note: >
+    soft_limit 触发降级（优先走确定性探针，减少模型轮次）；
+    hard_limit 触发阻塞并记 no_progress_loop_count。
+    预估量 = 实测均值 × safety_factor；safety_factor > 1 是为了避免
+    低估导致撞硬墙后 RUN 作废。
+
+usd_budget:
+  per_task_usd_soft_limit: 1.5
+  per_task_usd_hard_limit: 4.0
+  per_campaign_usd_hard_limit: 400.0
+  pricing_ref: mypaper/experiments/catalog/model_pricing.yaml
+  note: >
+    单价取 peak 档，故这里是上界；实际 off-peak 运行只会更低。
+    campaign 级上限按臂分摊，超出即停该臂，不得挪用其他臂预算。
+
+loop_limits:
+  max_turns: 30
+  max_retries: 3
+  max_no_progress_streak: 3
+  max_same_check_repeats: 2
+  on_exceed: BLOCK
+  rationale: >
+    「同检查连续相同结果」是无进展的直接信号。
+    连续两次相同结果后仍继续，就是把预算烧在确定性失败上——
+    这是消融 A5 要验证的成本项。
+
+component_budget:
+  # 端到端口径：三类成本分别设上限，防止某一类悄悄吃掉总预算
+  C_LLM:
+    max_share_of_task: 0.85
+  C_tool:
+    max_share_of_task: 0.12
+    note: 探针执行成本。超过说明规则命中太少，全靠模型试错。
+  C_runtime:
+    max_share_of_task: 0.10
+    note: 容器与 GPU 摊销。单列是为了让 K-6 成本转移可见。
+
+on_exceed:
+  hard_limit: BLOCK_AND_RECORD
+  soft_limit: DEGRADE_TO_PROBES
+  never: 静默提高上限 / 事后改预算 / 把超限 RUN 标为 resolved
+
+measurement:
+  per_task_usd_decimals: 6
+  aggregate_usd_decimals: 4
+  round_mode: half_even
+  source: |
+    raw/llm_usage.jsonl   -> C_LLM
+    raw/tool_usage.jsonl  -> C_tool, C_runtime
+  note: 换算在派生层做，禁止把换算后的美元值写回 raw。

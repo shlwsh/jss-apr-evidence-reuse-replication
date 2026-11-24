@@ -1,0 +1,150 @@
+# 仓库画像（RSP）—— SymPy
+#
+# 画像是「这个仓库长什么样」的事实集合，来源只能是仓库自身的文件。
+# 铁律：source_commit 必须是任务 base_commit 的祖先（DQ-GATE-PROFILE-001）。
+# 用到 base_commit 之后的文档 = 未来泄漏。
+#
+# D3 层定位（dataset_policy.yaml）：
+#   SymPy 只做**迁移性**验证。规则与探针统计量全部来自 D1（Django），
+#   此处**仅替换画像与规则事实**，不改算法（forbid_algorithm_change: true）。
+#   因此本画像的维护质量直接影响「跨仓库泛化」结论，不允许含糊。
+
+schema_version: "2.0"
+profile_id: sympy
+profile_version: v1
+repo: sympy/sympy
+language: python
+status: active
+
+source:
+  # 画像来源 commit：取本仓库全部 75 个 SWE-bench Verified 实例 base_commit
+  # 中最早的一个（2016-09-15）。它同时就是 sympy__sympy-11618 的 base_commit。
+  # 已对全部 75 个 base_commit 逐个执行 merge-base --is-ancestor，非后代数为 0。
+  # 复算命令（可由第三方独立复核）：
+  #   python scripts/verify_profile_ancestry.py --profile sympy
+  commit: "360290c4c401e386db60723ddb0109ed499c9f6e"
+  commit_verified: true
+  verified_against_base_commit: all_75_instances
+  commit_date: "2016-09-15T12:21:23-05:00"
+  commit_subject: "Merge pull request #11603 from ralphsol/patch-1"
+  files_inspected:
+    - setup.py
+    - tox.ini.sample
+    - bin/test
+  note: >
+    files_inspected 记录的是用于确定构建/测试命令的实际读取过的文件。
+    该 commit 处**没有** pytest.ini、没有 setup.cfg、没有 conftest.py。
+    完整文件清单可由 `git ls-tree -r <commit>` 复算，此处不虚报覆盖面。
+
+# ---------------------------------------------------------------------------
+# 环境构建
+# ---------------------------------------------------------------------------
+# ⚠ 命令依据 source.commit（2016-09）处的仓库实际文件，而非现代 SymPy 惯例。
+#   该时期的 SymPy 测试栈是自研的 bin/test，不是 pytest。
+#   证据：source.commit 处的 tox.ini.sample 写明
+#     commands = python bin/test []
+#   若沿用「SymPy = pytest」会直接导致测试收集数为 0，
+#   触发 R05（收集数为 0 且应有测试 = 失败）并被误判为 infra_invalid。
+#   这与 django.yaml 的 Django runtests.py 属同一类陷阱。
+environment:
+  base_image:
+    repository: python
+    tag: "3.11"
+    digest: null          # P0 由 scripts/fetch_images.sh --explicit 预取后回填
+    digest_status: pending_p0_provision
+  setup:
+    install_command: "pip install -e ."
+    # 2016 年的 setup.py 无 extras_require=test，故不用 -e .[test]
+    test_command: "python bin/test"
+    test_command_form: "python bin/test <test_file>"
+    compile_command: "python -m compileall -q sympy"
+  network_required_during_setup: true
+  network_note: >
+    依赖安装需要网络。这属于 P0 PROVISION 阶段的显式联网步骤，
+    不在 datactl 默认校验路径内（默认校验禁止联网）。
+  pinned_dependencies:
+    note: >
+      2016 年的 setup.py 依赖声明没有上限约束，直接 pip install 会拉到
+      当代版本并大概率失败（当代 mpmath/sympy 与该 commit 的代码不兼容）。
+      P0 必须先生成带上限的 lock 文件并提交，
+      否则「可复现」无从谈起 —— 这正是 K-1 风险（依赖漂移）。
+    lock_file: constraints/py3.lock
+    lock_status: pending_p0_provision
+
+# ---------------------------------------------------------------------------
+# 测试发现
+# ---------------------------------------------------------------------------
+test_discovery:
+  framework: sympy_custom_runner   # bin/test，非 pytest
+  runner_entrypoint: bin/test
+  runner_flags:
+    verbose: "-v"
+  expected_collected_when_healthy: "> 0"   # 健康环境下测试收集数必须 > 0
+  zero_collected_is_failure: true          # R05
+  markers: []
+  known_flaky_markers: []
+  marker_note: >
+    pytest 标记体系在 2016 年的 SymPy 中不存在。
+    此处保留空列表而非沿用，是为避免画像暗示仓库具备它实际没有的能力。
+
+# ---------------------------------------------------------------------------
+# 可形式化的确定性检查（R10 的依据）
+# ---------------------------------------------------------------------------
+deterministic_checks:
+  - check_id: SY-01
+    kind: patch_applicability
+    command: "git apply --check"
+    rule: R01
+  - check_id: SY-02
+    kind: syntax
+    command: "python -m compileall -q <changed_files>"
+    rule: R02
+  - check_id: SY-03
+    kind: import_smoke
+    command: "python -c 'import sympy'"
+    rule: R10
+  - check_id: SY-04
+    kind: target_test_module
+    command_template: "python bin/test <test_file>"
+    rule: R10
+
+# ---------------------------------------------------------------------------
+# 成本路由参数
+# ---------------------------------------------------------------------------
+probes:
+  - probe_id: SY-P01
+    description: 补丁套用性检查
+    kind: static
+    estimated_cost_usd: 0.0
+    expects: patch_applies
+    command_template: "git diff --check HEAD"
+  - probe_id: SY-P02
+    description: 语法编译检查
+    kind: static
+    estimated_cost_usd: 0.0
+    expects: syntax_ok
+    command_template: "python -m compileall -q {changed_files}"
+  - probe_id: SY-P03
+    description: 目标测试模块执行
+    kind: dynamic
+    estimated_cost_usd: null       # W5 依 model_pricing.yaml 冻结后回填
+    expects: test_result
+    command_template: "python bin/test {module}"
+  - probe_id: SY-P04
+    description: 更大范围回归测试
+    kind: dynamic
+    estimated_cost_usd: null
+    expects: regression_free
+    command_template: "python bin/test {module}"
+
+# ---------------------------------------------------------------------------
+# 维护
+# ---------------------------------------------------------------------------
+maintenance:
+  owner: null              # 待 project_owner 指定
+  reviewed_at: null
+  rule_costs_measured: false
+  note: >
+    画像维护成本是独立指标（K-2 风险）。D3 的画像与 D1 结构不同
+    （自研 bin/test vs 自研 runtests.py），这正是「跨仓库泛化」要检验的：
+    规则能否在新仓库只换画像与规则事实、不改算法就继续工作。

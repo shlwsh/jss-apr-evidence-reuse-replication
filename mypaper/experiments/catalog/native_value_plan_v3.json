@@ -1,0 +1,212 @@
+{
+  "schema_version": "2.0",
+  "plan_id": "native_value_plan_v3",
+  "created_at": "2026-10-29T11:05:00+08:00",
+  "status": "pre_registered",
+  "purpose": "在四个从未参与算法开发与任何一轮工程验证、且具备 P0 环境观测的 Django 实例上，度量 B5 相对 B4 的独立修复有效性非劣、模型估算成本下降，以及下降中可由证据路由事件直接审计的比例。",
+  "supersedes": "native_value_plan_v2",
+  "supersede_reason": "v2 的 sample_plan.exposure_note 声称 10880 与 10999 未被工程验证使用，但机读暴露台账（native_exposure_ledger_v1）显示二者均已产生过 session_events.jsonl（v18 value round1 与 v20 smoke），且 v21 的公开基线资格规则正是依据 10880 的 ERROR 归因观察修订而来。样本声明与证据冲突，因此 v3 收紧样本集合，并在运行前以台账核查取代人工声明。",
+  "metric_catalog_ref": {
+    "path": "mypaper/experiments/catalog/metric_catalog.yaml",
+    "sha256": "32ca198293237c09be1eb98719432d99a02b392b244ad23cbfa60056f8a6487b"
+  },
+  "exposure_audit": {
+    "ledger_path": "mypaper/experiments/catalog/native_exposure_ledger_v1.json",
+    "ledger_sha256": "42eff4660c88299c9f4ff5add1fe7113890bd97becd26936260f36e0f57d0276",
+    "ledger_builder": "mypaper/scripts/native_exposure_ledger.py --build",
+    "rule": "证据树中存在该实例的 session_events.jsonl 即视为已暴露；清单、基线索引、P0 环境观测不构成暴露。",
+    "pre_run_check": "python scripts/native_exposure_ledger.py --check-plan --plan experiments/catalog/native_value_plan_v3.json --output <run_dir>/exposure_check.json（exit 0 = 样本与台账互斥）",
+    "exposed_at_plan_time": [
+      "django__django-10554",
+      "django__django-10880",
+      "django__django-10999",
+      "django__django-10914",
+      "django__django-11211",
+      "django__django-11276"
+    ],
+    "exclusion_reasons": {
+      "django__django-10554": "v19 value round2 被中断的运行中已产生 B4 轨迹",
+      "django__django-10880": "v18 value round1 与 v20 smoke 已产生轨迹；v21 的 ERROR 归因规则据其观察修订",
+      "django__django-10999": "v18 value round1 已产生 B4 轨迹与公开输入产物",
+      "django__django-10914": "v15-v17 三轮工程验证开发实例",
+      "django__django-11211": "v15-v17 三轮工程验证开发实例",
+      "django__django-11276": "v15-v17 三轮工程验证开发实例"
+    }
+  },
+  "algorithm_binding": {
+    "note": "本次验证绑定的算法与配置字节；改动任一文件都必须派生新版本配置并重新预注册。",
+    "b4_config": {"path": "mypaper/configs/execution/native_b4_evidence_v21.yaml", "sha256": "b572e703bb29f3334a50f8dc7592f4e18e844bbc11a216663ac43d1717a92e87"},
+    "b5_config": {"path": "mypaper/configs/execution/native_b5_features_v21.yaml", "sha256": "9bd47b8a46108e4dcc4e8ba13fe82d1d60b19c106063a3ce1a871f495b1404b5"},
+    "runner_source": {"path": "mypaper/experiments/runner/native_execution.py", "sha256": "c88bad6497df8d4fedf87c8efdb7fb3fa2a87b9dd140627f43d3afd194d23d51"},
+    "public_validation_source": {"path": "mypaper/experiments/runner/native_public_validation.py", "sha256": "af1383d5d7b292c53c516dfc8fac4654394607bc0efc6eb967ffe8948707914b"},
+    "metrics_source": {"path": "mypaper/experiments/runner/native_metrics.py", "sha256": "0ef2733aaf9899746a120d8c5477a643d08916fc191ee87ab34c5c455bc44d3d"},
+    "pair_source": {"path": "mypaper/experiments/runner/native_pair.py", "sha256": "6e838103e6c9e10e1d538b1f6ba68ccdbef941af7d51cf214c264244771a34c2"}
+  },
+  "design_change_from_v2": {
+    "sample": "由 6 任务收缩为 4 任务：只有这 4 个实例同时满足「未被暴露」与「具备有效 P0 环境观测与本机镜像」。",
+    "exposure_verification": "由人工声明改为机读台账核查；运行前必须通过 exposure_check。",
+    "pairing": "independent（两臂独立运行，B5 不以 B4 的结果为启动前提）。",
+    "no_information_leak": "B5 只接收与 B4 完全相同的公开 issue、同一份封存公开复现脚本和同一套模型/预算设置；不接收 B4 的补丁、模型轨迹、工具记录、评测结果或任何评测答案。",
+    "shared_input": "公开复现脚本在配对前生成一次并封存，两臂使用同一份字节；共同生成费用按实际发生额等额分摊到两臂。",
+    "unchanged": "B4 与 B5 的配置差异仅限 features.arm 与 features.cost_router（离线逐键核查）；阈值与统计方法相对 v2 不变。"
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "statement": "B5 在配对运行中保持与 B4 相同的独立修复有效性（非劣）。",
+      "primary_metrics": ["resolved_rate", "paired_delta_resolved_rate"],
+      "gate": "effectiveness_non_inferiority"
+    },
+    {
+      "claim_id": "C2",
+      "statement": "B5 在配对运行中降低模型估算成本。",
+      "primary_metrics": ["mean_cost_per_task", "cost_ratio_b5_over_b4", "cost_per_resolved"],
+      "gate": "cost_reduction"
+    },
+    {
+      "claim_id": "C3",
+      "statement": "成本下降中可归因于证据路由的部分具有动作身份与证据绑定，且不存在无效证据复用；同时报告可审计省略在配对级调用差额中的份额，避免用未归因差额冒充机制收益。",
+      "primary_metrics": ["wrong_route_rate", "abstain_rate", "invalid_evidence_reuse", "auditable_share_of_paired_model_call_reduction"],
+      "gate": "mechanism_attribution"
+    },
+    {
+      "claim_id": "C4",
+      "statement": "B5 不引入测试回归、缺项或身份失配。",
+      "primary_metrics": ["resolved_rate", "regressed_total", "missing_total", "identity_invalid_total"],
+      "gate": "safety"
+    }
+  ],
+  "sample_plan": {
+    "split": "dev",
+    "layer": "D1",
+    "exposure": "unexposed_by_algorithm_development",
+    "exposure_note": "所选四个实例在暴露台账 native_exposure_ledger_v1 中均无 session_events.jsonl 记录，即未参与 B4/B5 算法实现、提示词调优、v15-v21 任何一轮工程验证。",
+    "task_ids": [
+      "django__django-11066",
+      "django__django-11119",
+      "django__django-11141",
+      "django__django-11179"
+    ],
+    "repetitions": 2,
+    "planned_pairs": 8,
+    "min_n_for_primary": 30,
+    "min_n_note": "与 metric_catalog.yaml 的 proportion/paired_numeric profile 一致；8 个配对不足 primary 门槛，输出只能标记为 engineering_signal_only。",
+    "no_substitution_rule": "失败配对保留原样，不追加重复、不替换任务、不只保留较优重复；若某实例不具备有效 P0 观测或本机镜像则整项判为不可执行，不得以其他实例顶替。",
+    "coverage_limit": "P0 环境观测只覆盖 10 个实例（6 个已暴露 + 本计划 4 个），因此未暴露且可执行的验证样本上限为 4 个任务。要提高样本量必须先扩展 P0 观测覆盖，这属于独立的受控运维动作。"
+  },
+  "metric_mapping": [
+    {
+      "metric_id": "resolved_rate",
+      "native_source": "b4|result.json:evaluation.resolved / b5|result.json:evaluation.resolved",
+      "direction": "higher_is_better",
+      "note": "必须来自独立评测器；公开复现通过不等于修复成立。"
+    },
+    {
+      "metric_id": "paired_delta_resolved_rate",
+      "native_source": "配对内 b5_resolved - b4_resolved",
+      "direction": "higher_is_better",
+      "statistical_test": "mcnemar_exact"
+    },
+    {
+      "metric_id": "mean_cost_per_task",
+      "native_source": "session_summary.json:estimated_model_cost_usd（含共同准备费用分摊）",
+      "direction": "lower_is_better",
+      "statistical_test": "task_clustered_paired_bootstrap",
+      "note": "模型估算费用，不是供应商账单，不含宿主与 Docker 成本。"
+    },
+    {
+      "metric_id": "cost_ratio_b5_over_b4",
+      "native_source": "derived: sum(cost_b5) / sum(cost_b4)",
+      "direction": "lower_is_better"
+    },
+    {
+      "metric_id": "llm_calls_per_task",
+      "native_source": "session_events.jsonl:model_request 计数",
+      "direction": "lower_is_better",
+      "statistical_test": "task_clustered_paired_bootstrap"
+    },
+    {
+      "metric_id": "input_tokens_per_task",
+      "native_source": "session_summary.json:input_tokens",
+      "direction": "lower_is_better"
+    },
+    {
+      "metric_id": "output_tokens_per_task",
+      "native_source": "session_summary.json:output_tokens",
+      "direction": "lower_is_better"
+    },
+    {
+      "metric_id": "cached_tokens_per_task",
+      "native_source": "session_summary.json:cached_tokens",
+      "direction": "informational"
+    },
+    {
+      "metric_id": "wrong_route_rate",
+      "native_source": "derived/route_audit（逐决策真值判定）",
+      "direction": "lower_is_better",
+      "denominator_rule": "分母只含真值可判定的路由决策；回退到模型调用不计分母。"
+    },
+    {
+      "metric_id": "abstain_rate",
+      "native_source": "derived/route_audit",
+      "direction": "informational",
+      "note": "必须与 wrong_route_rate 同表报告，防止全部回退掩盖机制空转。"
+    },
+    {
+      "metric_id": "invalid_evidence_reuse",
+      "native_source": "session_evidence.json 与原始文件字节复核",
+      "direction": "lower_is_better",
+      "must_equal_zero_for_primary": true
+    },
+    {
+      "metric_id": "auditable_share_of_paired_model_call_reduction",
+      "native_source": "derived: attributed_omitted_model_calls / sum(max(0, b4_model_requests - b5_model_requests))",
+      "direction": "informational",
+      "note": "衡量配对级模型调用差额中有多少能被证据绑定的事件直接解释；该比例低说明总差额主要来自模型轨迹随机性，而不是机制收益。"
+    }
+  ],
+  "statistics": {
+    "method": "task_clustered_paired_bootstrap",
+    "cluster_key": "instance_id",
+    "resamples": 10000,
+    "seed": 20261029,
+    "confidence": 0.95,
+    "secondary_tests": ["exact_sign_test", "exact_permutation_test", "mcnemar_exact", "wilson_interval"]
+  },
+  "acceptance": {
+    "engineering_signal": {
+      "effectiveness_non_inferiority_margin": 0.1,
+      "minimum_cost_reduction": 0.1,
+      "minimum_improved_tasks": 2,
+      "minimum_improved_tasks_note": "4 个任务中的 2 个，与 v2 的 3/6 同比例（50%）。",
+      "minimum_attributed_omissions": 1,
+      "minimum_auditable_share_of_paired_model_call_reduction": 0.1,
+      "require_omission_evidence_binding": true,
+      "require_zero_regression_and_missing": true,
+      "require_ci_lower_bound_above_zero": false
+    },
+    "primary_claim": {
+      "minimum_cost_reduction": 0.05,
+      "require_ci_lower_bound_above_zero": true,
+      "min_n_for_primary": 30,
+      "minimum_auditable_share_of_paired_model_call_reduction": 0.25
+    }
+  },
+  "analysis_rules": [
+    "所有阈值、统计方法、任务集合、重复次数在运行前固定；运行后不得替换任务、重复次数或阈值。",
+    "运行前必须通过暴露台账核查（exposure_check.json，exit 0）；未通过则整批不得开始。",
+    "无法定位到动作的调用差额记为轨迹差异，不计入路由收益；同时必须报告可审计省略占配对级差额的份额。",
+    "共同准备费用按实际发生额等额分摊，不从费用比较中删除。",
+    "失败、阻断、超预算的配对按原样保留并计入分母，不做删失。",
+    "B4 未通过资格时 B5 仍需执行（independent 协议）；其配对进入有效性与成本的分母。",
+    "本计划不覆盖概率成本路由的校准；probe_stats 保持未测状态。",
+    "工程信号结论不得写成论文 primary 主张，也不得写入结果宏。"
+  ],
+  "boundaries": [
+    "样本量 8 个配对低于 primary 要求的 30，输出必须标记 engineering_signal_only。",
+    "结论范围限于 Django 单仓库与所选模型，不外推到跨仓库或总体统计。",
+    "模型权重版本未经独立验证，temperature 0 不保证托管接口逐次输出相同。",
+    "B4 与 B5 共享同一份公开复现脚本；因此共同准备阶段对两臂是共同成本，不构成单臂优势来源。",
+    "本次执行后这四个实例同样进入暴露台账，后续迭代必须使用新的未暴露样本。"
+  ]
+}

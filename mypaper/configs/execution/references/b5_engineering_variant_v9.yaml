@@ -1,0 +1,14 @@
+schema_version: '1.0'
+variant_id: B5-REAL-DJANGO-V1-1-ITERATION-4-W4-ONE-SHOT
+optimization_series_id: B5-V23-REAL-DJANGO-D1
+iteration: 4
+arm: B5
+scope: engineering_diagnostic
+algorithm_plan: docs-md/v1.0_20261025-194200_B5第四轮前卡点闭环优化方案.md
+algorithm_revision: 'iteration 4 after the three-round human handoff: strict schema
+  parsing, source-bound atomic candidate edits, candidate-bound diagnostics, configured
+  syntax repair, baseline-first qualification, inference-only environment, candidate-only
+  evaluator guard, finite shadow budget, and one W4 diagnostic only'
+source_manifest:
+  path: mypaper/configs/execution/references/b5_engineering_source_manifest_v5.json
+  sha256: 746538eb8f8baca5c98944ef4f949706bfa53c15d58c5d39a05f4678c0c36688

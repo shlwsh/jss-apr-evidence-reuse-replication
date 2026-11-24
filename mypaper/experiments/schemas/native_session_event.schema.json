@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "原生参照会话追加事件",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "session_id", "seq", "event_id", "at", "kind", "data"],
+  "properties": {
+    "schema_version": {"const": "2.0"}, "session_id": {"type": "string", "minLength": 1},
+    "seq": {"type": "integer", "minimum": 0}, "event_id": {"type": "string", "minLength": 1},
+    "at": {"type": "string", "format": "date-time"}, "kind": {"type": "string", "minLength": 1},
+    "data": {"type": ["object", "array"]}
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "2.0",
+  "phase": "pre",
+  "capture_mode": "observed",
+  "captured_at": "2026-11-23T02:58:19Z",
+  "run_id": "RUN-20261123T025819Z-836b7c",
+  "host": {
+    "host_id": "REF-LNX-CONTAINER-2C",
+    "os_family": "linux",
+    "os_release": "Linux-6.14.0-1013-nvidia-aarch64-with-glibc2.39",
+    "kernel_version": "#13-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 29 06:01:19 UTC 2025",
+    "cpu_model": "aarch64",
+    "cpu_count": 20,
+    "container_runtime": "docker 28.5.1"
+  },
+  "runtime": {
+    "python_version": "3.12.3",
+    "python_implementation": "CPython",
+    "locale": "zh_CN.utf8",
+    "timezone": ""
+  },
+  "environment_variables": {
+    "LANG": "zh_CN.utf8"
+  },
+  "git": {
+    "commit": "fde410aa71a6bb345527a00858e8ef1683e315f3",
+    "clean_tree": false,
+    "dirty_paths": [
+      "mypaper/experiments/contracts/_session_authorization.json",
+      "mypaper/experiments/scripts/seal_p1_campaign_runs.py",
+      "docs-md/audit-evidence/t21_full_v33_summary_20261123.json",
+      "mypaper/experiments/contracts/EXP-P1-B4-DJANGO-V3.json",
+      "mypaper/experiments/contracts/EXP-P1-B4-SYMPY-V2.json",
+      "mypaper/experiments/contracts/EXP-P1-B5-DJANGO-V3.json",
+      "mypaper/experiments/contracts/EXP-P1-B5-SYMPY-V2.json",
+      "mypaper/experiments/runs/RUN-20261123T025819Z-11da32/",
+      "mypaper/experiments/runs/RUN-20261123T025819Z-836b7c/",
+      "mypaper/experiments/runs/RUN-20261123T025819Z-871adf/"
+    ]
+  },
+  "redaction": {
+    "redacted_key_count": 0
+  },
+  "images": {
+    "sympy__sympy-12419": "sha256:f78a02916b66645a5325eb515192081890cfc77a103202d5b611d3b2d4b77893",
+    "sympy__sympy-12481": "sha256:bb526b7d1c4a160d96d3ab925a6b382194a19bf77a72df71e220ce19fe924e7f",
+    "sympy__sympy-12489": "sha256:97d5e3120174bd85719c4e96148c9a1fefc3360f9c276fbea417f9167d0ee8f9",
+    "sympy__sympy-13031": "sha256:067e63442eb90f260defbdd2ecb27bb8389449ba889cc7f98fbb1c7585e37b49",
+    "sympy__sympy-13480": "sha256:e6f975f907a4785cd6ece52754b3192fe69bba309cf4bc24598725dc0a1807d4",
+    "sympy__sympy-13551": "sha256:42cf3d31011204d6220acf6b415046ea3caee46640f51137ad062cebc868240c",
+    "sympy__sympy-14711": "sha256:c5366c33ed254ded2f8b39f7350deada09fc6ff5b1fe252041d10844fab54997",
+    "sympy__sympy-15017": "sha256:6bf2b82cdba92ff0030985067ef0dc74880be2cde224ec10e6da443a21925cfb",
+    "sympy__sympy-15345": "sha256:49fa46483cdfdc4d806eadfb39f7cb50ef608fb5037ccb6d38687984f3e9fa34",
+    "sympy__sympy-15809": "sha256:106c6882b193223962fe6bf7ce76b14b3e395c7e0ffc64f5361b6a410a108ab7",
+    "sympy__sympy-15976": "sha256:d5fa92a5a917478d7ac91c9e48e0cda9b1415a61535acbd5f02d8b9c6a5f498c",
+    "sympy__sympy-16766": "sha256:31178dfc1eabbcb5b6b8f569c4cbe60dd0eecf423bbf99223d125e08f3b5444a",
+    "sympy__sympy-16792": "sha256:2cb71c3fea9be968b204a39cb1af5d178f32af3cf916b0383f51c65f9c3181ab",
+    "sympy__sympy-16886": "sha256:8e68941a90d2b34aaedf409876a2353e3ffc7cb8b70c90bb543bea626c5da085",
+    "sympy__sympy-17318": "sha256:dac5e27382a309b8dd1e6bc6aa4fe4dc3cb8c8384c6d5d516ea4c18e08fa06fd",
+    "sympy__sympy-17655": "sha256:01af1e0f248307413b8c1a599b23ece96be0067f407aa1fb5e917f180f5e2ced"
+  }
+}

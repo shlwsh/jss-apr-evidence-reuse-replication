@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.0",
+  "artifact_id": "fig1_django_three_arm_comparison",
+  "artifact_type": "figure",
+  "artifact_path": "paper/figures/fig1_django_three_arm_comparison.pdf",
+  "artifact_sha256": "cdb5dbd6b7326e5c260e3a4ae5fff94ceece82ced201aea2e2546fe1b47cd00f",
+  "png_sha256": "e31093338b1307606c526c5d26098c5dd2cddf674f7851e9fa2fee5439761b0f",
+  "dpi": 300,
+  "generated_at": "2026-11-24T03:14:40Z",
+  "generator": {
+    "path": "experiments/scripts/generate_jss_paper_artifacts.py",
+    "commit": "52d81efc2b8aaccb495683fc65f29054f603f6ae",
+    "version": "1.2"
+  },
+  "inputs": [
+    {
+      "result_id": "RQ1_RESOLVED_RATE_DJANGO_DEV32_B4",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_RESOLVED_RATE_DJANGO_DEV32_B5",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_RESOLVED_RATE_DJANGO_DEV32_B3_FIXED",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_MEAN_COST_DJANGO_DEV32_B4",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_MEAN_COST_DJANGO_DEV32_B5",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_MEAN_COST_DJANGO_DEV32_B3_FIXED",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_COST_PER_RESOLVED_DJANGO_DEV32_B4",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_COST_PER_RESOLVED_DJANGO_DEV32_B5",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_COST_PER_RESOLVED_DJANGO_DEV32_B3_FIXED",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_LLM_CALLS_DJANGO_DEV32_B4",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_LLM_CALLS_DJANGO_DEV32_B5",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_LLM_CALLS_DJANGO_DEV32_B3_FIXED",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    }
+  ],
+  "transform": {
+    "transform_id": "jss_django_three_arm_dot_comparison",
+    "script_sha256": "94585d26f1ffa6e065b3bf0c0241e25690efa03af4a4b5e5faec930d7b9270db",
+    "style_module": "paper/figures/plot_style.py",
+    "parameters": {
+      "style_sha256": "48a18870c39387c71c3f43ed0898aed61d9b3dd6d3ea3401275e834d70d0c308",
+      "python": "3.12.3",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5"
+    }
+  },
+  "gate_check": {
+    "exit_code": 0,
+    "checked_at": "2026-11-24T03:14:40Z"
+  }
+}

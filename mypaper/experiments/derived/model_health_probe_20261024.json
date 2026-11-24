@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0",
+  "kind": "model_health_report",
+  "verdict": "degraded",
+  "passed": false,
+  "checked_at": "2026-10-24T03:31:37Z",
+  "endpoint_ref": "http://172.19.50.70:4000/v1",
+  "model_id": "deepseek-v4-flash-local",
+  "model_version": "deepseek-v4-flash-0731",
+  "alias": "deepseek-local",
+  "confirmed_failures": [
+    "longer",
+    "longest"
+  ],
+  "notes": "longer,longest 档复测后仍未取回标记；退化在长度上非单调，已跨 5 档判定",
+  "outcomes": [
+    {
+      "tier": "short",
+      "filler_repeats": 1,
+      "needle": "CODE-3B07A467",
+      "prompt_tokens": 56,
+      "completion_tokens": 8,
+      "latency_seconds": 0.484,
+      "hit": true,
+      "error": "",
+      "response_excerpt": "CODE-3B07A467"
+    },
+    {
+      "tier": "medium",
+      "filler_repeats": 3,
+      "needle": "CODE-50D712F6",
+      "prompt_tokens": 106,
+      "completion_tokens": 8,
+      "latency_seconds": 0.473,
+      "hit": true,
+      "error": "",
+      "response_excerpt": "CODE-50D712F6"
+    },
+    {
+      "tier": "long",
+      "filler_repeats": 5,
+      "needle": "CODE-348CE1A6",
+      "prompt_tokens": 156,
+      "completion_tokens": 24,
+      "latency_seconds": 1.728,
+      "hit": false,
+      "error": "",
+      "response_excerpt": "CODE-348CEcarekia atds!  ersona::\n\n\n Akine\".\"  Español de"
+    },
+    {
+      "tier": "long",
+      "filler_repeats": 5,
+      "needle": "CODE-32972CC4",
+      "prompt_tokens": 155,
+      "completion_tokens": 7,
+      "latency_seconds": 0.458,
+      "hit": true,
+      "error": "",
+      "response_excerpt": "CODE-32972CC4"
+    },
+    {
+      "tier": "longer",
+      "filler_repeats": 10,
+      "needle": "CODE-01348F65",
+      "prompt_tokens": 278,
+      "completion_tokens": 24,
+      "latency_seconds": 1.603,
+      "hit": false,
+      "error": "",
+      "response_excerpt": "CODE-01348care: <<error _478 ́snow (201 | F=—-\n\nHaqawi"
+    },
+    {
+      "tier": "longer",
+      "filler_repeats": 10,
+      "needle": "CODE-AA52AF9A",
+      "prompt_tokens": 279,
+      "completion_tokens": 24,
+      "latency_seconds": 1.605,
+      "hit": false,
+      "error": "",
+      "response_excerpt": "CODE-AA52care —, nohtam 45 +  ［Uppold.ifextali s"
+    },
+    {
+      "tier": "longest",
+      "filler_repeats": 20,
+      "needle": "CODE-1E32A9FD",
+      "prompt_tokens": 530,
+      "completion_tokens": 24,
+      "latency_seconds": 1.666,
+      "hit": false,
+      "error": "",
+      "response_excerpt": "CODE-1careby-2000-units何 3 版图，提醒 ʹ: [ "
+    },
+    {
+      "tier": "longest",
+      "filler_repeats": 20,
+      "needle": "CODE-09E45B4B",
+      "prompt_tokens": 530,
+      "completion_tokens": 24,
+      "latency_seconds": 1.506,
+      "hit": false,
+      "error": "",
+      "response_excerpt": "CODE-09E45careerjzafre insight Ids!  ∪风险】  ], Ucvs"
+    }
+  ],
+  "stage": "MODEL_HEALTH_GATE",
+  "tier": "exploratory"
+}

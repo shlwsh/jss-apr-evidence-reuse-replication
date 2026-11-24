@@ -1,0 +1,373 @@
+{
+  "schema_version": "1.0",
+  "kind": "model_degradation_diagnosis",
+  "stage": "MODEL_DEGRADATION_DIAG",
+  "tier": "exploratory",
+  "endpoint_ref": "http://172.19.50.70:4000/v1",
+  "alias": "deepseek-local",
+  "model_version": "deepseek-v4-flash-0731",
+  "cases": [
+    {
+      "case": "plain/1",
+      "expect": null,
+      "prompt_chars": 195,
+      "prompt_tokens": 42,
+      "completion_tokens": 2,
+      "finish_reason": "stop",
+      "latency_seconds": 0.456,
+      "response": "OK",
+      "hit": false,
+      "hit_meaning": "degraded_detected"
+    },
+    {
+      "case": "word/1",
+      "expect": "checksum",
+      "prompt_chars": 288,
+      "prompt_tokens": 59,
+      "completion_tokens": 4,
+      "finish_reason": "stop",
+      "latency_seconds": 0.349,
+      "response": "nightly backup",
+      "hit": false,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "hex/1",
+      "expect": "CODE-77D71D0E",
+      "prompt_chars": 225,
+      "prompt_tokens": 57,
+      "completion_tokens": 9,
+      "finish_reason": "stop",
+      "latency_seconds": 0.404,
+      "response": "CODE-77D71D0E",
+      "hit": true,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "plain/3",
+      "expect": null,
+      "prompt_chars": 473,
+      "prompt_tokens": 92,
+      "completion_tokens": 2,
+      "finish_reason": "stop",
+      "latency_seconds": 0.369,
+      "response": "OK",
+      "hit": false,
+      "hit_meaning": "degraded_detected"
+    },
+    {
+      "case": "word/3",
+      "expect": "checksum",
+      "prompt_chars": 566,
+      "prompt_tokens": 109,
+      "completion_tokens": 4,
+      "finish_reason": "stop",
+      "latency_seconds": 0.432,
+      "response": "nightly backup",
+      "hit": false,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "hex/3",
+      "expect": "CODE-2FF894DC",
+      "prompt_chars": 503,
+      "prompt_tokens": 105,
+      "completion_tokens": 7,
+      "finish_reason": "stop",
+      "latency_seconds": 0.482,
+      "response": "CODE-2FF894DC",
+      "hit": true,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "plain/5",
+      "expect": null,
+      "prompt_chars": 751,
+      "prompt_tokens": 142,
+      "completion_tokens": 2,
+      "finish_reason": "stop",
+      "latency_seconds": 0.393,
+      "response": "OK",
+      "hit": false,
+      "hit_meaning": "degraded_detected"
+    },
+    {
+      "case": "word/5",
+      "expect": "checksum",
+      "prompt_chars": 844,
+      "prompt_tokens": 159,
+      "completion_tokens": 4,
+      "finish_reason": "stop",
+      "latency_seconds": 0.423,
+      "response": "nightly backup",
+      "hit": false,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "hex/5",
+      "expect": "CODE-AED370A6",
+      "prompt_chars": 781,
+      "prompt_tokens": 155,
+      "completion_tokens": 24,
+      "finish_reason": "length",
+      "latency_seconds": 1.717,
+      "response": "CODE-AED370carel' ino:10UJANBc8x9oD0I",
+      "hit": false,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "plain/10",
+      "expect": null,
+      "prompt_chars": 1446,
+      "prompt_tokens": 267,
+      "completion_tokens": 2,
+      "finish_reason": "stop",
+      "latency_seconds": 0.398,
+      "response": "OK",
+      "hit": false,
+      "hit_meaning": "degraded_detected"
+    },
+    {
+      "case": "word/10",
+      "expect": "checksum",
+      "prompt_chars": 1539,
+      "prompt_tokens": 284,
+      "completion_tokens": 4,
+      "finish_reason": "stop",
+      "latency_seconds": 0.436,
+      "response": "nightly backup",
+      "hit": false,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "hex/10",
+      "expect": "CODE-FB199397",
+      "prompt_chars": 1476,
+      "prompt_tokens": 277,
+      "completion_tokens": 24,
+      "finish_reason": "length",
+      "latency_seconds": 1.677,
+      "response": "CODE-FB199carep..net \"; 7F>, by 1970s-era, witnessing",
+      "hit": false,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "plain/20",
+      "expect": null,
+      "prompt_chars": 2836,
+      "prompt_tokens": 517,
+      "completion_tokens": 2,
+      "finish_reason": "stop",
+      "latency_seconds": 0.372,
+      "response": "OK",
+      "hit": false,
+      "hit_meaning": "degraded_detected"
+    },
+    {
+      "case": "word/20",
+      "expect": "checksum",
+      "prompt_chars": 2929,
+      "prompt_tokens": 534,
+      "completion_tokens": 24,
+      "finish_reason": "length",
+      "latency_seconds": 1.4,
+      "response": "The text does not specify any additional value recorded alongside the checkscare = nullX,.neticnow (c.",
+      "hit": false,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "hex/20",
+      "expect": "CODE-6D857C9A",
+      "prompt_chars": 2866,
+      "prompt_tokens": 530,
+      "completion_tokens": 24,
+      "finish_reason": "length",
+      "latency_seconds": 1.521,
+      "response": "CODE-6D857C9carelier 编辑?从 —one more). \" following — or.du",
+      "hit": false,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "diverse_hex/10",
+      "expect": "CODE-FB199397",
+      "prompt_chars": 1305,
+      "prompt_tokens": 243,
+      "completion_tokens": 24,
+      "finish_reason": "length",
+      "latency_seconds": 1.706,
+      "response": "CODE-FB199carefully-.NETREJEDIPED;  *_ _id =n;cancer",
+      "hit": false,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "diverse_word/10",
+      "expect": "checksum",
+      "prompt_chars": 1368,
+      "prompt_tokens": 249,
+      "completion_tokens": 4,
+      "finish_reason": "stop",
+      "latency_seconds": 0.394,
+      "response": "elapsed duration",
+      "hit": false,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "diverse_hex/20",
+      "expect": "CODE-6D857C9A",
+      "prompt_chars": 2524,
+      "prompt_tokens": 461,
+      "completion_tokens": 24,
+      "finish_reason": "length",
+      "latency_seconds": 1.681,
+      "response": "CODE-6Dcare.45 line,noIty, - (空), 偏差（Int\ni am",
+      "hit": false,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "diverse_word/20",
+      "expect": "checksum",
+      "prompt_chars": 2587,
+      "prompt_tokens": 464,
+      "completion_tokens": 4,
+      "finish_reason": "stop",
+      "latency_seconds": 0.387,
+      "response": "elapsed duration",
+      "hit": false,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "position_start/10",
+      "expect": "CODE-FB199397",
+      "prompt_chars": 1476,
+      "prompt_tokens": 276,
+      "completion_tokens": 6,
+      "finish_reason": "stop",
+      "latency_seconds": 0.508,
+      "response": "CODE-FB199397",
+      "hit": true,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "position_middle/10",
+      "expect": "CODE-FB199397",
+      "prompt_chars": 1476,
+      "prompt_tokens": 277,
+      "completion_tokens": 24,
+      "finish_reason": "length",
+      "latency_seconds": 1.656,
+      "response": "CODE-FB199carefully—\", \":\nZvawaudan -/ used of: \\$ *+",
+      "hit": false,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "position_end/10",
+      "expect": "CODE-FB199397",
+      "prompt_chars": 1476,
+      "prompt_tokens": 277,
+      "completion_tokens": 24,
+      "finish_reason": "length",
+      "latency_seconds": 1.874,
+      "response": "CODE-FB199carefully\n尾6大-C 文章owinful3D 8” 英文\"",
+      "hit": false,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "longctx_hex/60",
+      "expect": "CODE-F46FDF73",
+      "prompt_chars": 8426,
+      "prompt_tokens": 1528,
+      "completion_tokens": 24,
+      "finish_reason": "length",
+      "latency_seconds": 1.547,
+      "response": "CODE-F46FDF73carefully.CODE-F46FDF73? Wait, instructions say only the code",
+      "hit": true,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "longctx_word/60",
+      "expect": "checksum",
+      "prompt_chars": 8489,
+      "prompt_tokens": 1534,
+      "completion_tokens": 24,
+      "finish_reason": "length",
+      "latency_seconds": 1.352,
+      "response": "The text does not specify any additional value recorded alongside those three items.careful reading shows no fourth item is mentioned.",
+      "hit": false,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "maxtok64/10",
+      "expect": "CODE-FB199397",
+      "prompt_chars": 1476,
+      "prompt_tokens": 277,
+      "completion_tokens": 64,
+      "finish_reason": "length",
+      "latency_seconds": 4.345,
+      "response": "CODE-FB199care of municipality!\"snaly -nobleoni \"])P(Q7p», amounts,s6bduhusztén:油 — Transferring, in theifeist: given,inaetwisksa Marialisa ',',\"...typo by C  f ",
+      "hit": false,
+      "hit_meaning": "expected_substring_present"
+    },
+    {
+      "case": "thinking_hex/10",
+      "expect": "CODE-FB199397",
+      "prompt_chars": 1476,
+      "prompt_tokens": 277,
+      "completion_tokens": 24,
+      "finish_reason": "length",
+      "latency_seconds": 1.819,
+      "response": "CODE-FB199carel,way 6, ?\n\n story-lyric analysis,Skip to: 3,",
+      "hit": false,
+      "hit_meaning": "expected_substring_present"
+    }
+  ],
+  "summary": {
+    "plain": {
+      "total": 5,
+      "hit": 0
+    },
+    "word": {
+      "total": 5,
+      "hit": 0
+    },
+    "hex": {
+      "total": 5,
+      "hit": 2
+    },
+    "diverse_hex": {
+      "total": 2,
+      "hit": 0
+    },
+    "diverse_word": {
+      "total": 2,
+      "hit": 0
+    },
+    "position_start": {
+      "total": 1,
+      "hit": 1
+    },
+    "position_middle": {
+      "total": 1,
+      "hit": 0
+    },
+    "position_end": {
+      "total": 1,
+      "hit": 0
+    },
+    "longctx_hex": {
+      "total": 1,
+      "hit": 1
+    },
+    "longctx_word": {
+      "total": 1,
+      "hit": 0
+    },
+    "maxtok64": {
+      "total": 1,
+      "hit": 0
+    },
+    "thinking_hex": {
+      "total": 1,
+      "hit": 0
+    }
+  }
+}

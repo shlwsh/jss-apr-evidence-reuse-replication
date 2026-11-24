@@ -1,0 +1,500 @@
+{
+  "schema_version": "2.0",
+  "status": "measured",
+  "simulated": false,
+  "estimator_policy": {
+    "minimum_n": 2,
+    "confidence_level": 0.9
+  },
+  "probes": [
+    {
+      "probe_id": "DJ-P02",
+      "p": 1.0,
+      "se": 0.0,
+      "n": 195,
+      "n_decisions": 195,
+      "n_tasks": 18,
+      "successful_tasks": 18,
+      "p_lower_bound": 0.9163861567630498,
+      "estimator": "task_cluster_wilson_v1",
+      "confidence_level": 0.9,
+      "derived_from": [
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_3_django__django-10973/repeat_1/b4/probe_00001_DJ-P02.json",
+          "sha256": "455a0c11ad2ffc97d718a34310b0b9c289a06a382bd1e5972584ed5988472999",
+          "task_key_sha256": "56ddffdbb6dd0c527153099b6c53a177886edbbe9695a85c142f402af043cc75"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_5_django__django-11087/repeat_1/b4/probe_00001_DJ-P02.json",
+          "sha256": "4a26c1a3a326b05006b5d5a2540975d558b7861330dca4bb68a8530807d74461",
+          "task_key_sha256": "223a9b6c88c5e3962e8c19a58264ca0f038e9fbb6dd1ed96fb51f4917178a7b6"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v24_dev_calibration_r1_20261120/task_1_django__django-11815/repeat_1/b4/probe_00001_DJ-P02.json",
+          "sha256": "40d20e04856dce7987c736c1540a11d43e9165fd141859d935374eb57efb5051",
+          "task_key_sha256": "6853096a0c23d27f220a0e080a76833be04750ef657b6e011fbdc8a268382660"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_6_django__django-11820/repeat_1/b4/probe_00001_DJ-P02.json",
+          "sha256": "0a108dbaf790e020da6567883dd9fc2534c2494551699f5e0c1c1b7cfdeba38f",
+          "task_key_sha256": "93193f16a888b6587f808c3b61e1d5fe23e84492d6d94e5b3a04fd95c12636fe"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v24_dev_calibration_r1_20261120/task_2_django__django-11848/repeat_1/b4/probe_00001_DJ-P02.json",
+          "sha256": "ef0f601f412580e790f3a26f5231c3f49f9859eaed92a08e721e6c044c4618c0",
+          "task_key_sha256": "8a2a4dc73d4af0a575772b13bdbc1461e00a9d29d22b61084ff61dd2b1a8226e"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v24_dev_calibration_r1_20261120/task_3_django__django-11964/repeat_1/b4/probe_00001_DJ-P02.json",
+          "sha256": "057a8c61a58191ac674a4dab63fe7cc3c08182ae1833ffcace3e6f5d2dbec65d",
+          "task_key_sha256": "0ef4cc8135387ea8fe1d59f6b47b8ca5787d12613b19c0f8decf662d685f9578"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v24_dev_calibration_r1_20261120/task_4_django__django-12308/repeat_1/b4/probe_00001_DJ-P02.json",
+          "sha256": "f8ad798fca8c6a896754e3363fd2e256528753a27676ec365b801bc708cbcf14",
+          "task_key_sha256": "7aa128893e10f26c0f99d3a8eb2a5c3db3b84f21af9158765b20a220f76bbc10"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v24_dev_calibration_r1_20261120/task_5_django__django-12708/repeat_1/b4/probe_00001_DJ-P02.json",
+          "sha256": "0ca5e1ad733a8d26d142d5ab1ba1fb9cab73a3637397c707896e79b21bc55e52",
+          "task_key_sha256": "4025acc2deb51686a2df0c8f706a9253e01e1a359801db47651502e86a8cb835"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_1_django__django-12858/repeat_1/b3_fixed_order/probe_00001_DJ-P02.json",
+          "sha256": "16d1b0846fde5e6121def2ab97b89401081c1fa531869faf5262fd07967f39f6",
+          "task_key_sha256": "87aa4f63f5cbc63ad5ce1ad720000a0a1e6b5daf8878b25bd208a504d94ba7fc"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v27_blind_validation_20261120/task_5_django__django-13028/repeat_1/b4/probe_00001_DJ-P02.json",
+          "sha256": "b18882b549eaf8c17d3aea1d2393323a28fdf547b85c513648c7b1f9b12df439",
+          "task_key_sha256": "42b55da9e5cd86c62e826c2d594160edbd7b1746e908f1f77c26f4f181638366"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v27_blind_validation_20261120/task_6_django__django-13033/repeat_1/b4/probe_00001_DJ-P02.json",
+          "sha256": "d3ad87e4059a7102250b9a81a048d90fcc50a1141335579060f9d7b48d2ec352",
+          "task_key_sha256": "91149ac78ab9b6c83e6ae4f0b902bf8f515cbe1dab49786b7ef180997fe81e4b"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_2_django__django-13297/repeat_1/b3_fixed_order/probe_00001_DJ-P02.json",
+          "sha256": "8c5ed15d1926ccfca1ede86a16aace3fa41951e2b6f4fe4efa157407491e7f3e",
+          "task_key_sha256": "94bed96d153bc180175bfd74abeeb8325829565b57a771856af41ffbb9c03f6d"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_1_django__django-13449/repeat_1/b4/probe_00001_DJ-P02.json",
+          "sha256": "c9cea286f74586a017b1c03b79ba6727f3944d77cacf51ab428bb2dbae15bd30",
+          "task_key_sha256": "7383f41892a2349f6202833c859b07d4750fd969164b39c2dc1131814d80d9f3"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_3_django__django-13810/repeat_1/b4/probe_00001_DJ-P02.json",
+          "sha256": "f7e867740088d5f1b4efa0d61a3ca62c7bbedc77f456f6d658dfc4029068f4c0",
+          "task_key_sha256": "76bc918ea2072172b0fcd5880f2e6936fe06867de1494326ede4c240a8a3715c"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_4_django__django-13837/repeat_1/b4/probe_00001_DJ-P02.json",
+          "sha256": "9e69cd04bbdfde2184db014fbb009ecd94b28250516a8c2b5c25ee7740ab307c",
+          "task_key_sha256": "4855f24730e91ecf04c224c123ca03d88cae9c68b5e3c3d3231fbc6e69dc2a17"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_5_django__django-14034/repeat_1/b4/probe_00001_DJ-P02.json",
+          "sha256": "fbbfede352dd9e2233d0a4fe528506fe6a267d4029d01c3f48b45d5b2db15308",
+          "task_key_sha256": "549f7c5e679db367768050ac597606c0208bf883d63afae5cfa80715707dd323"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_6_django__django-14493/repeat_1/b4/probe_00001_DJ-P02.json",
+          "sha256": "80c82a664e660d656f42a96cb81fd6e7e79941b8fc1b83fa8436e53ad7ebcc73",
+          "task_key_sha256": "5f4f6d861aa98048aee8035075f92c70fc6f1a326dd47b5c06743ce87ca17ff1"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_2_django__django-14672/repeat_1/b4/probe_00001_DJ-P02.json",
+          "sha256": "92ef64e7cf014806681235522546f9a696709a7e9f439e1e32d37b5337e639af",
+          "task_key_sha256": "35ef8caddbcb489b96fe598ee78522587967f570ec7b3f02b36f8d01cbc9eeb6"
+        }
+      ]
+    },
+    {
+      "probe_id": "DJ-P03",
+      "p": 0.7777777777777778,
+      "se": 0.09799078929868854,
+      "n": 122,
+      "n_decisions": 122,
+      "n_tasks": 18,
+      "successful_tasks": 14,
+      "p_lower_bound": 0.6321130496963365,
+      "estimator": "task_cluster_wilson_v1",
+      "confidence_level": 0.9,
+      "derived_from": [
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_3_django__django-10973/repeat_1/b5/probe_00002_DJ-P03.json",
+          "sha256": "784db1bc36937d402f7827731d05ecd5aa71293844ec5b576a3e9792920b03a4",
+          "task_key_sha256": "56ddffdbb6dd0c527153099b6c53a177886edbbe9695a85c142f402af043cc75"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_5_django__django-11087/repeat_1/b5/probe_00002_DJ-P03.json",
+          "sha256": "a972c7b4b5ba246dbb1078799ab9fc7995823196784a79cc75fdaefd40400c33",
+          "task_key_sha256": "223a9b6c88c5e3962e8c19a58264ca0f038e9fbb6dd1ed96fb51f4917178a7b6"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v25_dev_calibration_r2_20261120/task_1_django__django-11815/repeat_1/b5/probe_00002_DJ-P03.json",
+          "sha256": "59a950a3cd37c96d9f182c0cf2714e95e9f685294b716980133f11b65d4cdd75",
+          "task_key_sha256": "6853096a0c23d27f220a0e080a76833be04750ef657b6e011fbdc8a268382660"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_6_django__django-11820/repeat_1/b5/probe_00002_DJ-P03.json",
+          "sha256": "81863a843a1905688fafc70a76b1216d30e97a2ae9f2065cd48e0cc3687390de",
+          "task_key_sha256": "93193f16a888b6587f808c3b61e1d5fe23e84492d6d94e5b3a04fd95c12636fe"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v25_dev_calibration_r2_20261120/task_2_django__django-11848/repeat_1/b5/probe_00002_DJ-P03.json",
+          "sha256": "0b8125f6bbcf97fc8e78d38b49f7cb66e09cb686f519fc7b763671ad9f0ce91a",
+          "task_key_sha256": "8a2a4dc73d4af0a575772b13bdbc1461e00a9d29d22b61084ff61dd2b1a8226e"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v26_dev_calibration_r3_20261120/task_3_django__django-11964/repeat_1/b5/probe_00002_DJ-P03.json",
+          "sha256": "26fbdf7e825867c6f24c9318032b3802628e4d0ff177796ee7306bb420f580d9",
+          "task_key_sha256": "0ef4cc8135387ea8fe1d59f6b47b8ca5787d12613b19c0f8decf662d685f9578"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v24_dev_calibration_r1_20261120/task_4_django__django-12308/repeat_1/b5/probe_00002_DJ-P03.json",
+          "sha256": "6522d9b0a9dfe4e04c1955b42276e85dce05a433ad04b25936cf7118064b2090",
+          "task_key_sha256": "7aa128893e10f26c0f99d3a8eb2a5c3db3b84f21af9158765b20a220f76bbc10"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v26_dev_calibration_r3_20261120/task_5_django__django-12708/repeat_1/b5/probe_00002_DJ-P03.json",
+          "sha256": "6a0e1e0f71eeade5305590facc99e17ba25b3253a22831a41866f125b37230de",
+          "task_key_sha256": "4025acc2deb51686a2df0c8f706a9253e01e1a359801db47651502e86a8cb835"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_1_django__django-12858/repeat_1/b3_fixed_order/probe_00002_DJ-P03.json",
+          "sha256": "dd963851f407276f77fd6ea9c19a757779c7fc2feb0c86c972082f1b8d187fde",
+          "task_key_sha256": "87aa4f63f5cbc63ad5ce1ad720000a0a1e6b5daf8878b25bd208a504d94ba7fc"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v27_blind_validation_20261120/task_5_django__django-13028/repeat_1/b5/probe_00002_DJ-P03.json",
+          "sha256": "fbb5e8cbae0d601636f29950df0b6a6839feb43875fb581a0bba2e8f1ba84ebe",
+          "task_key_sha256": "42b55da9e5cd86c62e826c2d594160edbd7b1746e908f1f77c26f4f181638366"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v27_blind_validation_20261120/task_6_django__django-13033/repeat_1/b5/probe_00002_DJ-P03.json",
+          "sha256": "16f6f094999770adc360ff84e0c7bfd5ce05b5f7aaf8baccabe05babab549845",
+          "task_key_sha256": "91149ac78ab9b6c83e6ae4f0b902bf8f515cbe1dab49786b7ef180997fe81e4b"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_2_django__django-13297/repeat_1/b3_fixed_order/probe_00002_DJ-P03.json",
+          "sha256": "2a4fd045f732ce3754b949908f9187725f036817da9e6a36bfdce119fcca1e8c",
+          "task_key_sha256": "94bed96d153bc180175bfd74abeeb8325829565b57a771856af41ffbb9c03f6d"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_1_django__django-13449/repeat_1/b5/probe_00002_DJ-P03.json",
+          "sha256": "b94a6d2ede9c206d58846ed35dac6064fe2ffeaad6b9303bb22108c1fb789eb1",
+          "task_key_sha256": "7383f41892a2349f6202833c859b07d4750fd969164b39c2dc1131814d80d9f3"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_3_django__django-13810/repeat_1/b5/probe_00002_DJ-P03.json",
+          "sha256": "9f8037e2756a3a2fe58876853a39b3e26bc72e38346fbc0c8c4eaa91fc2fbf24",
+          "task_key_sha256": "76bc918ea2072172b0fcd5880f2e6936fe06867de1494326ede4c240a8a3715c"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_4_django__django-13837/repeat_1/b5/probe_00002_DJ-P03.json",
+          "sha256": "d521ce9833b01b605da2790f368c9ed6e10a21b46cc6486f09d9cd139e9e2e0b",
+          "task_key_sha256": "4855f24730e91ecf04c224c123ca03d88cae9c68b5e3c3d3231fbc6e69dc2a17"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_5_django__django-14034/repeat_1/b5/probe_00002_DJ-P03.json",
+          "sha256": "1bc91a6811bf965956b384fa03e72c4ff315bec81c0ca009fe29fb3237593041",
+          "task_key_sha256": "549f7c5e679db367768050ac597606c0208bf883d63afae5cfa80715707dd323"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_6_django__django-14493/repeat_2/b5/probe_00002_DJ-P03.json",
+          "sha256": "38ca838f2f2d1c0c861e01c12f6a2d0fc3b93e8ecd19044fa69bc11e2ed681d5",
+          "task_key_sha256": "5f4f6d861aa98048aee8035075f92c70fc6f1a326dd47b5c06743ce87ca17ff1"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_2_django__django-14672/repeat_1/b5/probe_00002_DJ-P03.json",
+          "sha256": "2f4096d4c3e4c999abae859026b44c6fa51c256c42c8194e35bb7365005aa533",
+          "task_key_sha256": "35ef8caddbcb489b96fe598ee78522587967f570ec7b3f02b36f8d01cbc9eeb6"
+        }
+      ]
+    },
+    {
+      "probe_id": "DJ-P04",
+      "p": 0.8333333333333334,
+      "se": 0.0878410461157883,
+      "n": 116,
+      "n_decisions": 116,
+      "n_tasks": 18,
+      "successful_tasks": 15,
+      "p_lower_bound": 0.6941523846962558,
+      "estimator": "task_cluster_wilson_v1",
+      "confidence_level": 0.9,
+      "derived_from": [
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_3_django__django-10973/repeat_1/b5/probe_00003_DJ-P04.json",
+          "sha256": "d49f4e453702dbb7539f53b73f9ecc39481647786e92a0d19686b385f4bb90ed",
+          "task_key_sha256": "56ddffdbb6dd0c527153099b6c53a177886edbbe9695a85c142f402af043cc75"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_5_django__django-11087/repeat_1/b5/probe_00003_DJ-P04.json",
+          "sha256": "84a81ca65d81a934ac697b5b8cc4d78f7bbec7b54777f1fcb8249dd9cdbbee36",
+          "task_key_sha256": "223a9b6c88c5e3962e8c19a58264ca0f038e9fbb6dd1ed96fb51f4917178a7b6"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v25_dev_calibration_r2_20261120/task_1_django__django-11815/repeat_1/b5/probe_00003_DJ-P04.json",
+          "sha256": "ce02b202013acdcfcf71cfc268ec05bdaeb406ca9a67b764426670312dc8decd",
+          "task_key_sha256": "6853096a0c23d27f220a0e080a76833be04750ef657b6e011fbdc8a268382660"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_6_django__django-11820/repeat_1/b5/probe_00003_DJ-P04.json",
+          "sha256": "1d3de415a7a587254f0473e11454755fcb64d76a79be3263fba06cd2374f3ed7",
+          "task_key_sha256": "93193f16a888b6587f808c3b61e1d5fe23e84492d6d94e5b3a04fd95c12636fe"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v25_dev_calibration_r2_20261120/task_2_django__django-11848/repeat_1/b5/probe_00003_DJ-P04.json",
+          "sha256": "83d2c9d77ee378481ca0d677233e6d913b279328d3590c4c5d67a13f8968560e",
+          "task_key_sha256": "8a2a4dc73d4af0a575772b13bdbc1461e00a9d29d22b61084ff61dd2b1a8226e"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v26_dev_calibration_r3_20261120/task_3_django__django-11964/repeat_1/b5/probe_00003_DJ-P04.json",
+          "sha256": "2453ec1ac2daa13fe78a8bd03dd96016fe62407da747cd04c19216872025c5b3",
+          "task_key_sha256": "0ef4cc8135387ea8fe1d59f6b47b8ca5787d12613b19c0f8decf662d685f9578"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v24_dev_calibration_r1_20261120/task_4_django__django-12308/repeat_1/b5/probe_00005_DJ-P04.json",
+          "sha256": "968b5e69897aefe07ce9bcc09a0d6de34ea134eb977860ed240643e5c9ad6272",
+          "task_key_sha256": "7aa128893e10f26c0f99d3a8eb2a5c3db3b84f21af9158765b20a220f76bbc10"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v26_dev_calibration_r3_20261120/task_5_django__django-12708/repeat_1/b5/probe_00003_DJ-P04.json",
+          "sha256": "cc1c93d8481595b3ce2c6bffeb590cab1605896760631be4d639cd8ca65ea784",
+          "task_key_sha256": "4025acc2deb51686a2df0c8f706a9253e01e1a359801db47651502e86a8cb835"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_1_django__django-12858/repeat_1/b3_fixed_order/probe_00003_DJ-P04.json",
+          "sha256": "aebb5fea16dd851da145b20d1c19a2b3952b7bc4da4db19b2b88287634a24656",
+          "task_key_sha256": "87aa4f63f5cbc63ad5ce1ad720000a0a1e6b5daf8878b25bd208a504d94ba7fc"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v27_blind_validation_20261120/task_5_django__django-13028/repeat_1/b5/probe_00003_DJ-P04.json",
+          "sha256": "55887fe693258d3538a944c39887653ebdd1c7810203d9765a37e2336f3000d5",
+          "task_key_sha256": "42b55da9e5cd86c62e826c2d594160edbd7b1746e908f1f77c26f4f181638366"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v27_blind_validation_20261120/task_6_django__django-13033/repeat_1/b5/probe_00003_DJ-P04.json",
+          "sha256": "3d33d4df40cd0943f290fc31eec3b6fa564fd1e13753b0e9a0cf240550a52acf",
+          "task_key_sha256": "91149ac78ab9b6c83e6ae4f0b902bf8f515cbe1dab49786b7ef180997fe81e4b"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_2_django__django-13297/repeat_1/b3_fixed_order/probe_00003_DJ-P04.json",
+          "sha256": "9218de5d6170ff1245a8d85907a85e6a857138783f8d7050bb9d4cfd80a640d9",
+          "task_key_sha256": "94bed96d153bc180175bfd74abeeb8325829565b57a771856af41ffbb9c03f6d"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_1_django__django-13449/repeat_1/b5/probe_00003_DJ-P04.json",
+          "sha256": "86e073a80325d461ca802264f8a6540244fff4b25cd8f5270f5b0b8f5a3ff325",
+          "task_key_sha256": "7383f41892a2349f6202833c859b07d4750fd969164b39c2dc1131814d80d9f3"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_3_django__django-13810/repeat_1/b5/probe_00003_DJ-P04.json",
+          "sha256": "c083e86e3fee815ecb4ae3b35b58ef5db843afd0a325ccd9315c3ebf16ba3eaa",
+          "task_key_sha256": "76bc918ea2072172b0fcd5880f2e6936fe06867de1494326ede4c240a8a3715c"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_4_django__django-13837/repeat_1/b5/probe_00003_DJ-P04.json",
+          "sha256": "28c16a2e2d7720136e0cab3cac2d844a169f0f0fa72886448a7f158ac0bbc94c",
+          "task_key_sha256": "4855f24730e91ecf04c224c123ca03d88cae9c68b5e3c3d3231fbc6e69dc2a17"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_5_django__django-14034/repeat_1/b5/probe_00003_DJ-P04.json",
+          "sha256": "db557398225a9849e990de7c4c69286f00d5e3f9ffbe6891166f804e9a4e152c",
+          "task_key_sha256": "549f7c5e679db367768050ac597606c0208bf883d63afae5cfa80715707dd323"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_6_django__django-14493/repeat_2/b5/probe_00003_DJ-P04.json",
+          "sha256": "07f9b4adfa776c708a66a1e8151f18703c09db2507367f478de56fb5f6004a38",
+          "task_key_sha256": "5f4f6d861aa98048aee8035075f92c70fc6f1a326dd47b5c06743ce87ca17ff1"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_2_django__django-14672/repeat_1/b5/probe_00003_DJ-P04.json",
+          "sha256": "334fc3011da14e0fbb292c592434e70d5332f303d134299467d3337e8e4d7637",
+          "task_key_sha256": "35ef8caddbcb489b96fe598ee78522587967f570ec7b3f02b36f8d01cbc9eeb6"
+        }
+      ]
+    },
+    {
+      "probe_id": "public_reproduction",
+      "p": 0.9444444444444444,
+      "se": 0.053990295322641685,
+      "n": 116,
+      "n_decisions": 116,
+      "n_tasks": 18,
+      "successful_tasks": 17,
+      "p_lower_bound": 0.8313344733894761,
+      "estimator": "task_cluster_wilson_v1",
+      "confidence_level": 0.9,
+      "derived_from": [
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_3_django__django-10973/repeat_1/b5/probe_00004_public_reproduction.json",
+          "sha256": "79e07e77c8b03b4fb20b5deabecffe97918126375cc45281c84f2a0ca85d8489",
+          "task_key_sha256": "56ddffdbb6dd0c527153099b6c53a177886edbbe9695a85c142f402af043cc75"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_5_django__django-11087/repeat_1/b5/probe_00004_public_reproduction.json",
+          "sha256": "e9771e9c486e731b4de28d26d540bf9d142b37774bbca66d0b875a2e9a2b7208",
+          "task_key_sha256": "223a9b6c88c5e3962e8c19a58264ca0f038e9fbb6dd1ed96fb51f4917178a7b6"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v25_dev_calibration_r2_20261120/task_1_django__django-11815/repeat_1/b5/probe_00004_public_reproduction.json",
+          "sha256": "b917d8d9e1738728971ba4c40d1b105398b63d7fd4b4f221144643c338e4201d",
+          "task_key_sha256": "6853096a0c23d27f220a0e080a76833be04750ef657b6e011fbdc8a268382660"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_6_django__django-11820/repeat_1/b5/probe_00004_public_reproduction.json",
+          "sha256": "de1d799d899400d56a398d149374cea4958014c8452edeb163348f8a073df978",
+          "task_key_sha256": "93193f16a888b6587f808c3b61e1d5fe23e84492d6d94e5b3a04fd95c12636fe"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v25_dev_calibration_r2_20261120/task_2_django__django-11848/repeat_1/b5/probe_00004_public_reproduction.json",
+          "sha256": "62508ce996ed6258828f497dc0cb47af07803cc060853b610ef2a601a47ad3ff",
+          "task_key_sha256": "8a2a4dc73d4af0a575772b13bdbc1461e00a9d29d22b61084ff61dd2b1a8226e"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v26_dev_calibration_r3_20261120/task_3_django__django-11964/repeat_1/b5/probe_00004_public_reproduction.json",
+          "sha256": "492b948f383f9012c86927561aad96460b5f3ceeca47d990dcf5f646dae2ab1c",
+          "task_key_sha256": "0ef4cc8135387ea8fe1d59f6b47b8ca5787d12613b19c0f8decf662d685f9578"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v24_dev_calibration_r1_20261120/task_4_django__django-12308/repeat_1/b5/probe_00006_public_reproduction.json",
+          "sha256": "cbcf1f4cd1c224e8686600ea84763f214cd899bc36770b62715de434dfd83f90",
+          "task_key_sha256": "7aa128893e10f26c0f99d3a8eb2a5c3db3b84f21af9158765b20a220f76bbc10"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v26_dev_calibration_r3_20261120/task_5_django__django-12708/repeat_1/b5/probe_00004_public_reproduction.json",
+          "sha256": "4f60f169689a9094fd896fdceb2679bf2d962255c6d53813e315c5ec8b859af6",
+          "task_key_sha256": "4025acc2deb51686a2df0c8f706a9253e01e1a359801db47651502e86a8cb835"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_1_django__django-12858/repeat_1/b3_fixed_order/probe_00004_public_reproduction.json",
+          "sha256": "ddad49212ff70a2e552bdbe474ddb2ab23594e5d6be3107f04bd6e860f62bccf",
+          "task_key_sha256": "87aa4f63f5cbc63ad5ce1ad720000a0a1e6b5daf8878b25bd208a504d94ba7fc"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v27_blind_validation_20261120/task_5_django__django-13028/repeat_1/b5/probe_00004_public_reproduction.json",
+          "sha256": "333fffb6508e822b36d429e618005559cccf255918b73e5aabda3d616d121f10",
+          "task_key_sha256": "42b55da9e5cd86c62e826c2d594160edbd7b1746e908f1f77c26f4f181638366"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v27_blind_validation_20261120/task_6_django__django-13033/repeat_1/b5/probe_00004_public_reproduction.json",
+          "sha256": "1af797a10d07fdec6c11ca7b9f75ccd9e6033fda7ffdaabfc6fbc39f21523010",
+          "task_key_sha256": "91149ac78ab9b6c83e6ae4f0b902bf8f515cbe1dab49786b7ef180997fe81e4b"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_2_django__django-13297/repeat_1/b3_fixed_order/probe_00004_public_reproduction.json",
+          "sha256": "dc67d75ad5b2bf11c93b16c1d36bf5ee916a95ef6068758eeb7b67a8bf2227d2",
+          "task_key_sha256": "94bed96d153bc180175bfd74abeeb8325829565b57a771856af41ffbb9c03f6d"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_1_django__django-13449/repeat_1/b5/probe_00004_public_reproduction.json",
+          "sha256": "79bc2b52e7a746dd92fb0e57678b4cde03d600eeabd2a63ce119c5d90908feba",
+          "task_key_sha256": "7383f41892a2349f6202833c859b07d4750fd969164b39c2dc1131814d80d9f3"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_3_django__django-13810/repeat_1/b5/probe_00004_public_reproduction.json",
+          "sha256": "231ea073062b18a296262457e325637f70c93bdaa73a4a2f133e8045f90597e3",
+          "task_key_sha256": "76bc918ea2072172b0fcd5880f2e6936fe06867de1494326ede4c240a8a3715c"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_4_django__django-13837/repeat_1/b5/probe_00004_public_reproduction.json",
+          "sha256": "5cb45d789f24a12ed545169b1853af8dfa6f256719d782eefd01a7e165d203ff",
+          "task_key_sha256": "4855f24730e91ecf04c224c123ca03d88cae9c68b5e3c3d3231fbc6e69dc2a17"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_5_django__django-14034/repeat_1/b5/probe_00004_public_reproduction.json",
+          "sha256": "89bb7c17c51eeb9d6e44ee70895186016f4c734b14897c107f7a77357d188c6c",
+          "task_key_sha256": "549f7c5e679db367768050ac597606c0208bf883d63afae5cfa80715707dd323"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v30_t13_blind_validation_20261122/task_6_django__django-14493/repeat_2/b5/probe_00004_public_reproduction.json",
+          "sha256": "275da0486976792681a58b9dbb8cc0817116194676cd27bb09f584d30fc92dec",
+          "task_key_sha256": "5f4f6d861aa98048aee8035075f92c70fc6f1a326dd47b5c06743ce87ca17ff1"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v29_blind_validation_20261121/task_2_django__django-14672/repeat_1/b5/probe_00004_public_reproduction.json",
+          "sha256": "de2525c2c7a56b8db31232620e910a85da8adf6dd9aa46fbcadae5498dab98be",
+          "task_key_sha256": "35ef8caddbcb489b96fe598ee78522587967f570ec7b3f02b36f8d01cbc9eeb6"
+        }
+      ]
+    }
+  ],
+  "provenance_sha256": "27a68bba3fc124785402816b114027430845778e7c0dfd28a51e7450a6953d3e"
+}

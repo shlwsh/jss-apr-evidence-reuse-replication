@@ -1,0 +1,731 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mypaper.local/schemas/execution_config.schema.json",
+  "title": "版本化执行配置",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "config_id",
+    "status",
+    "execution_enabled",
+    "contract",
+    "contract_ref",
+    "references",
+    "assets",
+    "model",
+    "generation",
+    "context",
+    "candidate",
+    "verification",
+    "routing",
+    "budget",
+    "diagnostic",
+    "authorization_ref"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "config_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "frozen"
+      ]
+    },
+    "execution_enabled": {
+      "type": "boolean"
+    },
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "phase",
+        "tier"
+      ],
+      "properties": {
+        "phase": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tier": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "contract_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "assets": {
+      "$ref": "#/$defs/refGroup"
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alias",
+        "model_id",
+        "model_version",
+        "temperature",
+        "top_p",
+        "seed",
+        "thinking_mode",
+        "response_format",
+        "max_output_tokens",
+        "expected_input_tokens",
+        "timeout_seconds",
+        "pricing_ref",
+        "endpoint_ref"
+      ],
+      "properties": {
+        "alias": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "temperature": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "top_p": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "thinking_mode": {
+          "enum": [
+            "default",
+            "fast",
+            "thinking",
+            null
+          ]
+        },
+        "response_format": {
+          "enum": [
+            "json_schema",
+            "json_object",
+            null
+          ]
+        },
+        "max_output_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "expected_input_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "timeout_seconds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "pricing_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "endpoint_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_schedule",
+        "max_operations",
+        "max_turns_per_state",
+        "retry_policy_ref"
+      ],
+      "properties": {
+        "action_schedule": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "PATCH",
+              "REPLACE",
+              "EDIT"
+            ]
+          },
+          "minItems": 1
+        },
+        "max_operations": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "max_turns_per_state": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "retry_policy_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "window_max_chars",
+        "window_count",
+        "expansion_step"
+      ],
+      "properties": {
+        "source_context_max_chars": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "window_max_chars": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "window_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "expansion_step": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "retry_base",
+        "repeat_threshold",
+        "archive"
+      ],
+      "properties": {
+        "retry_base": {
+          "enum": [
+            "head",
+            "best_public",
+            null
+          ]
+        },
+        "max_retained": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "repeat_threshold": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "archive": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "backend",
+            "object_root",
+            "on_write_failure",
+            "on_index_failure",
+            "preserve_objects",
+            "deduplicate"
+          ],
+          "properties": {
+            "backend": {
+              "const": "content_addressed"
+            },
+            "object_root": {
+              "type": "string",
+              "minLength": 1
+            },
+            "on_write_failure": {
+              "const": "block_before_apply"
+            },
+            "on_index_failure": {
+              "enum": [
+                "continue_with_object",
+                "block_before_apply"
+              ]
+            },
+            "preserve_objects": {
+              "const": true
+            },
+            "deduplicate": {
+              "const": true
+            }
+          }
+        }
+      }
+    },
+    "verification": {
+      "$ref": "#/$defs/verificationGroup"
+    },
+    "routing": {
+      "$ref": "#/$defs/refGroup"
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_calls",
+        "max_output_tokens",
+        "max_usd",
+        "max_tool_seconds",
+        "max_iterations",
+        "token_soft_limit",
+        "token_hard_limit",
+        "usd_soft_limit"
+      ],
+      "properties": {
+        "max_calls": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "max_output_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "max_usd": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "max_tool_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "max_iterations": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "token_soft_limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "token_hard_limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "usd_soft_limit": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cohort_ref",
+        "variant_ref",
+        "output_root",
+        "pause_after_unsuccessful_iterations",
+        "evaluator_timeout_seconds",
+        "agent_cpus",
+        "agent_memory_mb",
+        "agent_pids_limit",
+        "agent_tmpfs_mb"
+      ],
+      "properties": {
+        "cohort_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "variant_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "output_root": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pause_after_unsuccessful_iterations": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "evaluator_timeout_seconds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "agent_cpus": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "agent_memory_mb": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "agent_pids_limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "agent_tmpfs_mb": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "authorization_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "frozen"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "execution_enabled": {
+            "const": true
+          }
+        },
+        "required": [
+          "authorization_ref"
+        ],
+        "not": {
+          "properties": {
+            "authorization_ref": {
+              "const": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verification": {
+            "required": [
+              "public_signal_policy_ref"
+            ]
+          }
+        },
+        "required": [
+          "verification"
+        ]
+      },
+      "then": {
+        "properties": {
+          "verification": {
+            "required": [
+              "command_ref",
+              "parser_ref",
+              "coverage_policy_ref",
+              "public_signal_policy_ref",
+              "result_sink_ref",
+              "scope_preflight"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "refGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "dataset_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "manifest_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "baseline_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "profile_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "p0_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "command_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parser_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "coverage_policy_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "router_policy_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "probe_stats_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cost_model_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "verificationGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "command_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parser_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "coverage_policy_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "public_signal_policy_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "result_sink_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scope_preflight": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "evidence_dir",
+            "sink_dir",
+            "max_labels_limit"
+          ],
+          "properties": {
+            "mode": {
+              "const": "before_model_calls"
+            },
+            "evidence_dir": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sink_dir": {
+              "type": "string",
+              "pattern": "^/[^/].*$"
+            },
+            "max_labels_limit": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "public_signal_policy_ref"
+            ]
+          },
+          "then": {
+            "required": [
+              "command_ref",
+              "parser_ref",
+              "coverage_policy_ref",
+              "public_signal_policy_ref",
+              "result_sink_ref",
+              "scope_preflight"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

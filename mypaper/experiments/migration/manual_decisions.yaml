@@ -1,0 +1,75 @@
+# 人工裁决记录（manual decisions）
+#
+# ⚠ 本文件只能由 project_owner / 数据治理负责人手工编辑。
+#   Agent 禁止程序化写入（迁移器只能向 stdout/stderr 提建议，不得写回本文件）。
+#
+# 记录三类人工裁决：
+#   1. 历史数据冲突的处置（同 result_id 值差 >1%）
+#   2. 数据集实例的剔除 / 接受（leakage_flag 对应的预先登记决策）
+#   3. verdict 降级说明（REPRODUCED_WITH_CAVEAT / REPRODUCED_PARTIAL 的原因）
+#
+# schema_version: "2.0"
+# created_at: "2026-10-23T00:00:00Z"
+
+schema_version: "2.0"
+policy_id: mypaper-manual-decisions
+created_at: "2026-10-23T00:00:00Z"
+owner: project_owner
+
+decisions: []
+# ---------------------------------------------------------------------------
+# 字段模板（新增条目时照抄，勿改字段名）
+#
+#   - decision_id: DEC-001              # 唯一
+#     entity_id: RQ1_DSB_RECALL         # result_id 或 artifact_id
+#     status: accepted_as_supporting    # accepted_as_primary |
+#                                       # accepted_as_context_only |
+#                                       # blocked_pending | rejected
+#     reason: |
+#       多行说明。
+#     decided_by: project_owner
+#     decided_at: "2026-07-28T11:00:00Z"
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# 待 owner 裁决清单（Agent 只登记，不代替裁决）
+# ---------------------------------------------------------------------------
+pending_items:
+
+  - item: DEC-SPLIT-D1-LEAKAGE
+    scope: mypaper/datasets/manifests/datasets_manifest.csv
+    detail: >
+      D1（SWE-bench Verified Django，231 条）全部 231 行目前 leakage_flag =
+      repo_history_contains_fix。该标记不等于实例不可用——它表示公开 issue
+      正文可能提及参考 PR。数据集划分已按此标记冻结（datasets_sha256 已锁），
+      但「是否对标记实例做敏感性分析或剔除」仍需 owner 表态。
+    impact: >
+      若剔除，train/dev 容量须重新校验（各 ≥30）；若保留，须在论文中报告
+      剔除/保留的判定依据与敏感性分析结果。
+    blocking: false
+    note: 划分哈希已冻结，任何剔除都必须新建划分版本，不得就地改 manifest。
+
+  - item: DEC-INFRAVALID-P0
+    scope: mypaper/datasets/manifests/datasets_manifest.csv
+    detail: >
+      infra_valid 列全部为 pending_p0_provision。真实取值只能由 P0 PROVISION
+      阶段实际执行测试得出，任何在此之前的取值都是猜测。
+    impact: infra_valid 决定实例能否进入 D1/D3 的正式统计口径。
+    blocking: true
+    note: P0 执行前保持 pending，不得预填。
+
+  - item: DEC-D2-D4-AVAILABILITY
+    scope: mypaper/experiments/catalog/dataset_policy.yaml
+    detail: >
+      D2（Django 独立任务）与 D4（SWE-bench-Live）的可获得性尚未确认。
+      划分中二者不占任何 split，冻结哈希不覆盖它们。
+    impact: 若最终不可得，需在论文限制章节声明「跨数据集验证未执行」及其原因。
+    blocking: false
+
+  - item: DEC-P1-NONINFERIORITY-BOUND
+    scope: mypaper/configs/governance/regression_ledger.yaml
+    detail: >
+      非劣效界值 ε 初始登记 0.05（方案 §6），尚未由 owner 正式确认。
+      该值必须在看到 P1 数据之前锁定，否则构成事后选择。
+    impact: 决定 RQ2_PAIRED_DELTA_B5_VS_B4 的判定口径。
+    blocking: false

@@ -1,0 +1,6 @@
+{
+  "experiment_id": "EXP-P1-B5-DJANGO-V2",
+  "arm": "B5",
+  "arm_key": "b5",
+  "n_tasks": 32
+}

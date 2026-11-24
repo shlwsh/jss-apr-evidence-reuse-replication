@@ -1,0 +1,134 @@
+schema_version: '2.0'
+backend: mini-swe-agent-native
+tier: exploratory
+task_id: django__django-11211
+references:
+  manifest:
+    path: mypaper/datasets/manifests/datasets_manifest.csv
+    sha256: 77e3cc81830562301d8b50660c286d5e1685fc7afbd792dfcf0f8e3a2e32663d
+  baseline_registry:
+    path: mypaper/datasets/baselines/swe-bench-verified_baseline.json
+    sha256: 36e03b2963177f1f5207c001d30c61d59dc4c18f168a40ade748bf3459adee22
+  p0_evidence:
+    path: mypaper/experiments/runs/RUN-20261023T070425Z-66b032/raw/p0_env_verification.json
+    sha256: 6b56e9644dec0cff454a788abc906ba599225d3eff66a7cd577f56cd77c4b638
+  pricing:
+    path: mypaper/experiments/catalog/model_pricing.yaml
+    sha256: 6c81b169fdb5fbefca4e7e426a91e5f6014793f4d8dbf706816abcfbe3482da9
+  runner_source:
+    path: mypaper/experiments/runner/native_execution.py
+    sha256: d7a8932791445b90b3a7aa84f1eb3746e54f9c2da4e55bc5ffdedde09f996a2e
+  schema_source:
+    path: mypaper/experiments/schemas/native_reference_config.schema.json
+    sha256: 33278f614042a20c269c2389fff9eecf596dea856ab19eeee468ded8f2843352
+  source_helper:
+    path: mypaper/experiments/runner/native_assets.py
+    sha256: b6ad9232806292bd05da1a3754d62050089bc653a1221fd0b1de7d1a9b26010e
+  evidence_source:
+    path: mypaper/src/evidence_store.py
+    sha256: 6c917fad759febef0aaff0bc2022dfa3dd035f2e3e893d8791f5ce7ab21756b8
+  evidence_schema:
+    path: mypaper/experiments/schemas/evidence_record.schema.json
+    sha256: 288f2f2146b14bd1ea22fe8744b0956f26abd453e4eec9f507355d20ed908d98
+  router_source:
+    path: mypaper/src/cost_router.py
+    sha256: 663c74cb46c6b96f7b835cf356fd2b6731286e99bc3ce3730ed3fc915fa863c9
+  probe_stats:
+    path: mypaper/configs/execution/references/b5_probe_stats_measured_v2.json
+    sha256: ff83168016b2021cd3991f62af3ab408a15eedc02e5abaddbc6749e9e9441d43
+  native_evidence_source:
+    path: mypaper/experiments/runner/native_evidence.py
+    sha256: 8896704faecca5ab9c2927d47e9b5d16be9c8aa274b0cb86dc1280602c973cbb
+  native_profile_source:
+    path: mypaper/experiments/runner/native_profile.py
+    sha256: fe934780e264542c74c36c37fde60ffc64cf9877cd024b37fb4cdbb2795428ea
+  native_supervisor_source:
+    path: mypaper/experiments/runner/native_supervisor.py
+    sha256: 9d928f10285d3ff171955dac95641c2476686df2a7c15963d2e0f23fc047b2a1
+  native_router_source:
+    path: mypaper/experiments/runner/native_router.py
+    sha256: 6bb2bb00f98dc6dccb247d5b33ae3a43beff2baf5c70d9526ff053999d11a0ed
+  profile_source:
+    path: mypaper/profiles/django.yaml
+    sha256: 565ecb0c4592b0ff8e8843a0815d41210043a51e41e0461cec92de3dec1610c2
+  evaluator_implementation:
+    path: mypaper/experiments/runner/evaluator.py
+    sha256: 0a1e77c6b6f51ffd778eb27e424439fde3188f3f963e633f407647c2aa473a00
+  structured_tests_implementation:
+    path: mypaper/experiments/runner/structured_tests.py
+    sha256: 48b1651d8bdd1ea9cf7c3455cd21f6edb928afd458b5d7a2863534b53984564d
+  public_result_sink_implementation:
+    path: mypaper/experiments/runner/public_result_sink.py
+    sha256: 9d506bb0a90e0db1f790866b8f41311140bc039b0a127825b7abb1279d1206b8
+  native_pair_implementation:
+    path: mypaper/experiments/runner/native_pair.py
+    sha256: 6734b4c6c741713d15f2fed096155ccf77cfb6c919e36cf6f66c9a81e5f2027e
+  native_session_summary_implementation:
+    path: mypaper/experiments/runner/native_session_summary.py
+    sha256: df6df6bb278f0c3456a887d89ecb88b83ddf9d61214fe2499495adbcfca15ccd
+  native_lookup_implementation:
+    path: mypaper/experiments/runner/native_lookup.py
+    sha256: 3625ec96f4dca65d1ca4c894bb82d79e2f4f08ecb737c6a1657d986ba01998b2
+  native_public_validation_implementation:
+    path: mypaper/experiments/runner/native_public_validation.py
+    sha256: 164404fc4c07677ff06ec531271b359664481fce65829022616fe4b2731a1a1a
+  public_verification_implementation:
+    path: mypaper/experiments/runner/public_verification.py
+    sha256: 10d9287e8800d992c669b34af1bed62a593ab5d97deb961c9287868764940d3d
+  evaluation_adapter_implementation:
+    path: mypaper/src/evaluation_adapter.py
+    sha256: e2d20527f5bc954f78498d3d35c0df12346df101fcff5d13bb71bf7e0ad29cb1
+  evaluation_verdict.schema_implementation:
+    path: mypaper/experiments/schemas/evaluation_verdict.schema.json
+    sha256: 1db9967de78d53b01617a874e351345ba3fce075a8c825f0262aa7d315e68e1b
+  native_metrics_implementation:
+    path: mypaper/experiments/runner/native_metrics.py
+    sha256: fef0d905dc328d046462700532f18eb82c86e601de323fe156d8f8a301fa9c25
+  native_value_plan_v1_implementation:
+    path: mypaper/experiments/catalog/native_value_plan_v1.json
+    sha256: ab5987b9ae2b639e76e0e7b99dfc706d06ccb7515db2ea237284898a85feacf4
+  native_value_plan_v2_implementation:
+    path: mypaper/experiments/catalog/native_value_plan_v2.json
+    sha256: 00fd012a569b2e13ab23da5935bd6eee9f8ef1ec92b6b55cdca401fad517ce48
+  stagnation_control_implementation:
+    path: mypaper/src/stagnation_control.py
+    sha256: c706e153008f38e335383a99acaec306f2b57c10071b8591e26735324435a193
+model:
+  name: deepseek/deepseek-flash
+  catalog_id: deepseek-flash
+  api_base: https://api.deepseek.com
+  framework_version: 2.4.6
+  temperature: 0.0
+  max_tokens: 8192
+  thinking: disabled
+  upstream_config: benchmarks/swebench.yaml
+  upstream_config_sha256: 9a9c86ac10428b86b932c972b15fefc2f7b6e92230bac5ebdc47e83232a8315e
+  submission_source: native_submission
+runtime:
+  step_limit: 80
+  cost_limit: 3.0
+  wall_time_limit_seconds: 1200
+  tool_timeout: 120
+  model_timeout: 180
+  evaluator_timeout: 2400
+  proxy: http://127.0.0.1:7897
+  reproduction_step_limit: 20
+  reproduction_repeat_limit: 3
+  reproduction_exploration_steps: 4
+  reproduction_stagnation_abort_notices: 2
+  reproduction_stagnation_abort_min_step_fraction: 0.5
+  model_max_attempts: 3
+  model_retry_backoff_seconds: 5
+  repair_stagnation_window_w: 5
+  repair_stagnation_hits_k: 2
+evaluate: true
+features:
+  arm: B3_fixed_order
+  evidence_check: true
+  supervisor: true
+  probe_execution: true
+  cost_router: true
+  early_submit: true
+  public_reproduction: true
+  stagnation_control: 'off'
+  routing_policy: fixed_order

@@ -1,0 +1,6 @@
+# docker compose config 解析失败（exit=125）：
+# unknown shorthand flag: 'f' in -f
+
+Usage:  docker [OPTIONS] COMMAND [ARG...]
+
+Run 'docker --help' for more information

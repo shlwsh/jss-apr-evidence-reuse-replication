@@ -1,0 +1,84 @@
+# 主机剖面
+#
+# 铁律：正式 RUN（paper_primary / paper_supporting）必须在 Linux 容器内执行。
+# Windows / macOS 宿主只能跑 exploratory，或作为 profile 采集源。
+
+schema_version: "2.0"
+catalog_id: mypaper-host-profiles
+
+profiles:
+  - host_id: REF-CPU-LAPTOP
+    tier: exploratory_only
+    os_family: [windows, darwin]
+    cpu_model_min_cores: 4
+    memory_min_gb: 8
+    used_for:
+      - 规则开发
+      - 轨迹标注
+      - schema 与 catalog 校验
+    forbidden_for:
+      - paper_primary
+      - paper_supporting
+    error_code: REPRO-G2-001
+
+  - host_id: REF-LNX-CONTAINER-2C
+    tier: all
+    os_family: [linux]
+    container_required: true
+    cpu_model_min_cores: 2
+    memory_min_gb: 4
+    cgroup_cpu_quota: 2.0
+    cgroup_memory_limit_gb: 4.0
+    tmpfs_root: true
+    network_default: disabled
+    used_for:
+      - paper_primary
+      - paper_supporting
+    formal_runs_only: true
+
+  - host_id: REF-LNX-CONTAINER-4C
+    tier: all
+    os_family: [linux]
+    container_required: true
+    cpu_model_min_cores: 4
+    memory_min_gb: 8
+    cgroup_cpu_quota: 4.0
+    cgroup_memory_limit_gb: 8.0
+    tmpfs_root: true
+    network_default: disabled
+    used_for:
+      - paper_primary
+      - paper_supporting
+    formal_runs_only: true
+
+resolution_order:
+  - contract.runtime.host_profile 显式声明
+  - 环境变量 MYPAPER_HOST_PROFILE
+  - 拒绝启动（不自动降级到笔记本剖面）
+
+capture_fields:
+  - host_id
+  - os_family
+  - os_release
+  - kernel_version
+  - cpu_model
+  - cpu_count
+  - memory_total_kb
+  - filesystem_type
+  - container_runtime
+  - container_digest
+  - python_version
+  - locale
+  - timezone
+  - captured_at
+  - capture_mode
+
+hashed_fields:
+  # 需要可追溯性但不应暴露原值；由 redaction_policy.yaml 的 always_hash_not_redact 驱动
+  - hostname
+  - username
+  - machine_id
+  - container_id
+
+sealed_before_evaluate: true
+note: "capture_mode=observed 必须在 EXECUTE 前采集；事后重建只能记 reconstructed，claim 上限 supporting。"

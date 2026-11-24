@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mypaper.local/schemas/result_record.schema.json",
+  "title": "结果注册表记录 (result_record)",
+  "description": "论文中每一个可量化数字的唯一记录。claim_status 由 policy 引擎计算，不得手填。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "result_id",
+    "metric_id",
+    "unit",
+    "analysis_profile",
+    "claim_status",
+    "claim_status_source",
+    "value_origin",
+    "evidence",
+    "publication"
+  ],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "result_id": {"type": "string", "pattern": "^RQ\\d+_[A-Z][A-Z0-9_]*$"},
+    "metric_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "必须存在于 experiments/catalog/metric_catalog.yaml"
+    },
+    "unit": {"enum": ["ratio", "usd", "count", "token", "second"]},
+    "analysis_profile": {
+      "enum": [
+        "proportion",
+        "paired_numeric",
+        "latency_distribution",
+        "descriptive",
+        "null_informative"
+      ]
+    },
+    "value": {
+      "type": ["number", "null"],
+      "description": "null 仅在 analysis_profile=null_informative 且分母为零时允许"
+    },
+    "value_origin": {
+      "enum": ["observed", "derived", "inferred"],
+      "description": "inferred 的上限为 context_only（PUB-INFERRED-001）"
+    },
+    "claim_status": {
+      "enum": ["primary", "supporting", "context_only", "blocked"]
+    },
+    "claim_status_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy_id", "matched_rule_id", "policy_sha256"],
+      "properties": {
+        "policy_id": {"type": "string"},
+        "matched_rule_id": {"type": "string"},
+        "policy_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "cap_applied": {"type": ["string", "null"]}
+      },
+      "description": "证明 claim_status 由引擎算出而非手写"
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["n", "ci_lower", "ci_upper", "method"],
+      "properties": {
+        "n": {"type": "integer", "minimum": 0},
+        "ci_lower": {"type": ["number", "null"]},
+        "ci_upper": {"type": ["number", "null"]},
+        "ci_level": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "method": {"type": "string"},
+        "bootstrap_clusters": {"type": ["integer", "null"], "minimum": 0},
+        "std_error": {"type": ["number", "null"], "minimum": 0}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_ids", "source", "sha256"],
+      "properties": {
+        "run_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "pattern": "^RUN-\\d{8}T\\d{6}Z-[0-9a-f]{6}$"}
+        },
+        "source": {"$ref": "#/$defs/source_ref"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "capture_mode": {"enum": ["observed", "reconstructed"]},
+        "integrity_status": {
+          "enum": ["verified", "reconstructed", "incomplete", "invalid"]
+        },
+        "claim_verdict": {
+          "enum": [
+            "REPRODUCED",
+            "REPRODUCED_WITH_CAVEAT",
+            "REPRODUCED_PARTIAL",
+            "NOT_REPRODUCED",
+            "NOT_EXECUTABLE",
+            "NOT_APPLICABLE"
+          ]
+        }
+      }
+    },
+    "publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["usable_in_paper"],
+      "properties": {
+        "usable_in_paper": {"type": "boolean"},
+        "sections": {
+          "type": "array",
+          "items": {
+            "enum": ["abstract", "results", "conclusion", "figure", "table", "appendix"]
+          }
+        },
+        "noninferiority_bound": {"type": ["number", "null"]},
+        "inconclusive": {"type": "boolean"}
+      }
+    },
+    "derived_from": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^RQ\\d+_[A-Z][A-Z0-9_]*$"},
+      "description": "派生量必填；基础 result 不得提供此字段"
+    },
+    "formula": {"type": "string", "maxLength": 2000},
+    "main_algorithm_gain": {
+      "type": "boolean",
+      "description": "true 时 derived_from 必须同时引用 B5 与 B4 的 result（DQ-GATE-ARM-001）"
+    },
+    "arm": {"enum": ["B0", "B1", "B2", "B3", "B4", "B5"]},
+    "split": {"enum": ["train", "dev", "final"]},
+    "repo": {"type": "string"},
+    "notes": {"type": "string", "maxLength": 4000},
+    "recorded_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"}
+  },
+  "allOf": [
+    {
+      "$comment": "派生量必须声明 derived_from 与 formula",
+      "$comment_note": "同上，if 必须带 required，否则 value_origin 缺失时条件空真",
+      "if": {
+        "required": ["value_origin"],
+        "properties": {"value_origin": {"const": "derived"}}
+      },
+      "then": {"required": ["derived_from", "formula"]}
+    },
+    {
+      "$comment": "主算法增益必须同时引用 B5 与 B4",
+      "$comment_note": "if 必须同时写 required；只写 properties 时，字段缺失也判条件成立，会让所有未声明 main_algorithm_gain 的记录被无故要求 derived_from",
+      "if": {
+        "required": ["main_algorithm_gain"],
+        "properties": {"main_algorithm_gain": {"const": true}}
+      },
+      "then": {"required": ["derived_from"]}
+    },
+    {
+      "$comment": "primary 必须有完整 stats",
+      "if": {
+        "required": ["claim_status"],
+        "properties": {"claim_status": {"const": "primary"}}
+      },
+      "then": {"required": ["stats", "value"]}
+    },
+    {
+      "$comment": "value 非 null 时 unit=ratio 必须落在 [0,1]",
+      "if": {
+        "properties": {"unit": {"const": "ratio"}, "value": {"type": "number"}},
+        "required": ["unit", "value"]
+      },
+      "then": {"properties": {"value": {"minimum": 0, "maximum": 1}}}
+    }
+  ],
+  "$defs": {
+    "source_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "path"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "executor_log",
+            "structured_stdout",
+            "container_exit",
+            "registry",
+            "manifest",
+            "derived"
+          ]
+        },
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

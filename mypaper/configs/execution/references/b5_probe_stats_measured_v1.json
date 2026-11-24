@@ -1,0 +1,80 @@
+{
+  "schema_version": "2.0",
+  "status": "measured",
+  "simulated": false,
+  "estimator_policy": {
+    "minimum_n": 2,
+    "confidence_level": 0.9
+  },
+  "probes": [
+    {
+      "probe_id": "public_reproduction",
+      "p": 0.3333333333333333,
+      "se": 0.15713484026367724,
+      "n": 9,
+      "n_decisions": 9,
+      "n_tasks": 5,
+      "successful_tasks": 1,
+      "p_lower_bound": 0.06189574902876034,
+      "estimator": "task_cluster_wilson_v1",
+      "confidence_level": 0.9,
+      "derived_from": [
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v26_dev_calibration_r3_20261120/task_1_django__django-11815/repeat_1/b5/session_events.jsonl",
+          "sha256": "ee6dfa85b662a3f4919832dd46fd3a8519891bcee52e2583a5b886a2e8595188",
+          "task_key_sha256": "6853096a0c23d27f220a0e080a76833be04750ef657b6e011fbdc8a268382660"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v26_dev_calibration_r3_20261120/task_1_django__django-11815/repeat_1/b5/session_events.jsonl",
+          "sha256": "ee6dfa85b662a3f4919832dd46fd3a8519891bcee52e2583a5b886a2e8595188",
+          "task_key_sha256": "6853096a0c23d27f220a0e080a76833be04750ef657b6e011fbdc8a268382660"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v26_dev_calibration_r3_20261120/task_2_django__django-11848/repeat_1/b5/session_events.jsonl",
+          "sha256": "bd15c1fdeb4dd1be82dc1ae4df0cc2e04719a13fbda44784f1fda8a750b8c149",
+          "task_key_sha256": "8a2a4dc73d4af0a575772b13bdbc1461e00a9d29d22b61084ff61dd2b1a8226e"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v26_dev_calibration_r3_20261120/task_2_django__django-11848/repeat_1/b5/session_events.jsonl",
+          "sha256": "bd15c1fdeb4dd1be82dc1ae4df0cc2e04719a13fbda44784f1fda8a750b8c149",
+          "task_key_sha256": "8a2a4dc73d4af0a575772b13bdbc1461e00a9d29d22b61084ff61dd2b1a8226e"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v26_dev_calibration_r3_20261120/task_3_django__django-11964/repeat_1/b5/session_events.jsonl",
+          "sha256": "2bf77651fe6b4b1b27ec7ed830b45acfee083dc6e683064b82420ebbb05a6f1e",
+          "task_key_sha256": "0ef4cc8135387ea8fe1d59f6b47b8ca5787d12613b19c0f8decf662d685f9578"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v26_dev_calibration_r3_20261120/task_4_django__django-12308/repeat_1/b5/session_events.jsonl",
+          "sha256": "ea7a20c95523737a65647ae9d37fafb6005bc2ab9b77b23c0d6fc69c39905655",
+          "task_key_sha256": "7aa128893e10f26c0f99d3a8eb2a5c3db3b84f21af9158765b20a220f76bbc10"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v26_dev_calibration_r3_20261120/task_4_django__django-12308/repeat_1/b5/session_events.jsonl",
+          "sha256": "ea7a20c95523737a65647ae9d37fafb6005bc2ab9b77b23c0d6fc69c39905655",
+          "task_key_sha256": "7aa128893e10f26c0f99d3a8eb2a5c3db3b84f21af9158765b20a220f76bbc10"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v26_dev_calibration_r3_20261120/task_5_django__django-12708/repeat_1/b5/session_events.jsonl",
+          "sha256": "9e320fcf2de68d4bc7ba515b8ad117286c7e3d2035f23341a91851ff6cfbf430",
+          "task_key_sha256": "4025acc2deb51686a2df0c8f706a9253e01e1a359801db47651502e86a8cb835"
+        },
+        {
+          "split": "train",
+          "source": "docs-md/audit-evidence/native_v26_dev_calibration_r3_20261120/task_5_django__django-12708/repeat_1/b5/session_events.jsonl",
+          "sha256": "9e320fcf2de68d4bc7ba515b8ad117286c7e3d2035f23341a91851ff6cfbf430",
+          "task_key_sha256": "4025acc2deb51686a2df0c8f706a9253e01e1a359801db47651502e86a8cb835"
+        }
+      ]
+    }
+  ],
+  "provenance_sha256": "31d0f280999f010937ddc4d388e1fa2e111b52c6e7b98d6024dc312c13667df3"
+}

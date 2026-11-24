@@ -1,0 +1,12 @@
+schema_version: '1.0'
+policy_id: B5-ENGINEERING-ROUTER
+scope: exploratory_engineering_only
+parent_policy:
+  path: mypaper/contracts/router_policy.yaml
+  sha256: 6f5db365b0122f36899b3dd8a0dc4b17aa4599a2c34e1ec551d9f07ba2dddb76
+ablation: none
+z: 1.28
+static_priority: []
+notes:
+- 保留 B5 保守概率下界和确定性排序。
+- 当前探针统计为 unmeasured，路由器不得猜测成功概率。

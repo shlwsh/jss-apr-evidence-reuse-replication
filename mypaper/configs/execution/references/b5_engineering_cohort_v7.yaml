@@ -1,0 +1,71 @@
+schema_version: '1.0'
+cohort_id: B5-ENGINEERING-D1-W6-PUBLIC-SCOPE-IDENTITY-7
+tier: exploratory
+task_ids:
+- django__django-11211
+selection_basis:
+  purpose: 单任务 W6 公开测试身份、回归护栏与准入闭环初验；沿用同一开发实例用于自适应工程验证，不作为独立样本或论文证据。
+  source: mypaper/datasets/manifests/datasets_manifest.csv
+  source_sha256: 77e3cc81830562301d8b50660c286d5e1685fc7afbd792dfcf0f8e3a2e32663d
+  rule: 模型调用前对画像声明的公开测试范围执行结构化身份预检；预检和资格门禁通过后，最多运行一次 W6 单任务 exploratory 初验；仅独立 evaluator
+    决定修复是否成功。
+  prior_exposure_assessment:
+  - iteration: 1
+    diagnostic_path: docs-md/audit-evidence/real-django-b5-v23-iteration-1-20261025T093833Z.json
+    diagnostic_sha256: 8f331481ac9e8f092d8d2f27bb8c177ae718b305cb50f74acb0b93ad43e2c248
+    model_calls: 11
+    status: failed_engineering_validation
+    baseline_qualified: true
+    hidden_test_source_exposed_to_agent: false
+  - iteration: 2
+    diagnostic_path: docs-md/audit-evidence/real-django-b5-v23-iteration-2-20261025T094501Z.json
+    diagnostic_sha256: 7f03bd54f09600c593cf994c68fa368eb40796e30c1bdadf5471fa6f85e10376
+    model_calls: 11
+    status: failed_engineering_validation
+    baseline_qualified: true
+    hidden_test_source_exposed_to_agent: false
+  - iteration: 3
+    diagnostic_path: docs-md/audit-evidence/real-django-b5-v23-iteration-3-20261025T095134Z.json
+    diagnostic_sha256: 3be5ce45055dc990f24f7a322b868b5a8a9e154be10384e5cbf120372868e6a1
+    model_calls: 18
+    status: failed_engineering_validation
+    baseline_qualified: true
+    hidden_test_source_exposed_to_agent: false
+  - iteration: 4
+    diagnostic_path: docs-md/audit-evidence/real-django-b5-v1-1-iteration-4-20261025T132613Z.json
+    diagnostic_sha256: 7812c72f8374937bbbc3bcd74dc629085e1df2e1a68e3328037c030332e7cb0
+    model_calls: 15
+    status: failed_engineering_validation
+    recorded_failure_domain: null
+    failure_reason: 无法不可变归档候选补丁（OSError）
+    baseline_qualified: true
+    hidden_test_source_exposed_to_agent: false
+  - iteration: 5
+    diagnostic_path: docs-md/audit-evidence/real-django-b5-v1-1-iteration-5-20261025T150434Z.json
+    diagnostic_sha256: 738e6d308a706184614fa0935b85b0a686b03b573a3f33bcf051dfe0afd3aaf1
+    model_calls: 1
+    status: blocked_before_candidate_generation
+    failure_domain: public_verification_failure
+    baseline_qualified: true
+    candidate_generated: false
+    candidate_evaluator_invocations: 0
+    cause: model localization selected an unmapped migration source; event schema
+      also rejected the ENG diagnostic run_id and decision.failure_domain; no patch
+      candidate was applied or evaluated
+    hidden_test_source_exposed_to_agent: false
+  - iteration: 6
+    diagnostic_path: docs-md/audit-evidence/real-django-b5-v1-1-iteration-6-20261025T151632Z.json
+    diagnostic_sha256: 33c784aaa3829f3db4f7ff1f72058ba6a26ab412ce76fb7fd14dc424c6769d40
+    model_calls: 1
+    status: failed_engineering_validation
+    recorded_failure_domain: public_verification_failure
+    failure_reason: 模型调用后才建立文本公开基线；verbose 文本名称与规范 TestCase.id() 身份无法完整对齐，未生成候选。
+    baseline_qualified: true
+    candidate_generated: false
+    candidate_evaluator_invocations: 0
+    hidden_test_source_exposed_to_agent: false
+  independence: adaptive_retest_same_task_not_independent
+  stop_rule: 先执行 W6 模型调用前公开范围预检；若通过，仅启动一次获准的 W6 单任务 exploratory 初验。未形成可判定闭环时，保留证据并停止，不自动扩展 cohort。
+independence: adaptive_retest_same_task_not_independent
+stop_rule: 按 W6 方案先完成离线验收；通过后仅执行当前授权的一次初验。任何公开范围预检失败均以零模型调用结束；若后续算法迭代连续三次仍未通过工程验收，停止并出具交接报告，不扩大
+  cohort。

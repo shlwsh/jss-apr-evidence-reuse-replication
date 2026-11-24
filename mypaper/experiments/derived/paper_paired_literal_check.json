@@ -1,0 +1,313 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-11-24T03:23:16Z",
+  "task_id": "T37",
+  "stats_path": "experiments/derived/paired_statistics_recomputed.json",
+  "stats_sha256": "0f007276988c552bf504fe3342778b35db9e9ca54cba4b1c8be51f1eccac0c0a",
+  "coverage_path": "experiments/derived/event_evidence_coverage.json",
+  "coverage_sha256": "2ca579ce5cde44a2bb2ceefd1721ab12c362d057b1cf5290d71f3515faf8f164",
+  "paper_files": [
+    "paper/main.tex",
+    "paper/sections/abstract.tex",
+    "paper/sections/conclusion.tex",
+    "paper/sections/results.tex",
+    "paper/tables/tab_main_results.tex"
+  ],
+  "checks": [
+    {
+      "id": "django_v33_agg_cost_reduction_pct",
+      "expected_value": "44.11",
+      "source": "comparisons.p2_django_v33_full_n27.cost_usd.agg_reduction",
+      "matched_patterns": [
+        "44\\.11\\s*\\\\?%",
+        "\\+?44\\.11",
+        "\\+44\\.1\\\\?%"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "django_v33_cost_ci_lo",
+      "expected_value": "17.59",
+      "source": "comparisons.p2_django_v33_full_n27.cost_usd.agg_reduction_ci95[0]",
+      "matched_patterns": [
+        "\\+?17\\.59",
+        "\\+17\\.6"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "django_v33_cost_ci_hi",
+      "expected_value": "58.03",
+      "source": "comparisons.p2_django_v33_full_n27.cost_usd.agg_reduction_ci95[1]",
+      "matched_patterns": [
+        "\\+?58\\.03",
+        "\\+58\\.0"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "django_v33_calls_reduction_pct",
+      "expected_value": "33.03",
+      "source": "comparisons.p2_django_v33_full_n27.llm_calls.agg_reduction",
+      "matched_patterns": [
+        "33\\.03\\s*\\\\?%",
+        "\\-?33\\.03"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "django_v33_res_diff_pp",
+      "expected_value": "3.70",
+      "source": "comparisons.p2_django_v33_full_n27.resolution.diff_pp",
+      "matched_patterns": [
+        "\\+?3\\.70"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "django_v33_res_ci_lo",
+      "expected_value": "-7.41",
+      "source": "comparisons.p2_django_v33_full_n27.resolution.diff_ci95_pp[0]",
+      "matched_patterns": [
+        "\\-7\\.41"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "django_v33_res_ci_hi",
+      "expected_value": "14.81",
+      "source": "comparisons.p2_django_v33_full_n27.resolution.diff_ci95_pp[1]",
+      "matched_patterns": [
+        "\\+?14\\.81"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "django_v33_p_excl",
+      "expected_value": "0.00053",
+      "source": "comparisons.p2_django_v33_full_n27.cost_usd.sign_test_excl_ties_p",
+      "matched_patterns": [
+        "0\\.00053"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "django_v33_p_all",
+      "expected_value": "0.00151",
+      "source": "comparisons.p2_django_v33_full_n27.cost_usd.sign_test_conservative_all_n_p",
+      "matched_patterns": [
+        "0\\.00151"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "django_v33_wlt",
+      "expected_value": "22/4/1",
+      "source": "comparisons.p2_django_v33_full_n27.cost_usd.wins/losses/ties",
+      "matched_patterns": [
+        "22\\s*/\\s*4\\s*/\\s*1"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "django_v33_both_eval_diff",
+      "expected_value": "0.00",
+      "source": "comparisons.p2_django_v33_full_n27.resolution.both_evaluated_sensitivity.diff_pp",
+      "matched_patterns": [
+        "\\+?0\\.00"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "django_v33_n_be",
+      "expected_value": "24",
+      "source": "comparisons.p2_django_v33_full_n27.resolution.both_evaluated_sensitivity.n_both_evaluated",
+      "matched_patterns": [
+        "\\b24\\b"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "sympy_v33_agg_cost_reduction_pct",
+      "expected_value": "0.99",
+      "source": "comparisons.p2_sympy_v33_full_n16.cost_usd.agg_reduction",
+      "matched_patterns": [
+        "\\+?0\\.99"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "t20_django_cost_reduction_pct",
+      "expected_value": "32.93",
+      "source": "comparisons.p2_django_v33_t20_prelim_n12.cost_usd.agg_reduction",
+      "matched_patterns": [
+        "32\\.9"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "t21_django_cost_reduction_pct",
+      "expected_value": "47.54",
+      "source": "comparisons.p2_django_v33_t21_expansion_n15.cost_usd.agg_reduction",
+      "matched_patterns": [
+        "47\\.5"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "django_v33_wall_median_b4",
+      "expected_value": "154.8",
+      "source": "comparisons.p2_django_v33_full_n27.wall_seconds.b4_median_s",
+      "matched_patterns": [
+        "154\\.8"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "django_v33_wall_median_b5",
+      "expected_value": "225.3",
+      "source": "comparisons.p2_django_v33_full_n27.wall_seconds.b5_median_s",
+      "matched_patterns": [
+        "225\\.3"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "django_v33_wall_paired_diff_median",
+      "expected_value": "+55.5",
+      "source": "comparisons.p2_django_v33_full_n27.wall_seconds.paired_diff_median_s",
+      "matched_patterns": [
+        "\\+55\\.5"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "django_v33_wall_gt600_counts",
+      "expected_value": "1/27 vs 4/27",
+      "source": "comparisons.p2_django_v33_full_n27.wall_seconds.b4_gt_600s_count/b5_gt_600s_count",
+      "matched_patterns": [
+        "1/27.*4/27|4/27.*1/27"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "supervisor_214",
+      "expected_value": "214/214",
+      "source": "event_evidence_coverage.supervisor_logs",
+      "matched_patterns": [
+        "214/214"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "reuse_file_ok_764",
+      "expected_value": "764",
+      "source": "event_evidence_coverage.file_hash_ok",
+      "matched_patterns": [
+        "764/764"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "direct_state_14",
+      "expected_value": "14",
+      "source": "event_evidence_coverage.direct_state_comparable",
+      "matched_patterns": [
+        "\\b14\\b"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    },
+    {
+      "id": "scheduled_action_state_match",
+      "expected_value": "750/750",
+      "source": "event_evidence_coverage.paper_claim_denominators.state_scheduled_action",
+      "matched_patterns": [
+        "\\b750/750\\b"
+      ],
+      "ok": true,
+      "optional": false,
+      "note": null
+    }
+  ],
+  "failed_required": 0,
+  "paper_consumption": {
+    "django_v33_full": {
+      "n": 27,
+      "agg_cost_reduction_pct": 44.11,
+      "agg_cost_reduction_ci95_pct": [
+        17.59,
+        58.03
+      ],
+      "agg_calls_reduction_pct": 33.03,
+      "resolution_diff_pp": 3.7,
+      "resolution_ci95_pp": [
+        -7.41,
+        14.81
+      ],
+      "wins": 22,
+      "losses": 4,
+      "ties": 1,
+      "p_excl": 0.00053,
+      "p_all": 0.00151,
+      "both_evaluated_n": 24,
+      "both_evaluated_diff_pp": 0.0,
+      "p95_b4": 538.32,
+      "p95_b5": 928.73
+    },
+    "evidence_observability": {
+      "supervisor_logs": "214/214",
+      "file_sha256_ok": "764/764",
+      "direct_state_comparable": 14,
+      "direct_state_unknown": 750,
+      "derived_recovery_applied": 750,
+      "derived_or_direct_fresh_match": 764,
+      "derived_or_direct_stale_mismatch": 0,
+      "still_unknown_after_recovery": 0
+    }
+  },
+  "pass": true
+}

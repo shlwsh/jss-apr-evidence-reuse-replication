@@ -1,0 +1,78 @@
+{
+  "schema_version": "2.0",
+  "authorization_id": "AUTH-20261122-002",
+  "authorization_type": "tier_based",
+  "experiment_id": "EXP-P1-DJANGO-FORMAL-V2",
+  "approved_by": "project_owner",
+  "approved_by_quote": "目标为：产出可直接投稿 JSS 的正式强阳性证据链，可细化方案，更新项目台帐，全面实现，授权你开展正式实验，按需提交代码与推送，补齐系统配置及部署",
+  "approved_at": "2026-11-22T07:14:00Z",
+  "scope_note": "本授权由项目负责人在会话中显式授予并委托 AI Agent 落盘。覆盖 Django dev 正式留出集（N=32，EXP-P1-B4-DJANGO-V2、EXP-P1-B5-DJANGO-V2、EXP-P1-B3-FIXED-ORDER-DJANGO-V1）及后续冻结的 SymPy final 跨仓库独立验证正式实验。auto_renew_on_commit 保持 false。",
+  "git_commit": "90824c7",
+  "paper_supporting": {
+    "approved_commit_range": "90824c7..HEAD",
+    "auto_renew_on_commit": false,
+    "expires_at": null,
+    "status": "granted",
+    "contract_sha256_allowlist": {
+      "EXP-P1-B3-FIXED-ORDER-DJANGO-V1": "b63ee547bc6fad056efed615eae3a10324bd4a4ebee5e78755bafa6885bd8028"
+    },
+    "note": "本项目 AUTO_COMMIT / AUTO_REFRESH 关闭；auto_renew_on_commit 保持 false。"
+  },
+  "paper_primary": {
+    "contract_sha256": "77f27de39d1c057bee307a6d195c164d49543cff13ebf2688212f7336fd7752a",
+    "contract_sha256_allowlist": {
+      "EXP-P1-B4-DJANGO-V2": "1e4c3097399c50deb16a9f3f1a561e2fb9d233c4fc8899981a4fca3f27ee350b",
+      "EXP-P1-B5-DJANGO-V2": "77f27de39d1c057bee307a6d195c164d49543cff13ebf2688212f7336fd7752a",
+      "EXP-P1-B4-SYMPY-V1": "44de4f9d6efcbcae9a09edd778128a261f44e13e69bdb09c317fe04ba52bb46e",
+      "EXP-P1-B5-SYMPY-V1": "1ddeda1d05b95c6ab25164dfeaf4c7a35864af2eccdd63c5f102d8ed2dde7d5d",
+      "EXP-P1-B4-DJANGO-V3": "9c4933dbc19c36f529655d79da98c2de419d1b334d0780915233d3b641daca56",
+      "EXP-P1-B5-DJANGO-V3": "ea49ad88c3e9dbd3f9c54f6522b8ad67d0941dfadc51c3ed346c507c8f1dd4f1",
+      "EXP-P1-B4-SYMPY-V2": "532adb54497e0a6a3e459acc76c0a70d77f57ab7adb7365bc8daedecb002751c",
+      "EXP-P1-B5-SYMPY-V2": "eb446afb536b8a30fb47e7a4c7aa0a5bd0fa714f180133f3b31cdcc0decbdbaf"
+    },
+    "auto_renew_on_commit": false,
+    "expires_at": null,
+    "status": "granted",
+    "note": "项目负责人已显式授权开展正式 Django dev N=32 B4/B5 配对主实验及后续冻结的 SymPy final 独立迁移正式实验。"
+  },
+  "tier_grants": {
+    "exploratory": {
+      "granted": true,
+      "reason": "P0 环境核验与预筛核验。"
+    },
+    "paper_supporting": {
+      "granted": true,
+      "scope": {
+        "experiment_id": "EXP-P1-B3-FIXED-ORDER-DJANGO-V1",
+        "phase": "P1",
+        "arm": "B3",
+        "tier": "paper_supporting",
+        "contract_sha256": "b63ee547bc6fad056efed615eae3a10324bd4a4ebee5e78755bafa6885bd8028"
+      }
+    },
+    "paper_primary": {
+      "granted": true,
+      "scope": {
+        "experiment_id": "EXP-P1-B5-DJANGO-V2",
+        "phase": "P1",
+        "arm": "B5",
+        "tier": "paper_primary",
+        "contract_sha256": "77f27de39d1c057bee307a6d195c164d49543cff13ebf2688212f7336fd7752a"
+      },
+      "reason": "owner 在 2026-11-22 会话中显式授权开展正式实验并产出可投稿 JSS 的正式强阳性证据链。"
+    }
+  },
+  "boundaries": {
+    "agent_may": [
+      "按 owner 显式授权落盘 _session_authorization.json",
+      "执行冻结的正式 P0 / P1 实验并封存不可变 RUN Bundle",
+      "运行确定性派生、复现核验、注册表入库与出版级图表生成",
+      "按需通过 bun run mygit 提交并推送代码"
+    ],
+    "agent_may_not": [
+      "篡改已封存 RUN 或手工编辑 result_registry.jsonl",
+      "事后重算 checksum 伪造门禁通过",
+      "提交 API Key 或本地 .env* 文件"
+    ]
+  }
+}

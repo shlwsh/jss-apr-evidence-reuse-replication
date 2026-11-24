@@ -1,0 +1,32 @@
+{
+  "schema_version": "2.0",
+  "run_id": "RUN-20261123T025819Z-836b7c",
+  "experiment_id": "EXP-P1-B4-SYMPY-V2",
+  "arm": "B4",
+  "evaluated_at": "2026-11-23T02:58:19Z",
+  "isolated_evaluator": true,
+  "n_tasks": 16,
+  "resolved_count": 10,
+  "resolved_rate": 0.625,
+  "identity_invalid_count": 0,
+  "regressed_tests_total": 1,
+  "all_identities_valid": true,
+  "per_task_sha256": {
+    "sympy__sympy-13031": "af290c57c75f25071bed1ffad4d4f283104f9723dc7552f72d136b69e92c4424",
+    "sympy__sympy-13551": null,
+    "sympy__sympy-15976": "d5c33479bd684f21706bb8943c03c10c8b6970be0a8ecc7b879e66321ea43b30",
+    "sympy__sympy-12481": "cb2f0bc00b722b238b642e53dd6c7adf6c18eacf33fdc80d64a90427a86de57c",
+    "sympy__sympy-12489": "8fea92d91408adccb548420eca949d7f57de471998aedf1ac005d5e703914d8d",
+    "sympy__sympy-14711": "f1986a836de8ec05499b4701f33dcccdc27f21a2450aae6eef634d58caf09225",
+    "sympy__sympy-12419": "d790f2f402fb87e0da641f06b59ed4beab6675bdff168caa406d1c6eda55bceb",
+    "sympy__sympy-13480": "88f617fd64d6f9e16b24be982adfe8036947a1fea0bd4988b0e5c464f2d5c84d",
+    "sympy__sympy-15017": "6b070eb3655125ebc3b2bed439092dc9608b24ec71ddf28d9f3416d88d71d6a4",
+    "sympy__sympy-15345": "db3ed15e4ca307afb7f129654c0fff6147f219622a46a9644b2f4b5550ff50c0",
+    "sympy__sympy-15809": "0808076454fdfec8169cf11fc01ca2db4df6c15386c9e23b4c659409d0a2d1e0",
+    "sympy__sympy-16766": "438cc0214b6e415bc115fb47fb5e24d48452540446c7a485914517a9a478c249",
+    "sympy__sympy-16792": null,
+    "sympy__sympy-16886": "62912626339b669769f848ffa2ce1ffe3f0c4fbe2fcc6234428839d75779640c",
+    "sympy__sympy-17318": "5d4e5ad7d16f117f294f898ba56f4d623ff6c6953e532f967a357d92f91cc31f",
+    "sympy__sympy-17655": null
+  }
+}

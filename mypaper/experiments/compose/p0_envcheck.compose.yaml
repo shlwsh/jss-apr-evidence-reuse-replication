@@ -1,0 +1,62 @@
+# P0 Django 环境核验容器定义
+#
+# 铁律（D-05）：本文件是 P0 唯一的容器来源，禁止使用 :latest 或任何可变 tag。
+#   镜像一律按 digest 引用，digest 来自 E:/docker-bak/cactus 的本地缓存索引，
+#   由 scripts/resolve_cached_images.py 解析后写入合同，不手写。
+#
+# 为什么用 compose 而不是裸 docker run：
+#   host_profiles.yaml 的 REF-LNX-CONTAINER-* 剖面要求 cgroup 限额与 tmpfs，
+#   compose 是把这些约束写进版本控制的唯一方式——裸命令行参数不会被哈希进合同。
+#
+# 本文件只做 P0：环境核验。不含算法、不含评测器、不含 Agent 循环。
+
+name: mypaper-p0-django
+
+services:
+  envcheck:
+    image: ${MYPAPER_IMAGE_REF:?必须由调用方以 digest 形式注入}
+    # 由 host_profiles.yaml#REF-LNX-CONTAINER-4C 的 cgroup 限额反推：
+    # 4.0 CPU / 8G MEM。P0 只跑测试栈，不做模型推理，故不需要 GPU。
+    cpus: "4.0"
+    mem_limit: 8g
+    # 网络默认关闭：依赖已在 P0 PROVISION 阶段装好。
+    # 运行时若需要联网装依赖，属 P0 PROVISION 的显式例外，不是默认路径。
+    network_mode: "none"
+    read_only: false
+    tmpfs:
+      # 临时文件走内存，避免污染宿主机文件系统影响复现
+      - /tmp:size=2g
+    working_dir: /workspace/repo
+    environment:
+      # 固定时区与 locale：locale 会影响测试结果（如排序、日期格式）
+      TZ: UTC
+      LC_ALL: C.UTF-8
+      LANG: C.UTF-8
+      # 关闭字节码写入，避免 __pycache__ 干扰 git 状态判定
+      PYTHONDONTWRITEBYTECODE: "1"
+      # 显式声明 Python 哈希种子由镜像内解释器固定，不由环境注入随机值
+      PYTHONHASHSEED: "0"
+    volumes:
+      # 仓库工作区按实例挂载；宿主侧路径由调用方在 base_commit 上检出后传入
+      - ${MYPAPER_REPO_ROOT:?必须由调用方注入已检出到 base_commit 的工作区}:/workspace/repo
+      # raw 产物落宿主，容器退出后仍可校验（容器可丢弃，证据不可丢）
+      - ${MYPAPER_OUT_ROOT:?必须由调用方注入}:/workspace/out
+    # 依赖安装与测试执行分离：install 失败要单独归因，不能与测试失败混在一起
+    command: >
+      sh -lc "
+        set -eu;
+        echo '== install ==';
+        pip install -e .;
+        echo '== test ==';
+        python tests/runtests.py --verbosity 2;
+      "
+    # 单实例测试栈上限 30 分钟；超时按 infra_invalid 的 test_timeout 归类，
+    # 不按「没跑完就算过」处理。
+    stop_grace_period: 10s
+
+# 声明本 compose 引用的环境变量，避免调用方漏注入却静默用默认值。
+# 三个变量都是必填（MYPAPER_IMAGE_REF 用 :? 强制），没有安全默认值。
+x-required-env:
+  MYPAPER_IMAGE_REF: "sha256:<64 hex>，单实例镜像 digest，来自合同 images 段"
+  MYPAPER_REPO_ROOT: "宿主侧已检出到 base_commit 的工作区绝对路径"
+  MYPAPER_OUT_ROOT: "宿主侧 raw 产物输出目录绝对路径"

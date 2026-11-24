@@ -1,0 +1,34 @@
+schema_version: '1.0'
+cohort_id: B5-ENGINEERING-D1-W4-ADAPTIVE-11211
+tier: exploratory
+task_ids:
+- django__django-11211
+selection_basis:
+  purpose: 同一任务上的第四轮自适应工程复验；用于核验前三轮根因整改，不作为独立泛化样本或论文证据。
+  source: mypaper/experiments/runs/RUN-20261023T070425Z-66b032/raw/p0_env_verification.json
+  rule: 仅使用冻结 cohort 中基线已通过资格的任务；保留此前同任务曝光事实，W4 只输入任务公开 issue 和 base_commit 源码，不回灌前三轮模型响应、候选补丁或
+    evaluator-only 输出。
+  prior_exposure_assessment:
+  - iteration: 1
+    diagnostic_path: docs-md/audit-evidence/real-django-b5-v23-iteration-1-20261025T093833Z.json
+    diagnostic_sha256: 8f331481ac9e8f092d8d2f27bb8c177ae718b305cb50f74acb0b93ad43e2c248
+    model_calls: 11
+    status: failed_engineering_validation
+    baseline_qualified: true
+    hidden_test_source_exposed_to_agent: false
+  - iteration: 2
+    diagnostic_path: docs-md/audit-evidence/real-django-b5-v23-iteration-2-20261025T094501Z.json
+    diagnostic_sha256: 7f03bd54f09600c593cf994c68fa368eb40796e30c1bdadf5471fa6f85e10376
+    model_calls: 11
+    status: failed_engineering_validation
+    baseline_qualified: true
+    hidden_test_source_exposed_to_agent: false
+  - iteration: 3
+    diagnostic_path: docs-md/audit-evidence/real-django-b5-v23-iteration-3-20261025T095134Z.json
+    diagnostic_sha256: 3be5ce45055dc990f24f7a322b868b5a8a9e154be10384e5cbf120372868e6a1
+    model_calls: 18
+    status: failed_engineering_validation
+    baseline_qualified: true
+    hidden_test_source_exposed_to_agent: false
+  independence: adaptive_same_task_retest_not_independent
+  stop_rule: 本配置只执行一次 W4；未通过即清理、封存并出具交接报告，不自动启动第五轮。

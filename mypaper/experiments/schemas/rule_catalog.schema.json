@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mypaper.local/schemas/rule_catalog.schema.json",
+  "title": "规则目录条目 (rule_catalog)",
+  "description": "R01–R12。每条规则必须声明 on_unknown 与 on_conflict；mandatory 规则不得被运行时跳过。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "rule_id",
+    "priority",
+    "source",
+    "requires",
+    "condition",
+    "action",
+    "provenance_required",
+    "on_unknown",
+    "on_conflict",
+    "mandatory",
+    "applicable_range"
+  ],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "rule_id": {"type": "string", "pattern": "^R(0[1-9]|1[0-2])$"},
+    "priority": {"type": "integer", "minimum": 1, "maximum": 1000},
+    "title": {"type": "string"},
+    "description": {"type": "string", "maxLength": 4000},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["deterministic", "evidence", "profile", "policy"]},
+        "citation": {"type": "string"},
+        "spec_reference": {"type": "string"}
+      }
+    },
+    "requires": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "触发条件依赖的证据状态，如 ['evidence.status == ASSERT_FAIL']"
+    },
+    "condition": {"type": "string", "minLength": 1},
+    "action": {
+      "enum": [
+        "REPORT_CONFLICT_BLOCKS",
+        "REPORT_SYNTAX_ERROR",
+        "RERUN_VALIDATION",
+        "DIAGNOSE_ENVIRONMENT",
+        "INSPECT_COLLECTION",
+        "BOUNDED_RETRY",
+        "REUSE_EVIDENCE",
+        "INVALIDATE_AND_REVERIFY",
+        "EXTRACT_ASSERTION",
+        "RUN_PROFILE_COMMAND",
+        "ANNOTATE_INSUFFICIENT_EVIDENCE",
+        "BLOCK_OR_CALL_LLM"
+      ]
+    },
+    "provenance_required": {"type": "boolean"},
+    "on_unknown": {"enum": ["ABSTAIN", "CALL_LLM", "BLOCK"]},
+    "on_conflict": {"enum": ["ABSTAIN", "CALL_LLM", "BLOCK"]},
+    "mandatory": {
+      "type": "boolean",
+      "description": "true 时 runtime 不得跳过；违反由 DQ-GATE-CONFLICT-001 与测试捕获"
+    },
+    "applicable_range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo"],
+      "properties": {
+        "repo": {"type": "string"},
+        "commit_from": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "commit_to": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}$"},
+        "profile_version": {"type": "string"}
+      }
+    },
+    "needs_llm": {"type": "boolean"},
+    "stress_scenarios": {
+      "type": "array",
+      "items": {"type": "integer", "minimum": 1, "maximum": 8},
+      "description": "关联 gate stress 场景编号"
+    },
+    "gate_codes": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^(DQ-GATE|REPRO-G[0-9])-[A-Z0-9-]+$"}
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "mandatory 规则必须声明 gate_codes 以便被机器验证",
+      "if": {"properties": {"mandatory": {"const": true}}},
+      "then": {"required": ["gate_codes"], "properties": {"gate_codes": {"minItems": 1}}}
+    },
+    {
+      "$comment": "provenance_required 的规则不得降级为 BLOCK_OR_CALL_LLM 之外的宽松动作",
+      "if": {
+        "properties": {"provenance_required": {"const": true}},
+        "required": ["provenance_required"]
+      },
+      "then": {
+        "properties": {
+          "on_conflict": {"enum": ["ABSTAIN", "BLOCK"]},
+          "mandatory": {"const": true}
+        }
+      }
+    },
+    {
+      "$comment": "R03 过期证据规则必须 mandatory（I2 硬约束）",
+      "if": {"properties": {"rule_id": {"const": "R03"}}},
+      "then": {"properties": {"mandatory": {"const": true}}}
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+# 指标目录（23 项，M 层权威）
+#
+# 铁律：每个 metric 必须声明 analysis_profile。新增 profile 必须同时更新本文件的
+# analysis_profiles 块与 publication_policy.json 的 enums.analysis_profile，
+# 否则 datactl schema validate 以 DQ-SCHEMA-001 阻塞。
+#
+# 第 24 个指标必须同时更新：本文件 + 方案附录 D + tests/datactl/test_schema.py。
+
+schema_version: "2.0"
+catalog_id: mypaper-metric-catalog
+
+analysis_profiles:
+  proportion:
+    method: wilson_interval
+    bootstrap: task_clustered
+    cluster_key: instance_id
+    min_n_for_primary: 30
+  paired_numeric:
+    method: paired_difference
+    bootstrap: task_clustered
+    cluster_key: instance_id
+    min_n_for_primary: 30
+  latency_distribution:
+    method: quantile
+    reported_quantiles: [p50, p95]
+    bootstrap: task_clustered
+    cluster_key: instance_id
+    min_n_for_primary: 30
+  descriptive:
+    method: none
+    bootstrap: none
+    min_n_for_primary: 1
+    note: 仅作上下文描述，不得支撑因果主张
+  null_informative:
+    method: none
+    when_denominator_zero: record_null
+    forbid_zero_substitution: true
+    note: 分母为零时记 null，禁止设 0
+
+metrics:
+  - metric_id: resolved_rate
+    unit: ratio
+    analysis_profile: proportion
+    significance_test: wilson
+    source: evaluation/verdict.json
+    claim_guidance: primary
+    value_origin_required: observed
+    note: Y_j 必须来自隔离评测器，否则 DQ-GATE-EVAL-001 阻塞
+  - metric_id: paired_delta_resolved_rate
+    unit: ratio
+    analysis_profile: paired_numeric
+    significance_test: paired_bootstrap
+    source: derived
+    claim_guidance: primary
+  - metric_id: mean_cost_per_task
+    unit: usd
+    analysis_profile: paired_numeric
+    significance_test: paired_bootstrap
+    source: raw/llm_usage.jsonl + raw/tool_usage.jsonl
+    claim_guidance: primary
+    pricing_ref: model_pricing.yaml
+  - metric_id: cost_per_resolved
+    unit: usd
+    analysis_profile: null_informative
+    significance_test: paired_bootstrap
+    source: derived
+    claim_guidance: primary
+    forbid_zero_substitution: true
+    appendix_deviation:
+      appendix_says: paired_numeric
+      actual: null_informative
+      reason: >
+        方案 §6 规定「Σ Y_j = 0 时记为不可得/null，禁止设 0」。
+        paired_numeric profile 不携带零分母语义，null_informative 携带。
+        保留 significance_test=paired_bootstrap 以覆盖附录 D 的配对检验要求。
+      status: 待评审确认
+  - metric_id: cost_ratio_b5_over_b4
+    unit: ratio
+    analysis_profile: descriptive
+    significance_test: none
+    source: derived
+    claim_guidance: primary
+    derived_from: [cost_per_resolved]
+  - metric_id: llm_calls_per_task
+    unit: count
+    analysis_profile: paired_numeric
+    significance_test: paired_bootstrap
+    source: raw/events.jsonl
+    claim_guidance: primary
+  - metric_id: input_tokens_per_task
+    unit: token
+    analysis_profile: paired_numeric
+    significance_test: paired_bootstrap
+    source: raw/llm_usage.jsonl
+    claim_guidance: supporting
+  - metric_id: output_tokens_per_task
+    unit: token
+    analysis_profile: paired_numeric
+    significance_test: paired_bootstrap
+    source: raw/llm_usage.jsonl
+    claim_guidance: supporting
+  - metric_id: cached_tokens_per_task
+    unit: token
+    analysis_profile: paired_numeric
+    significance_test: paired_bootstrap
+    source: raw/llm_usage.jsonl
+    claim_guidance: supporting
+  - metric_id: tool_cost_per_task
+    unit: usd
+    analysis_profile: paired_numeric
+    significance_test: paired_bootstrap
+    source: raw/tool_usage.jsonl
+    claim_guidance: primary
+  - metric_id: runtime_cost_per_task
+    unit: usd
+    analysis_profile: paired_numeric
+    significance_test: paired_bootstrap
+    source: raw/tool_usage.jsonl
+    claim_guidance: primary
+  - metric_id: wall_time_p50
+    unit: second
+    analysis_profile: latency_distribution
+    significance_test: quantile
+    source: raw/tool_usage.jsonl
+    claim_guidance: supporting
+  - metric_id: wall_time_p95
+    unit: second
+    analysis_profile: latency_distribution
+    significance_test: quantile
+    source: raw/tool_usage.jsonl
+    claim_guidance: primary
+  - metric_id: test_executions_per_task
+    unit: count
+    analysis_profile: descriptive
+    significance_test: none
+    source: raw/events.jsonl
+    claim_guidance: supporting
+  - metric_id: wrong_route_rate
+    unit: ratio
+    analysis_profile: proportion
+    significance_test: wilson
+    source: derived/route_audit.json
+    claim_guidance: primary
+    denominator_rule: 分母只含可独立确定真值的决策事件(decisions_with_truth > 0)；缺真值时记 null，禁止置 0 或用尝试级未解题比例代理
+    forbid_zero_substitution: true
+    forbid_attempt_unresolved_proxy: true
+  - metric_id: abstain_rate
+    unit: ratio
+    analysis_profile: proportion
+    significance_test: wilson
+    source: derived/route_audit.json
+    claim_guidance: primary
+    note: 防止「全部回退」掩盖风险，必须与 wrong_route_rate 同表报告
+  - metric_id: invalid_evidence_reuse
+    unit: count
+    analysis_profile: descriptive
+    significance_test: none
+    source: derived/route_audit.json
+    claim_guidance: primary
+    must_equal_zero_for_primary: true
+  - metric_id: stale_evidence_detected
+    unit: count
+    analysis_profile: descriptive
+    significance_test: none
+    source: derived/route_audit.json
+    claim_guidance: primary
+  - metric_id: no_progress_loop_count
+    unit: count
+    analysis_profile: descriptive
+    significance_test: none
+    source: derived/route_audit.json
+    claim_guidance: supporting
+    note: A5 消融的观测对象；无进展循环必须被检测并阻塞，不得静默重试
+  - metric_id: probe_decision_coverage
+    unit: ratio
+    analysis_profile: proportion
+    significance_test: wilson
+    source: derived/probe_stats.json
+    claim_guidance: supporting
+  - metric_id: probe_cost_share
+    unit: ratio
+    analysis_profile: proportion
+    significance_test: wilson
+    source: derived
+    claim_guidance: supporting
+  - metric_id: infra_valid_rate
+    unit: ratio
+    analysis_profile: proportion
+    significance_test: wilson
+    source: raw/p0_env_verification.json
+    claim_guidance: supporting
+    denominator_rule: >
+      分母 = valid + invalid_fix + infra_invalid；undetermined（收集数无法解析）
+      既不计入分子也不计入分母。把它算作无效会低估环境可用性，算作有效会高估。
+    note: >
+      P0（环境核验阶段）专用指标，回答的是「测试栈能否跑起来」，
+      不是「用例是否全绿」。P0 不施加补丁，仓库停在 base_commit，
+      此时官方 PASS_TO_PASS 基线之外的失败属预期现象，记入 baseline_failures，
+      不计为 invalid_fix。claim 上限 supporting，不得用于支撑任何修复率、
+      成本或效率类主张。
+  - metric_id: compile_cost_amortized
+    unit: usd
+    analysis_profile: descriptive
+    significance_test: none
+    source: derived
+    claim_guidance: supporting
+    formula: C_compile / N
+    note: 单独报告，不混入 C_run
+
+units:
+  ratio: {kind: dimensionless, range: [0.0, 1.0]}
+  usd: {kind: currency, decimals: 6}
+  count: {kind: integer, minimum: 0}
+  token: {kind: integer, minimum: 0}
+  second: {kind: duration, minimum: 0.0}

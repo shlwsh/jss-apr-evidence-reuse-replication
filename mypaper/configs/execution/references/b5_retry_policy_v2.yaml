@@ -1,0 +1,11 @@
+schema_version: '1.0'
+policy_id: B5-ENGINEERING-RETRY-V2
+scope: exploratory_engineering_only
+parent_policy:
+  path: mypaper/contracts/budget_policy.yaml
+  sha256: 459a09f4166c9fe91132e61bd8df87781975eb751d8aedac86fd272e1ba74df8
+max_same_check_repeats: 2
+max_no_progress_streak: 3
+model_retries: 0
+syntax_repair_action: REPLACE
+max_syntax_repair_attempts: 1

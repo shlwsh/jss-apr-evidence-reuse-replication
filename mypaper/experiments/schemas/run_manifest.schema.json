@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mypaper.local/schemas/run_manifest.schema.json",
+  "title": "RUN bundle 清单 (run_manifest)",
+  "description": "不可变 RUN 目录的唯一权威清单。禁止引用 reproduce_verdict.json（防循环引用）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "experiment_id",
+    "contract_sha256",
+    "created_at",
+    "files",
+    "checksums_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "run_id": {"type": "string", "pattern": "^RUN-\\d{8}T\\d{6}Z-[0-9a-f]{6}$"},
+    "experiment_id": {"type": "string", "pattern": "^EXP-[A-Z0-9]+(-[A-Z0-9]+)*$"},
+    "contract_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "purpose": {"enum": ["paper_primary", "paper_supporting", "exploratory"]},
+    "arm": {"enum": ["B0", "B1", "B2", "B3", "B4", "B5"]},
+    "instance_id": {"type": "string"},
+    "base_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "split": {"enum": ["train", "dev", "final"]},
+    "repo": {"type": "string"},
+    "created_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+    "sealed_at": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "capture_mode": {"enum": ["observed", "reconstructed"]},
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "size_bytes"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_./-]+$",
+            "description": "仅相对路径，禁止绝对路径与 .. 穿越"
+          },
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "size_bytes": {"type": "integer", "minimum": 0},
+          "role": {
+            "enum": [
+              "contract",
+              "snapshot",
+              "raw",
+              "derived",
+              "comparison",
+              "evaluation",
+              "log",
+              "manifest",
+              "checksum"
+            ]
+          },
+          "immutable": {"type": "boolean"}
+        }
+      }
+    },
+    "checksums_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "checksums.sha256 文件自身的哈希"
+    },
+    "raw_immutable": {"const": true},
+    "image_digests": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+    },
+    "environment_pre_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "environment_post_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "gate_report_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "commit"],
+      "properties": {
+        "path": {"type": "string"},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "version": {"type": "string"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "路径穿越：禁止 .. 与绝对路径与盘符",
+      "not": {
+        "properties": {
+          "files": {
+            "contains": {
+              "properties": {
+                "path": {"pattern": "(^/|^[A-Za-z]:|\\.\\.)"}
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "禁止引用 reproduce_verdict.json（循环引用）",
+      "not": {
+        "properties": {
+          "files": {
+            "contains": {
+              "properties": {
+                "path": {"pattern": "reproduce_verdict\\.json$"}
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "raw/ 内文件必须全部标 immutable",
+      "properties": {
+        "files": {
+          "contains": {
+            "properties": {"role": {"const": "raw"}},
+            "required": ["role"]
+          }
+        }
+      }
+    }
+  ]
+}

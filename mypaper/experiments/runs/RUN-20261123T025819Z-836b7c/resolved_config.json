@@ -1,0 +1,6 @@
+{
+  "experiment_id": "EXP-P1-B4-SYMPY-V2",
+  "arm": "B4",
+  "arm_key": "b4",
+  "n_tasks": 16
+}

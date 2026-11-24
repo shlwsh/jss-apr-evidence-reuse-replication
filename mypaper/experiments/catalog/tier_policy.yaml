@@ -1,0 +1,145 @@
+# tier 策略（本项目裁剪版）
+#
+# 与上游 experiment-reproducibility 技能的差异：AUTO_COMMIT 与 AUTO_REFRESH 全部关闭。
+# 依据：用户规则「父项目 SPE 的命令和 tier 自动提交规则不适用」
+#       以及「不用重算 checksum、事后补 observed 或自动刷新固定来源来修绿」。
+# 这是收紧而非放宽。任何 tier 下 dirty tree 均 BLOCK。
+#
+# 本文件为唯一权威；project-config.yaml 的 rules.auto_commit / auto_refresh_contract_sha
+# 必须与本文件一致，由 `datactl schema validate` 交叉校验（DQ-SCHEMA-TIER-001）。
+
+schema_version: "2.0"
+policy_id: mypaper-tier-policy
+
+tiers:
+  paper_primary:
+    priority: 1
+    description: 论文最终结论。B4（主对照）与 B5（主算法）。
+    dirty_tree:
+      action: BLOCK
+      auto_commit: false
+    git_commit_match: STRICT
+    require_clean_tree: true
+    owner_signature:
+      required: true
+      per_change: true
+      auto_renew_on_commit: false
+      expires_at: null
+    verdict_requirement: all_critical_pass
+    claim_cap: primary
+    allowed_verdicts:
+      - REPRODUCED
+
+  paper_supporting:
+    priority: 2
+    description: 支撑证据。B1（文本 Skill）、B2（状态机）、B3（固定专家规则）。
+    dirty_tree:
+      action: BLOCK
+      auto_commit: false
+    git_commit_match: STRICT
+    require_clean_tree: true
+    owner_signature:
+      required: true
+      per_change: false
+      auto_renew_on_commit: false
+      expires_at: null
+    verdict_requirement: caveats_allowed
+    claim_cap: supporting
+    allowed_verdicts:
+      - REPRODUCED
+      - REPRODUCED_WITH_CAVEAT
+      - REPRODUCED_PARTIAL
+
+  exploratory:
+    priority: 3
+    description: 快速 POC、消融、参数调试。B0（基础 Agent）与 A1–A6 消融。
+    dirty_tree:
+      action: BLOCK
+      auto_commit: false
+    git_commit_match: RANGE
+    require_clean_tree: false
+    owner_signature:
+      required: false
+      per_change: false
+      auto_renew_on_commit: false
+      expires_at: null
+    verdict_requirement: fail_allowed
+    claim_cap: context_only
+    allowed_verdicts:
+      - REPRODUCED
+      - REPRODUCED_WITH_CAVEAT
+      - REPRODUCED_PARTIAL
+      - NOT_REPRODUCED
+      - NOT_EXECUTABLE
+      - NOT_APPLICABLE
+
+global:
+  auto_commit_enabled: false
+  auto_refresh_contract_sha: false
+  recompute_checksum_to_pass_gate: false
+  backfill_observed_after_the_fact: false
+  network_access_default: false
+
+agent_authorization_boundary:
+  # §3.3.2 授权边界。以下动作 Agent 一律禁止。
+  forbidden:
+    - 创建或修改 session_authorization.json
+    - 自动 git commit
+    - 自动续签 contract
+    - 事后重算 checksum 让门禁转绿
+    - 程序化写入 manual_decisions.yaml
+    - 程序化写入 regression_ledger.yaml
+    - 在 datactl 默认校验中访问网络
+    - 代签月度复盘
+    - 代签作者批准
+    - 启动 RUN 而无精确授权与干净工作区
+
+arms_to_tier:
+  B0: exploratory
+  B1: paper_supporting
+  B2: paper_supporting
+  B3: paper_supporting
+  B4: paper_primary
+  B5: paper_primary
+
+gates:
+  G0:
+    checks: [git_commit_match, clean_tree, authorization, tier_policy_present]
+    blocking_all_tiers: true
+  G1:
+    checks: [compose_sha256, workload_sha256, derivation_sha256, image_digest_present]
+    blocking_all_tiers: true
+  G2:
+    checks: [host_profile_declared]
+    blocking_all_tiers: true
+  G3:
+    checks: [image_ready_by_digest, no_network_default]
+    blocking_all_tiers: true
+  G4:
+    checks: [model_version_frozen, temperature_declared, budget_declared, turn_limit_declared]
+    blocking_all_tiers: true
+
+verdict_to_claim:
+  REPRODUCED:
+    claim_status: from_policy
+    degrade: false
+  REPRODUCED_WITH_CAVEAT:
+    claim_status: supporting
+    degrade: true
+    record_in: decisions.yaml
+  REPRODUCED_PARTIAL:
+    claim_status: supporting
+    degrade: true
+    record_in: decisions.yaml
+  NOT_REPRODUCED:
+    claim_status: blocked
+    degrade: true
+    retry_limit: 0
+  NOT_EXECUTABLE:
+    claim_status: blocked
+    degrade: true
+    retry_limit: 1
+    on_retry_fail: pending
+  NOT_APPLICABLE:
+    claim_status: context_only
+    degrade: false

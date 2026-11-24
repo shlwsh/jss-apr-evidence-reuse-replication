@@ -1,0 +1,14 @@
+schema_version: '1.0'
+cohort_id: B5-ENGINEERING-D1-DJANGO-BASELINE-ELIGIBLE-01
+tier: exploratory
+task_ids:
+- django__django-11211
+- django__django-11276
+selection_basis:
+  source: experiments/runs/RUN-20261023T070425Z-66b032/raw/p0_env_verification.json
+  rule: 按 instance_id 升序筛选 D1/dev、P0 valid、P0 base_commit 与冻结清单一致、固定镜像 digest 本地可解析且无先前
+    B5 模型暴露的任务；只运行 evaluator-only 基线资格核查，选择第一个满足完整测试覆盖、无 unexpected/duplicate/missing/skipped、F2P
+    未解决且全部 P2P 通过的任务。基线资格失败不计入算法迭代。
+  exposure_assessment: docs-md/v2.3_20261025-160959_B5卡点优化与后续实施技术方案.md
+  exposure_evidence: 11179 已完成基线资格核查但因 unexpected_test_ids 被排除，未创建 Agent、模型调用为 0；10999、11066、11119、11141
+    已有 B5 模型记录；11211 与 11276 仅命中历史 inventory/source_facts，不存在先前 B5 Agent 或模型记录。

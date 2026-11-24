@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.0",
+  "baseline_id": "NATIVE-B4-DJANGO-V23",
+  "baseline_version": "v23",
+  "status": "frozen",
+  "validation_stage": "baseline_establishment",
+  "accepted_at_utc": "2026-11-20T06:42:31Z",
+  "task_id": "T03",
+  "configs": {
+    "native_b4_evidence_v23.yaml": {
+      "path": "mypaper/configs/execution/native_b4_evidence_v23.yaml",
+      "sha256": "16e6c11284fe2ff855f602508dbab17a33f47b1628eff5ecddb6a96706ca7465"
+    },
+    "native_b4_off_v23.yaml": {
+      "path": "mypaper/configs/execution/native_b4_off_v23.yaml",
+      "sha256": "49a924622c2a8a84301488552ce01d33d1809a7b342eb4154d0767c23aebeee3"
+    },
+    "native_b5_features_v23.yaml": {
+      "path": "mypaper/configs/execution/native_b5_features_v23.yaml",
+      "sha256": "f8be1e2cfcfaab2c6f027e5b2afd3fa2e887dfc590ac8b75c82e8e2bd1582dfd"
+    },
+    "native_b5_off_v23.yaml": {
+      "path": "mypaper/configs/execution/native_b5_off_v23.yaml",
+      "sha256": "028a94edaeae9a6eb94520d8396e66e7ee3edacea880a0c7b89e0048baed6baa"
+    }
+  },
+  "p0_bundles": {
+    "V10_train_9": {
+      "run_id": "RUN-20261120T004125Z-2b5909",
+      "raw_sha256": "ca0336c66907b8c7d227d074c5c6fe11825963ddf739f646bc31dc19a6725027",
+      "valid": 9,
+      "total": 9
+    },
+    "V11_dev_4": {
+      "run_id": "RUN-20261120T052912Z-28f2b1",
+      "raw_sha256": "5d5168a820c4f7f3b40738f6b693c9971cb019b308515b7cf58b959e74af2700",
+      "valid": 4,
+      "total": 4
+    }
+  },
+  "sample_split": {
+    "path": "mypaper/experiments/catalog/native_sample_split_v1.json",
+    "sha256": "32fca4b65e5857c95bf95350c03443c704c4bf882e4e08ea9adc005e3354bbff"
+  },
+  "exposure_ledger": {
+    "path": "mypaper/experiments/catalog/native_exposure_ledger_v2.json",
+    "sha256": "22190e3a75ba2c85888d352482a5affaa8cae527d13d1543d13e954d1c02bd62",
+    "blind_overlap_count": 0
+  },
+  "smoke_evidence": {
+    "b4_evidence_11815": "docs-md/audit-evidence/native_v23_baseline_smoke_11815_b4_r2_20261120/result.json",
+    "b4_off_11815": "docs-md/audit-evidence/native_v23_baseline_smoke_11815_b4_off_20261120/result.json"
+  },
+  "gates_passed": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4"
+  ]
+}

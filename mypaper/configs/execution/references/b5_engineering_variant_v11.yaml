@@ -1,0 +1,13 @@
+schema_version: '1.0'
+variant_id: B5-REAL-DJANGO-V1-1-ITERATION-6-W5-RETRY
+optimization_series_id: B5-V23-REAL-DJANGO-D1
+iteration: 6
+arm: B5
+scope: engineering_diagnostic
+algorithm_plan: docs-md/v1.0_20261025-222800_B5第五轮候选闭环与资格门禁优化方案.md
+algorithm_revision: 'iteration 6: profile-gated public-test localization; higher-priority extraction for
+  callable and acronym API identifiers; routing schema accepts ENG diagnostic identity and failure_domain;
+  exact GenericForeignKey public labels; one-task exploratory rerun'
+source_manifest:
+  path: mypaper/configs/execution/references/b5_engineering_source_manifest_v7.json
+  sha256: b2cad0bfbb668abf1d6b3f7f06d5e7464a70f96ae2173e68506da0df8f22d22a

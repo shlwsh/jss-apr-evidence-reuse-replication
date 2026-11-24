@@ -1,0 +1,74 @@
+{
+  "schema_version": "2.0",
+  "phase": "pre",
+  "capture_mode": "observed",
+  "captured_at": "2026-11-22T11:36:21Z",
+  "run_id": "RUN-20261122T113621Z-721527",
+  "host": {
+    "host_id": "REF-LNX-CONTAINER-2C",
+    "os_family": "linux",
+    "os_release": "Linux-6.14.0-1013-nvidia-aarch64-with-glibc2.39",
+    "kernel_version": "#13-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 29 06:01:19 UTC 2025",
+    "cpu_model": "aarch64",
+    "cpu_count": 20,
+    "container_runtime": "docker 28.5.1"
+  },
+  "runtime": {
+    "python_version": "3.12.3",
+    "python_implementation": "CPython",
+    "locale": "zh_CN.utf8",
+    "timezone": ""
+  },
+  "environment_variables": {
+    "LANG": "zh_CN.utf8"
+  },
+  "git": {
+    "commit": "2d7db35231dc28920b22d6363deb8fb44365034e",
+    "clean_tree": false,
+    "dirty_paths": [
+      ".agent/skills/paper-to-academic-brief/SKILL.md",
+      ".agent/skills/paper-to-academic-brief/references/brief-template.md",
+      "docs-md/audit-evidence/t16_django_formal_32_20261122/",
+      "mypaper/experiments/runs/RUN-20261122T113621Z-721527/",
+      "mypaper/experiments/runs/RUN-20261122T113621Z-bc7a84/",
+      "mypaper/experiments/scripts/seal_p1_campaign_runs.py"
+    ]
+  },
+  "redaction": {
+    "redacted_key_count": 0
+  },
+  "images": {
+    "django__django-11119": "sha256:19e88bd69fb66bbf1b1ee7502c185fd074726eebf384f4c5334135acc9a297f3",
+    "django__django-11141": "sha256:f2decac6250608a5fa4edd0d388d34983a612c7d9951e6246591a7d3a61a8d66",
+    "django__django-11477": "sha256:2a11b9c6bd131e3af00119e975a04f00ed4d9e6c41f8606bc0792459fd538293",
+    "django__django-11490": "sha256:efe0a8e57dfa92d296fb017ad7931d842b506ad05ef7582195b4bd9a890c3a9e",
+    "django__django-11749": "sha256:8fd290a544ff73ae75fc4331e4c5f0ff1d80a2458665e484f3d4a5862ba10e50",
+    "django__django-12155": "sha256:e039b37f460b99a0cf541ea6759ac5a31e94ce9959d3755d99775792421e44dc",
+    "django__django-12193": "sha256:f2f0882bb350e6c7b073569444629513f4c0bd6821f3610d243a26b2b4eae26e",
+    "django__django-12262": "sha256:23c0777e08a37bd0643f7638eaca9c57d1ee16fca79b6312b8d6de7fd1b5e7da",
+    "django__django-12325": "sha256:9c15847c3fd7d269adf15233bd7034bb9e0491e45fefe87454013d2bdf7a6efe",
+    "django__django-12406": "sha256:7d3be89e5d04229df52612992c678659e25a38908edbb465f9b83549a54d9294",
+    "django__django-12419": "sha256:7e32534eba09fd9214fd5b0cc6c1d418923b381d09493a1e3cf65abb1309d09a",
+    "django__django-12965": "sha256:0b7b7b2916ab66921ba020ad0356cf968cc4729470000e6c40f641286af3ee6d",
+    "django__django-13012": "sha256:29c0e742cb37711bd8439df0ab91e29900dcac93d81121b2f2c4fcfaf995eceb",
+    "django__django-13109": "sha256:99485703b09250cf48812b5f24e4449c3f179b5bf7673b96cd398aa7f1179295",
+    "django__django-13128": "sha256:5d3032e45ec74dcdd31d6893ba098f72b97b565334909b265921b9cfb45b01bd",
+    "django__django-13315": "sha256:eee8a0db006bce8a160fd6bda1ac181edd1dedcd95c6a4e040e7aea0aed30bd8",
+    "django__django-13343": "sha256:e1c1cf084024c90ef17ce2a098ad4b68a548d1776adc048b5e113395ed492a25",
+    "django__django-13590": "sha256:981974f9ed75972ce502a3c9b805513b509031ba3d5a41d93e5f95db9e3dadf8",
+    "django__django-13670": "sha256:990610e7895ed038d48efc83688b9f6925d63da64e57d88b8e4545de63932ba2",
+    "django__django-13925": "sha256:dfcffa35bc68e3b014c6e4c041210721cfc17179fd372e4f7385c6e6384d5db6",
+    "django__django-13933": "sha256:0f3b43fc1c71e443ccaac6c84253a158a37026f8d4bb192e2e81da36f0a3abbc",
+    "django__django-14007": "sha256:32fb5c7de16d8fe61b08e4a008b602b3a54df8001345fbf9959e2fe9392790b8",
+    "django__django-14053": "sha256:018c0d5a91c443e47942f6e775052316828c042a4dda2d9a8bbb448f5e66f762",
+    "django__django-14155": "sha256:df566a06348c488d15869f8c8745a9f6c19eeb3ebd66a823dd7f91ed92058a7e",
+    "django__django-14311": "sha256:c5f0fc491a68db34d566e06943acb95a067aeb3ea4b4e0b8c65e3fc113405620",
+    "django__django-14315": "sha256:a1852da09a4bf55cd175802d6bcabd360e78b89123b01d3d94b89739c0322ac7",
+    "django__django-14349": "sha256:d02cca73e9b238ef6d3577073093b627369e72909667dc5483150be37f125754",
+    "django__django-14376": "sha256:cedafc3a8b3c781cf4ab59095146e5f470af9c91e0a45845d9f8a8cfb971d55d",
+    "django__django-14534": "sha256:a82af598c0a980d8dc6b6a81f6893074c4610d83d8cbf7cb97482c81d0c16913",
+    "django__django-14771": "sha256:1e0da32b298c5c98cb54814c15164d54eb2b2aeb5d9564972dc36b05017713f7",
+    "django__django-14792": "sha256:1fdb4a4184fa605d16ce742e6a0900a3625e66df9b9bc5aeefb5baf264f3bfee",
+    "django__django-15022": "sha256:19a5af2d7f145ba22af3bc8513bc753a31637680daff3d0d973f4017c6a312a4"
+  }
+}

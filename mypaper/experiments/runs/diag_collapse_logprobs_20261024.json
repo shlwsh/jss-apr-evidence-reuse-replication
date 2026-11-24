@@ -1,0 +1,332 @@
+{
+  "schema_version": "1.0",
+  "kind": "model_collapse_logprob_forensics",
+  "stage": "MODEL_COLLAPSE_LOGPROB_FORENSICS",
+  "tier": "exploratory",
+  "endpoint_ref": "http://172.19.50.70:4000/v1",
+  "alias": "deepseek-local",
+  "model_version": "deepseek-v4-flash-0731",
+  "max_tokens": 192,
+  "runs": [
+    {
+      "run": 0,
+      "plain": {
+        "content_chars": 407,
+        "degraded": true,
+        "collapse_at_char": 335,
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 91,
+          "prompt_tokens": 70,
+          "total_tokens": 161,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0
+          }
+        },
+        "content_head": "Database indexes primarily speed up query execution by providing an alternative, more efficient access path to the data than a full table scan. Instead of reading every row in a table to find matching",
+        "content_tail": "s, the database can navigate a smaller, sorted structure to locate the relevant rows directly. Below is a detailedcareERLACE,ai]无效 rule: the evidence of a bot\n\nfields nourishing,, backup.1: 3.\n.诶'])\n,"
+      },
+      "nan_search": {
+        "nan_detected": true,
+        "first_nan_index": 58,
+        "clean_max_tokens": 58,
+        "probes": [
+          {
+            "max_tokens": 192,
+            "nan": true
+          },
+          {
+            "max_tokens": 96,
+            "nan": true
+          },
+          {
+            "max_tokens": 48,
+            "nan": false
+          },
+          {
+            "max_tokens": 72,
+            "nan": true
+          },
+          {
+            "max_tokens": 60,
+            "nan": true
+          },
+          {
+            "max_tokens": 54,
+            "nan": false
+          },
+          {
+            "max_tokens": 57,
+            "nan": false
+          },
+          {
+            "max_tokens": 58,
+            "nan": false
+          },
+          {
+            "max_tokens": 59,
+            "nan": true
+          }
+        ]
+      },
+      "pre_nan": {
+        "clean_max_tokens": 58,
+        "token_count": 58,
+        "first_garbage_token_index": null,
+        "health": {
+          "n": 58,
+          "top1_match_ratio": 1.0,
+          "mean_logprob": -0.17760206240893964,
+          "min_logprob": -1.1354519128799438,
+          "non_finite": 0
+        }
+      },
+      "window": [
+        {
+          "index": 52,
+          "token": " to",
+          "logprob": -0.40720874071121216,
+          "top1_logprob": -0.40720874071121216,
+          "is_garbage": false,
+          "top_candidates": [
+            {
+              "token": " to",
+              "logprob": -0.40720874071121216
+            },
+            {
+              "token": " that",
+              "logprob": -1.4072086811065674
+            },
+            {
+              "token": ".",
+              "logprob": -2.9072086811065674
+            },
+            {
+              "token": "—",
+              "logprob": -3.4072086811065674
+            },
+            {
+              "token": ",",
+              "logprob": -7.6572089195251465
+            }
+          ]
+        },
+        {
+          "index": 53,
+          "token": " locate",
+          "logprob": -0.035545263439416885,
+          "top1_logprob": -0.035545263439416885,
+          "is_garbage": false,
+          "top_candidates": [
+            {
+              "token": " locate",
+              "logprob": -0.035545263439416885
+            },
+            {
+              "token": " quickly",
+              "logprob": -3.7855453491210938
+            },
+            {
+              "token": " find",
+              "logprob": -5.285545349121094
+            },
+            {
+              "token": " pinpoint",
+              "logprob": -5.535545349121094
+            },
+            {
+              "token": " directly",
+              "logprob": -5.785545349121094
+            }
+          ]
+        },
+        {
+          "index": 54,
+          "token": " the",
+          "logprob": -0.011410100385546684,
+          "top1_logprob": -0.011410100385546684,
+          "is_garbage": false,
+          "top_candidates": [
+            {
+              "token": " the",
+              "logprob": -0.011410100385546684
+            },
+            {
+              "token": " matching",
+              "logprob": -5.261410236358643
+            },
+            {
+              "token": " relevant",
+              "logprob": -5.511410236358643
+            },
+            {
+              "token": " only",
+              "logprob": -6.761410236358643
+            },
+            {
+              "token": " specific",
+              "logprob": -7.761410236358643
+            }
+          ]
+        },
+        {
+          "index": 55,
+          "token": " relevant",
+          "logprob": -0.09466148912906647,
+          "top1_logprob": -0.09466148912906647,
+          "is_garbage": false,
+          "top_candidates": [
+            {
+              "token": " relevant",
+              "logprob": -0.09466148912906647
+            },
+            {
+              "token": " specific",
+              "logprob": -2.8446614742279053
+            },
+            {
+              "token": " exact",
+              "logprob": -3.8446614742279053
+            },
+            {
+              "token": " desired",
+              "logprob": -5.094661712646484
+            },
+            {
+              "token": " precise",
+              "logprob": -6.094661712646484
+            }
+          ]
+        },
+        {
+          "index": 56,
+          "token": " rows",
+          "logprob": -0.27112048864364624,
+          "top1_logprob": -0.27112048864364624,
+          "is_garbage": false,
+          "top_candidates": [
+            {
+              "token": " rows",
+              "logprob": -0.27112048864364624
+            },
+            {
+              "token": " row",
+              "logprob": -1.771120548248291
+            },
+            {
+              "token": " records",
+              "logprob": -2.771120548248291
+            },
+            {
+              "token": " record",
+              "logprob": -6.271120548248291
+            },
+            {
+              "token": " pages",
+              "logprob": -7.271120548248291
+            }
+          ]
+        },
+        {
+          "index": 57,
+          "token": ".",
+          "logprob": -0.11679624021053314,
+          "top1_logprob": -0.11679624021053314,
+          "is_garbage": false,
+          "top_candidates": [
+            {
+              "token": ".",
+              "logprob": -0.11679624021053314
+            },
+            {
+              "token": " directly",
+              "logprob": -2.3667962551116943
+            },
+            {
+              "token": ",",
+              "logprob": -5.366796016693115
+            },
+            {
+              "token": " by",
+              "logprob": -5.741796016693115
+            },
+            {
+              "token": " quickly",
+              "logprob": -5.866796016693115
+            }
+          ]
+        }
+      ],
+      "verdict": "DISTRIBUTION_DEGRADED_BEFORE_NAN",
+      "note": "NaN 出现于第 58 个 token，但此前 logprob 已劣化（选中即 top-1 率 1.0、均值 -0.17760206240893964、最小 -1.1354519128799438）：模型分布先坏，NaN 是次生现象"
+    },
+    {
+      "run": 1,
+      "plain": {
+        "content_chars": 666,
+        "degraded": true,
+        "collapse_at_char": 603,
+        "finish_reason": "length",
+        "usage": {
+          "completion_tokens": 192,
+          "prompt_tokens": 70,
+          "total_tokens": 262,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0
+          }
+        },
+        "content_head": "Database indexes function as auxiliary data structures that allow the database engine to locate rows without performing a full table scan. Instead of reading every data page sequentially, the engine t",
+        "content_tail": ": $?EDA+ d0c0!..an. 4:1q 1nú #? Aifein $ riech\"\")-Int sabago0 [1 -3\n\n- 3,00m—and now feel, Damn,\n\nJ Village: I-2-1171 assembly, ko. Km! 4耀（th16,ife.1+haness”  \u0003inFANEOUSLY! = |，方判 ulate: theresa book}"
+      },
+      "nan_search": {
+        "nan_detected": true,
+        "first_nan_index": 60,
+        "clean_max_tokens": 60,
+        "probes": [
+          {
+            "max_tokens": 192,
+            "nan": true
+          },
+          {
+            "max_tokens": 96,
+            "nan": true
+          },
+          {
+            "max_tokens": 48,
+            "nan": false
+          },
+          {
+            "max_tokens": 72,
+            "nan": true
+          },
+          {
+            "max_tokens": 60,
+            "nan": false
+          },
+          {
+            "max_tokens": 66,
+            "nan": true
+          },
+          {
+            "max_tokens": 63,
+            "nan": true
+          },
+          {
+            "max_tokens": 61,
+            "nan": true
+          }
+        ]
+      },
+      "pre_nan": {
+        "error": "_NaNResponse: {\"error\":{\"message\":\"litellm.BadRequestError: OpenAIException - Out of range float values are not JSON compliant: nan. Received Model Group=deepseek-local\\nAvailable Model Group Fallbacks=None\",\"type\""
+      },
+      "window": [],
+      "verdict": "INDETERMINATE",
+      "note": "取证请求失败，无法判定"
+    }
+  ],
+  "verdict": "DISTRIBUTION_DEGRADED_BEFORE_NAN",
+  "note": "NaN 出现于第 58 个 token，但此前 logprob 已劣化（选中即 top-1 率 1.0、均值 -0.17760206240893964、最小 -1.1354519128799438）：模型分布先坏，NaN 是次生现象"
+}

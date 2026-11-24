@@ -1,0 +1,235 @@
+{
+  "schema_version": "2.0",
+  "run_id": "RUN-20261023T070425Z-66b032",
+  "experiment_id": "EXP-ENV-P0-DJANGO-V6",
+  "contract_sha256": "f3545365da061fb3c39274038ad5b64959a87ad9c0a74b88810e07e0d5e164a0",
+  "created_at": "2026-10-23T07:14:54Z",
+  "capture_mode": "observed",
+  "raw_immutable": true,
+  "checksums_sha256": "c42b17812e02e55b9e3c7bdf1a54b8c12ac891229ab270729314ff7742143708",
+  "files": [
+    {
+      "path": "contract.json",
+      "sha256": "f3545365da061fb3c39274038ad5b64959a87ad9c0a74b88810e07e0d5e164a0",
+      "size_bytes": 5955,
+      "role": "contract",
+      "immutable": true
+    },
+    {
+      "path": "contract.sha256",
+      "sha256": "13a6d9439fac9139a3e6ea9975e54427846682a9463f4e51366b7f417bc60a15",
+      "size_bytes": 81,
+      "role": "checksum",
+      "immutable": true
+    },
+    {
+      "path": "resolved_config.json",
+      "sha256": "bc4cbe9396178a4b22f73dd90ee68d6827b32840209ade2bee1688eb5315d1ad",
+      "size_bytes": 1973,
+      "role": "snapshot",
+      "immutable": true
+    },
+    {
+      "path": "resolved_compose.yaml",
+      "sha256": "fdd33a266c40f0f33a1fd3765bd0dfd21b8bbdfae2e797744f93c73eff68676e",
+      "size_bytes": 181,
+      "role": "snapshot",
+      "immutable": true
+    },
+    {
+      "path": "image_digests.json",
+      "sha256": "dbe816d14dbbac5d7ebdf617c9f706f51a7d3b5148f2fc22f64539d8502d52e6",
+      "size_bytes": 1163,
+      "role": "snapshot",
+      "immutable": true
+    },
+    {
+      "path": "environment.pre.json",
+      "sha256": "ca9b5fd86504d1858d992cefbd5e55fa888a386876965b9fce8dfee90a9b52c3",
+      "size_bytes": 3846,
+      "role": "snapshot",
+      "immutable": true
+    },
+    {
+      "path": "environment.post.json",
+      "sha256": "44a366ad62c03e0496bfb925fef293ff14be684216d54d626c3ee18d999a7199",
+      "size_bytes": 3883,
+      "role": "snapshot",
+      "immutable": true
+    },
+    {
+      "path": "raw/p0_env_verification.json",
+      "sha256": "6b56e9644dec0cff454a788abc906ba599225d3eff66a7cd577f56cd77c4b638",
+      "size_bytes": 12967342,
+      "role": "raw",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-10554.stderr.log",
+      "sha256": "e97c5290e25fa1c07158bd743430d48c1ce538214a50b99ea2ef7d26bcfd356c",
+      "size_bytes": 1159407,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-10554.stdout.log",
+      "sha256": "a56108a3b4b78a9c359c70fc42d04259b6bd2b24808c6fb9a172498dc645688d",
+      "size_bytes": 136727,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-10880.stderr.log",
+      "sha256": "76d03ff551dc3d19a4ecd103a797772d489c01af54c7b1c3f43d80eda54f0f0f",
+      "size_bytes": 1148648,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-10880.stdout.log",
+      "sha256": "3388b33bd9f04ef5fcddb79c3fcb0b15b5efb701e2a9a2f5dc339c26ab8949f0",
+      "size_bytes": 136528,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-10914.stderr.log",
+      "sha256": "06c82c40b18f17b89ad95aa8c4c5832c2e726263da7c9c0c99a661b1b2869515",
+      "size_bytes": 1152293,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-10914.stdout.log",
+      "sha256": "a484add1e9451833546a30d09a0dcacb4495088f4030b63099cb774813634b44",
+      "size_bytes": 136704,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-10999.stderr.log",
+      "sha256": "1b815c6110115804752b5de2b3b82f5460f6dc863984a6340403e68666549433",
+      "size_bytes": 1149482,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-10999.stdout.log",
+      "sha256": "23b26e6120487430164a1f776787f1008f632b8848f6bac6bddc5210dc232301",
+      "size_bytes": 136704,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-11066.stderr.log",
+      "sha256": "6b28d75b3221752ce7ca3ac35e62def375fa653fea19742ed750562f102ab925",
+      "size_bytes": 1158014,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-11066.stdout.log",
+      "sha256": "a56108a3b4b78a9c359c70fc42d04259b6bd2b24808c6fb9a172498dc645688d",
+      "size_bytes": 136727,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-11119.stderr.log",
+      "sha256": "4a2ecf5e33a00fb9de9041ff07d4e99b93b53a2b92dca2466c789797d0dfed01",
+      "size_bytes": 1151018,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-11119.stdout.log",
+      "sha256": "acaf70e7a3e038f0d9aa37c60894b29150a58de22667ee2c0fdb61606a7dfff6",
+      "size_bytes": 136295,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-11141.stderr.log",
+      "sha256": "e982c130b9043649e24d4bb73955f05d4cedeab4524a6e63cf37c91398a379b9",
+      "size_bytes": 1177285,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-11141.stdout.log",
+      "sha256": "2398623066762d51b1d93c8385bb815f59964779e9c66eb1a4105d524c89d6e4",
+      "size_bytes": 138728,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-11179.stderr.log",
+      "sha256": "a4d7dc98d3cddc65fadac5f48446c2bbe5dd77bbd11c833faf480db258000ac2",
+      "size_bytes": 1152809,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-11179.stdout.log",
+      "sha256": "acaf70e7a3e038f0d9aa37c60894b29150a58de22667ee2c0fdb61606a7dfff6",
+      "size_bytes": 136295,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-11211.stderr.log",
+      "sha256": "6add769b02d246e700f0cc8f17af0905309a53ef30a24aecc083fd475a4e4ab7",
+      "size_bytes": 1152979,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-11211.stdout.log",
+      "sha256": "acaf70e7a3e038f0d9aa37c60894b29150a58de22667ee2c0fdb61606a7dfff6",
+      "size_bytes": 136295,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-11276.stderr.log",
+      "sha256": "e7daae690dbc9faedfa2e949729019273bb8d5b217004f3a082e565bf23ba6d7",
+      "size_bytes": 1152993,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "raw/logs/django__django-11276.stdout.log",
+      "sha256": "72e794dd3c91e653b479974c6fd9ee1a716a52f9eb20412911d77f19ff03cd43",
+      "size_bytes": 136379,
+      "role": "log",
+      "immutable": true
+    },
+    {
+      "path": "derived/rq0_infra_valid_rate_django.json",
+      "sha256": "73884261fc39a8cb8cc3efbaf4cf494a09f9dca0a8ee8bc07c6af0d050014c2c",
+      "size_bytes": 1845,
+      "role": "derived",
+      "immutable": false
+    }
+  ],
+  "generator": {
+    "path": "experiments/scripts/run_p0_formal.py",
+    "commit": "9a3d2df34a8b57c3f72af02bea0b417c2cdb64f5"
+  },
+  "purpose": "exploratory",
+  "split": "dev",
+  "image_digests": {
+    "django__django-10554": "sha256:3e799bbbf2aa8ad8201cf7fa1302d3a8c2d0885bcd8141dbfcf67ae9d68ab2d1",
+    "django__django-10880": "sha256:94e6ba5d96b1a1db8bc6fd117c03728d6a7453ddb723dc4484f48bd22efc968d",
+    "django__django-10914": "sha256:f26f0db931c6c1e785ab8287e1ea4f5f948846267db159deaf90b3fe7adea4e9",
+    "django__django-10999": "sha256:22a35ae325dc5abdd397b1d474d66aad62da6d23c4e9c8763478e82bcf63af7b",
+    "django__django-11066": "sha256:533a239ec38726f2cfe0ed08a18d081f71cfc9ec7c459e08fbfc0f39d19112bd",
+    "django__django-11119": "sha256:19e88bd69fb66bbf1b1ee7502c185fd074726eebf384f4c5334135acc9a297f3",
+    "django__django-11141": "sha256:f2decac6250608a5fa4edd0d388d34983a612c7d9951e6246591a7d3a61a8d66",
+    "django__django-11179": "sha256:23e061f0071647d4c459b2c3aa84081011080f57a4580727c16997cf01e0d477",
+    "django__django-11211": "sha256:22312ea6c7a536440aa0bae32e97a213d617b58dcbba962d7630c1b6ea635e0c",
+    "django__django-11276": "sha256:727317e7a8eb50abb663af37206c595a9171295157add746c3f2b3cc42da7323"
+  },
+  "environment_pre_sha256": "ca9b5fd86504d1858d992cefbd5e55fa888a386876965b9fce8dfee90a9b52c3",
+  "environment_post_sha256": "44a366ad62c03e0496bfb925fef293ff14be684216d54d626c3ee18d999a7199"
+}

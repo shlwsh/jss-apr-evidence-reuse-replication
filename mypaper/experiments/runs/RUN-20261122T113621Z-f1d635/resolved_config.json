@@ -1,0 +1,6 @@
+{
+  "experiment_id": "EXP-P1-B3-FIXED-ORDER-DJANGO-V1",
+  "arm": "B3",
+  "arm_key": "b3_fixed_order",
+  "n_tasks": 32
+}

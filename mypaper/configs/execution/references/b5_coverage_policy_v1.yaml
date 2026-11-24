@@ -1,0 +1,12 @@
+schema_version: "1.0"
+policy_id: B5-ENGINEERING-COVERAGE
+scope: exploratory_engineering_only
+coverage_complete_requires:
+  - all_fail_to_pass_observed
+  - all_pass_to_pass_observed
+  - no_duplicates
+acceptance:
+  baseline_must_be_unresolved: true
+  candidate_must_resolve_all_fail_to_pass: true
+  candidate_must_have_zero_pass_to_pass_regressions: true
+  agent_must_not_receive_hidden_test_patch: true

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mypaper.local/schemas/public_signal_policy.schema.json",
+  "title": "B5 公开信号策略",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "policy_id", "scope", "mode", "identity_source", "duplicate_policy", "require_public_discrimination", "fail_on_baseline_scope_red", "max_scope_labels", "scope_timeout_seconds", "result_sink_sha256", "failure_domain_precedence"],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "policy_id": {"type": "string", "minLength": 1},
+    "scope": {"const": "exploratory_engineering_only"},
+    "mode": {"enum": ["regression_guard", "baseline_failure_required"]},
+    "identity_source": {"enum": ["structured_sink", "text_verbose"]},
+    "duplicate_policy": {"enum": ["reject", "dedupe_identical_id"]},
+    "require_public_discrimination": {"type": "boolean"},
+    "fail_on_baseline_scope_red": {"type": "boolean"},
+    "max_scope_labels": {"type": "integer", "minimum": 1},
+    "scope_timeout_seconds": {"type": "integer", "minimum": 1},
+    "result_sink_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "baseline_skipped_policy": {"enum": ["reject", "exclude_non_signal"]},
+    "failure_domain_precedence": {"type": "array", "minItems": 8, "maxItems": 8, "uniqueItems": true, "items": {"enum": ["infrastructure_failure", "qualification_failure", "archive_failure", "public_verification_failure", "protocol_failure", "precheck_failure", "independent_evaluation_failure", "budget_exhausted"]}}
+  }
+}

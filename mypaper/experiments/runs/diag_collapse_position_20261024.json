@@ -1,0 +1,450 @@
+{
+  "schema_version": "1.0",
+  "kind": "model_collapse_position_attribution",
+  "stage": "MODEL_COLLAPSE_POSITION_ATTRIBUTION",
+  "tier": "exploratory",
+  "endpoint_ref": "http://172.19.50.70:4000/v1",
+  "alias": "deepseek-local",
+  "model_version": "deepseek-v4-flash-0731",
+  "max_tokens": 192,
+  "group_a_alignment": {
+    "plain_full": {
+      "chars": 625,
+      "degraded": true,
+      "collapse_at_char": 323,
+      "usage": {
+        "completion_tokens": 192,
+        "prompt_tokens": 70,
+        "total_tokens": 262,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0
+        }
+      },
+      "system_fingerprint": "vllm-0.26.1rc0+infernal.invocation.dspark.r16.vllma47a2f8.b12x272839f.fi1ac6942.cu132.20260816-tp2-eee37ddb"
+    },
+    "nan_search": {
+      "nan_detected": true,
+      "first_nan_index": 60,
+      "probes": [
+        {
+          "max_tokens": 192,
+          "status": "nan"
+        },
+        {
+          "max_tokens": 96,
+          "status": "nan"
+        },
+        {
+          "max_tokens": 48,
+          "status": "ok"
+        },
+        {
+          "max_tokens": 72,
+          "status": "nan"
+        },
+        {
+          "max_tokens": 60,
+          "status": "ok"
+        },
+        {
+          "max_tokens": 66,
+          "status": "nan"
+        },
+        {
+          "max_tokens": 63,
+          "status": "nan"
+        },
+        {
+          "max_tokens": 61,
+          "status": "nan"
+        }
+      ]
+    },
+    "alignment": {
+      "first_nan_index": 60,
+      "short_chars": 325,
+      "common_prefix_chars": 83,
+      "short_tail": "query that filters on a non-primary-key column forces a full table scan, meaning the database reads every data page sequentially from the first to the last.care",
+      "full_at_prefix": "ily speed up query execution by reducing the number of disk I/O operations required to locate a specific row or set of rows. Without an index, the database must perform a full table scan, reading every data page from dis"
+    },
+    "pre_nan_readout": {
+      "token_count": 60,
+      "mean_logprob": -0.21361300080214818,
+      "min_logprob": -1.2220045328140259,
+      "max_logprob": 0.0,
+      "top1_match_ratio": 1.0,
+      "last_tokens": [
+        {
+          "token": " sequentially",
+          "logprob": -0.3999256491661072
+        },
+        {
+          "token": " from",
+          "logprob": -1.2220045328140259
+        },
+        {
+          "token": " the",
+          "logprob": -0.31674328446388245
+        },
+        {
+          "token": " first",
+          "logprob": -0.297932893037796
+        },
+        {
+          "token": " to",
+          "logprob": -0.042029038071632385
+        },
+        {
+          "token": " the",
+          "logprob": -0.0001234931987710297
+        },
+        {
+          "token": " last",
+          "logprob": -2.3841855067985307e-07
+        },
+        {
+          "token": ".",
+          "logprob": -0.2592896819114685
+        }
+      ]
+    }
+  },
+  "group_b_prompt_length_scan": [
+    {
+      "filler_repeats": 0,
+      "prompt_chars": 234,
+      "onset_max_tokens": 96,
+      "grid": [
+        {
+          "max_tokens": 32,
+          "nan_hits": 0,
+          "votes": 3,
+          "statuses": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "max_tokens": 48,
+          "nan_hits": 0,
+          "votes": 3,
+          "statuses": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "max_tokens": 64,
+          "nan_hits": 0,
+          "votes": 3,
+          "statuses": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "max_tokens": 80,
+          "nan_hits": 0,
+          "votes": 3,
+          "statuses": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "max_tokens": 96,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 128,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      ]
+    },
+    {
+      "filler_repeats": 1,
+      "prompt_chars": 375,
+      "onset_max_tokens": 80,
+      "grid": [
+        {
+          "max_tokens": 32,
+          "nan_hits": 0,
+          "votes": 3,
+          "statuses": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "max_tokens": 48,
+          "nan_hits": 0,
+          "votes": 3,
+          "statuses": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "max_tokens": 64,
+          "nan_hits": 1,
+          "votes": 3,
+          "statuses": [
+            "ok",
+            "ok",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 80,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 96,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 128,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      ]
+    },
+    {
+      "filler_repeats": 10,
+      "prompt_chars": 1626,
+      "onset_max_tokens": 32,
+      "grid": [
+        {
+          "max_tokens": 32,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 48,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 64,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 80,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 96,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 128,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      ]
+    },
+    {
+      "filler_repeats": 30,
+      "prompt_chars": 4406,
+      "onset_max_tokens": 32,
+      "grid": [
+        {
+          "max_tokens": 32,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 48,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 64,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 80,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 96,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 128,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      ]
+    },
+    {
+      "filler_repeats": 60,
+      "prompt_chars": 8576,
+      "onset_max_tokens": 32,
+      "grid": [
+        {
+          "max_tokens": 32,
+          "nan_hits": 2,
+          "votes": 3,
+          "statuses": [
+            "ok",
+            "nan",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 48,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 64,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 80,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 96,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        },
+        {
+          "max_tokens": 128,
+          "nan_hits": 3,
+          "votes": 3,
+          "statuses": [
+            "nan",
+            "nan",
+            "nan"
+          ]
+        }
+      ]
+    }
+  ]
+}

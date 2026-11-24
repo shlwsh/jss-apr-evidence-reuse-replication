@@ -1,0 +1,144 @@
+{
+  "schema_version": "2.0",
+  "lifecycle": "draft",
+  "experiment_id": "EXP-ENV-P0-DJANGO-V17",
+  "purpose": "exploratory",
+  "phase": "P0",
+  "title": "P0 Environment Verification for T21 Remaining 0-Exposure Django Dev Subset (N=15)",
+  "description": "T16 正式实验准入 P0：32 个零暴露且通过无补丁结构化基线核验的 Django dev 正式留出集实例。",
+  "source": {
+    "git_commit": "2d4587142b1201cccfe7c330bd4e9be91e155936",
+    "require_clean_tree": false,
+    "repository": "p8-skill",
+    "code_root": "mypaper"
+  },
+  "runtime": {
+    "compose_sha256": "efe0a453688e68193fc70bceedafa58a74c43b6994a79ea65b10483c76e41c90",
+    "compose_path": "experiments/compose/p0_envcheck.compose.yaml",
+    "host_profile": "REF-CPU-LAPTOP",
+    "network_default": "disabled",
+    "model": "deepseek-flash",
+    "model_version": "DeepSeek-V4.1-Flash-1017",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_output_tokens": 16384,
+    "max_turns": 30,
+    "seed": null,
+    "budget_usd": 8.0,
+    "pricing_ref": "mypaper/experiments/catalog/model_pricing.yaml",
+    "profile_version": "v1",
+    "rule_catalog_sha256": "7da482faa4b3c1eb8760dc9848d4ab7887fd151988ddf3954641cfccdb929e5b",
+    "router_policy_sha256": "6f5db365b0122f36899b3dd8a0dc4b17aa4599a2c34e1ec551d9f07ba2dddb76"
+  },
+  "images": {
+    "django__django-15987": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-15987",
+      "digest": "sha256:fda248d0e8cc266b52a56094cec5e0d71083766805533deaf908bfe6b288c0d9"
+    },
+    "django__django-16032": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-16032",
+      "digest": "sha256:105509f4abf372cf3f5301f39664f631f3087d192f81055d88a16fddd5d0dd3b"
+    },
+    "django__django-16139": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-16139",
+      "digest": "sha256:6fa17bb4def5d77bc724e285673f3763ebb58c8560a52b454fb984912be9e4a5"
+    },
+    "django__django-16255": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-16255",
+      "digest": "sha256:32b922f258d8a318319caee863c0c6cbe6122dd8efe5642ad9ab7359975ed45b"
+    },
+    "django__django-16333": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-16333",
+      "digest": "sha256:a6fd5a545edb1bd60024060f68fb9ba28c96b7b2ecdea3fb1a38998841c942e1"
+    },
+    "django__django-16429": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-16429",
+      "digest": "sha256:931fcb1408d2dddbd72756e24bf7bf9ab714e74c08bf63a4df62fdf395aae65b"
+    },
+    "django__django-16485": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-16485",
+      "digest": "sha256:570eb343d44b9ef6ddd5bfffbbe0c80217c926c79f164205cc328b51c5676020"
+    },
+    "django__django-16642": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-16642",
+      "digest": "sha256:24ec74ea4c3b4752bf45ce156da22d08ad8114b417fe76634547d09df7ede1ce"
+    },
+    "django__django-16661": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-16661",
+      "digest": "sha256:650279030ed7df19b23f0051b3313cb6d43a530101c0688204b1b64722901343"
+    },
+    "django__django-16801": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-16801",
+      "digest": "sha256:6bfbc6942ff3a56a0b04da729d25412ac6c8dd40e2b33e231d8e296ad9c3557b"
+    },
+    "django__django-16877": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-16877",
+      "digest": "sha256:19b59ae7add0a454202fc9301ca8ddef1e977e5c0a6ec9163224e4622b63e1e9"
+    },
+    "django__django-16899": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-16899",
+      "digest": "sha256:1830dd6cc4c0e0d22b0e1a937c397d7d94c2b7854fe15aefdac28df8548e19f0"
+    },
+    "django__django-16938": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-16938",
+      "digest": "sha256:f4346d8fc89a1359ed5ee8429d408ed645f7f8db97ba347ab8d77bfd59e67a4f"
+    },
+    "django__django-17029": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-17029",
+      "digest": "sha256:9c5ff672b8c4cc1491353c7d83aa38c4c1cc4085bbd8f87e6579d775c2cf9e80"
+    },
+    "django__django-9296": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-9296",
+      "digest": "sha256:c63adb629b6dafbb12aa506778e27b02f06387c64df3f2cebaba47f9b5f26150"
+    }
+  },
+  "workload": {
+    "sha256": "001496e01385eaa37641ced0cd53b48a1bc3c0a085a409278d24b05a75a34e42",
+    "path": "experiments/scripts/p0_env_verification_container.py",
+    "entrypoint": "python -m experiments.scripts.p0_env_verification_container",
+    "repetitions": 1,
+    "instances": [
+      "django__django-15987",
+      "django__django-16032",
+      "django__django-16139",
+      "django__django-16255",
+      "django__django-16333",
+      "django__django-16429",
+      "django__django-16485",
+      "django__django-16642",
+      "django__django-16661",
+      "django__django-16801",
+      "django__django-16877",
+      "django__django-16899",
+      "django__django-16938",
+      "django__django-17029",
+      "django__django-9296"
+    ],
+    "split": "dev"
+  },
+  "derivation": {
+    "sha256": "a1b2b268e349598e2c4deac5ff3e225bec9ff3e9ab96987cbf9f31a99225940f",
+    "path": "experiments/scripts/derive_p0_infra_valid.py",
+    "deterministic": true,
+    "tolerance_policy": {
+      "relative_epsilon": 0.0,
+      "absolute_epsilon": 0.0,
+      "on_exceed": "FAIL"
+    }
+  },
+  "rule_catalog_sha256": "7da482faa4b3c1eb8760dc9848d4ab7887fd151988ddf3954641cfccdb929e5b",
+  "result_ids": [
+    "RQ0_INFRA_VALID_RATE_DJANGO"
+  ],
+  "dataset_policy_sha256": "598deb73b361656f9fc71850d17290910a0d0319b8ff09eddf148a8facd639e0",
+  "authorization_ref": "experiments/contracts/_session_authorization.json",
+  "created_at": "2026-11-22T07:29:45Z",
+  "created_by": "ai_agent",
+  "baseline": {
+    "path": "datasets/baselines/swe-bench-verified_baseline.json",
+    "source_commit": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+    "role": "swebench_pass_to_pass_baseline",
+    "upstream_sha256": "958940f3f06dd1cb1d07c9deed7d08e7cb15c43a6d983988f5132e87af028389",
+    "sha256": "36e03b2963177f1f5207c001d30c61d59dc4c18f168a40ade748bf3459adee22"
+  }
+}

@@ -1,0 +1,184 @@
+\documentclass[preprint,11pt,authoryear,doubleblind,nopreprintline]{elsarticle}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{tabularx}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{hyperref}
+\Urlmuskip=0mu plus 1mu
+\newcommand{\plotcredit}{OpenAI Codex assisted with the Matplotlib plotting code.}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\input{derived/results_macros.tex}
+
+\begin{document}
+\begin{frontmatter}
+\title{Evidence Reuse, Test-Identity Verification, and Estimated API Cost Trade-offs in Repository-Level Program Repair}
+\author{Anonymous Authors}
+
+\input{sections/abstract}
+
+\begin{keyword}
+Automated program repair \sep Coding agents \sep Test execution \sep Evidence reuse
+\sep Empirical software engineering
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:intro}
+
+A repair agent often reruns tests as it edits a repository. A new patch can warrant another run, whereas the result of a check on an unchanged patch may still be usable. At final evaluation, a process exit code says little about which tests ran. A command can terminate before collecting the cases that determine whether the patch passes. The controller needs a way to recognize when an earlier result still applies and a record of the tests behind its final verdict.
+
+We study a controller that ties local checks to the patch state and records which tests finished during isolated evaluation. Repository profiles specify the commands and expected outcomes, and the controller combines evidence reuse, optional syntax-probe routing, early stopping, and stagnation aborts. We compare complete repair configurations on Django and SymPy tasks from SWE-bench Verified \citep{jimenez2024swebench,swebenchverified2024}, measuring estimated API cost, repair-session model calls, wall-clock latency, test-identity validity, and benchmark resolution.
+
+The first phase compared the baseline and the initial router, with a fixed-order control on Django. It exposed two practical faults: a run could end at a limit with an empty submission despite a non-empty diff, and the router could not look up calibration records under the SymPy probe IDs. The second phase tested the revised configurations on a fresh Django cohort and the same SymPy tasks. We distinguished newly executed checks from reuse in the traces, then compared costs and repair outcomes within task pairs.
+
+\section{Related work}
+\label{sec:related}
+
+Test-based repair uses executable tests to guide patch search and evaluate candidate patches \citep{legoues2012genprog,legoues2019automated,monperrus2018automatic}. Defects4J packages real Java faults and tests for controlled studies \citep{just2014defects4j}. SWE-bench extends this style of evaluation to repository changes using issue descriptions and pull-request tests \citep{jimenez2024swebench}. SWE-bench-Live samples newer issues from more repositories, Multi-SWE-bench adds languages, and SWE-Bench Pro includes longer-horizon tasks \citep{zhang2025swelive,zan2025multiswe,deng2026swepro}. We use SWE-bench Verified and hold the issue and evaluation tests fixed within each pair.
+
+SWE-agent and OpenHands give agents interfaces for editing code and running commands \citep{yang2024sweagent,wang2025openhands}. Other systems organize the repair process around explicit state or tree search, or structure code search and localization \citep{bouzenia2025repairagent,antoniades2025swesearch,zhang2024autocoderover,xia2025agentless}. Our controller addresses a decision within that process: whether to run a local check or use a result it already has.
+
+\citet{hu2026costinefficient} identified repeated tests as a recurring source of cost. \citet{lin2026execution} varied how often agents could execute code and found that the benefit depended on the task and the agent. Work on agent evaluation and selection compares the cost and accuracy of complete systems \citep{kapoor2026hal,srinivasan2026budget}. Within a session, \citet{yang2026anytime} used offline replay to study when an agent should stop after a passing test. We examine live traces to determine which selected checks ran and which reused a result.
+
+Regression test selection provides a precedent for skipping work. Ekstazi tracks file dependencies to select tests affected by a revision \citep{gligoric2015ekstazi}. The reuse rule studied here requires a matching patch hash, command, scope, and environment. SWE-Skills-Bench evaluates skills that give an agent procedural guidance for repository-specific tasks \citep{han2026skills}. Our repository profiles specify executable checks and when a previous result remains valid.
+
+Knowing which tests ran and knowing what those tests cover are separate questions. Held-out tests have exposed overfitting in generate-and-validate repair, and a review in \emph{Journal of Systems and Software} identified evaluation design choices that can bias comparisons \citep{smith2015overfitting,liu2021evaluation}. Iter-T generates additional tests during repair, while UTBoost and recent work on SWE-bench Verified use additional tests to expose incorrect patches that passed the benchmark tests \citep{godio2026itert,yu2025utboost,wang2026solved}. Our recorder checks that the intended tests ran. Resolution throughout this paper means passing the designated benchmark oracle.
+
+\section{Controller design}
+\label{sec:method}
+% ============================================================================
+
+\subsection{Repository profiles and controller decisions}
+
+A repository profile specifies a Git commit anchor and the commands and expected outcomes for four checks: patch applicability, syntax, a target test, and regressions. The runner verifies that the anchor is an ancestor of the task's base commit. We call a check that the controller can select a \emph{probe}.
+
+\paragraph{Test identity}
+A hash-verified \texttt{sitecustomize.py} hook records the test inventory and terminal results as newline-delimited JSON. It obtains results from \texttt{unittest.TestResult} for Django and the \texttt{PyTestReporter} hook for SymPy. The evaluator requires a non-empty inventory and rejects a verdict if an expected test is missing, skipped, or duplicated.
+
+\paragraph{Evidence reuse}
+A passing probe result is eligible for reuse only when the SHA-256 hash of the working-tree patch, command, scope, and environment match the recorded values.
+
+\paragraph{Public reproduction and baseline qualification}
+When a reproduction script qualified, both arms used the same script built from public inputs. Hidden tests remained with the isolated evaluator. In Phase~II, 21 of 27 Django pairs shared a byte-identical script. Five had no qualifying script, and one was blocked with no script recorded. All 16 SymPy pairs shared a qualifying script. Before enrollment, we required a complete test inventory, passing \texttt{PASS\_TO\_PASS} tests, and at least one failing \texttt{FAIL\_TO\_PASS} test. We also excluded ambiguous expected failures (\texttt{XFAIL}) on SymPy.
+
+\paragraph{Controller decisions in \texttt{v33}}
+When progress stalls, the controller can request a public check, ask the model to revise its plan once, or stop requesting model responses. A stop returns \texttt{LimitReached} with an empty native submission and can leave a working-tree diff for diagnosis. The remaining API budget governs optional probes. Required public checks follow a separate branch. The router can use a matching result directly, and the probe runner can also find one after scheduling a check.
+
+For optional routing, the cost of one model call, \(c_{\mathrm{LLM}}\), is estimated from the most recent token usage and the frozen prices. The controller uses the profile cost \(c(a)\) and a task-cluster Wilson lower bound \(p^L_a\) estimated from 18 unexposed Django training tasks. Each calibration observation records whether a probe avoided an LLM action (\texttt{model\_call\_omitted}); to avoid inflating sample size across repeated steps in the same issue, observations are aggregated to the task level, where a task counts as successful only if every recorded decision for that probe avoided a model call. The lower bound \(p^L_a\) is the one-sided 90\% Wilson lower bound over task clusters (for \texttt{DJ-P02}: 195 decisions across 18/18 successful tasks, \(p^L_a = 0.916\)). The router considers affordable candidates with \(p^L_a>0\) and \(c(a)<p^L_a c_{\mathrm{LLM}}\), orders them by \(c(a)/p^L_a\), and breaks ties by probe ID; if none qualify, control returns to the model when budget permits. In both frozen profiles the optional test and regression probes lack a cost estimate and are skipped, while the optional syntax check has zero assigned dollar cost. In Section~\ref{sec:results}, pre-model routing counts (104 on Django and 258 on SymPy) count individual pre-model \texttt{RUN\_PROBE} decisions, which are then decomposed by event window into fresh executions versus evidence reuses.
+
+Both arms share a terminal syntax check for eligible candidate patches. When the cost router is enabled, it also records a terminal decision after that check. The terminal record documents the shared check without scheduling a second command. The runner can recover an eligible tracked diff after a time or step limit, as described below. Table~\ref{tab:arm-matrix} lists the configuration differences.
+
+\begin{table}[t]
+\centering
+\caption{Controller settings in Phase~I (\texttt{v31}/\texttt{v32}) and Phase~II (\texttt{v33}).}
+\label{tab:arm-matrix}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+\toprule
+Arm (Phase) & Shared checks & Probe policy & Sem.\ map & Early stop & Stag.\ abort & Limit salvage \\
+\midrule
+\texttt{B4} (P~I) & Yes & None & No & No & No & No \\
+\texttt{B3\_fixed}$^{\dagger}$ (P~I) & Yes & Fixed order & No & Yes & No & No \\
+\texttt{B5} (P~I) & Yes & Dynamic & No & Yes & Yes & No \\
+\midrule
+\texttt{B4-v33} (P~II) & Yes & None & N/A & No & No & \textbf{Yes} \\
+\texttt{B5-v33} (P~II) & Yes & Dynamic & \textbf{Yes} & Yes & Yes & \textbf{Yes} \\
+\bottomrule
+\end{tabular*}
+\vspace{0.2em}
+{\footnotesize $^{\dagger}$The fixed-order control ran only in Phase~I. Sem.\ map denotes the fallback by expected probe outcome.}
+\end{table}
+
+\subsection{Changes after Phase~I}
+\label{sec:v33-fixes}
+
+The \texttt{v33} router uses the profile's expected outcome as a fallback when a repository-specific probe ID has no entry in the calibration table. The entries for \texttt{patch\_applies}, \texttt{syntax\_ok}, \texttt{test\_result}, and \texttt{regression\_free} map to \texttt{DJ-P01} through \texttt{DJ-P04}, respectively. The fallback requires an available calibration entry and leaves the cost rule unchanged.
+
+Both \texttt{v33} arms can recover a non-empty tracked diff from an empty submission. Recovery applies after a time limit (\texttt{TimeExceeded}) or a step limit (\texttt{LimitsExceeded}). That candidate enters isolated evaluation if it meets the path and syntax checks, including \texttt{git diff --check} and \texttt{python -m compileall}.
+
+\section{Study design}
+\label{sec:setup}
+
+\subsection{Tasks and comparisons}
+
+All tasks came from SWE-bench Verified and ran with one repetition per task and arm, using \texttt{deepseek-flash} at temperature 0. The study ledger records task exposure by task ID.
+
+\begin{itemize}
+  \item \textbf{Phase~I, 128 attempts.} We ran \texttt{B4}, \texttt{B5}, and the fixed-order control on the first 32 of 59 baseline-qualified Django tasks, screened from 65 local images. For SymPy, we used the 16 tasks that passed baseline qualification without expected-failure ambiguity out of 42 images. The SymPy comparison used \texttt{B4} and \texttt{B5}.
+  \item \textbf{Phase~II, 86 attempts.} We ran \texttt{B4-v33} and \texttt{B5-v33} on the remaining 27 baseline-qualified Django tasks. None overlapped the calibration tasks or Phase~I. The SymPy comparison used the same 16 tasks as Phase~I.
+\end{itemize}
+
+We inspected the first Phase~II batch (12 Django and 6 SymPy tasks) before running the remaining 15 Django and 10 SymPy tasks with the same configurations. We report separate and pooled estimates. We treat the pooled comparison as exploratory because we expanded the study after inspecting the first batch.
+
+Our research questions concern four aspects of the runs.
+\begin{description}
+  \item[RQ1] How many attempts produced an identity-valid verdict, and what did the audit recover about evidence reuse and regressions?
+  \item[RQ2] How did estimated API cost, repair-session model calls, resolution, and tail wall time differ between arms on Django?
+  \item[RQ3] What failed in the initial configuration, and how often did the revised runner recover a diff after a limit exit?
+  \item[RQ4] Which changes made the controller usable on SymPy, and what happened when we retested the same tasks?
+\end{description}
+
+\subsection{Outcomes and analysis}
+
+Estimated API cost uses frozen catalog prices. The cost of generating the shared public reproduction script is split equally between the arms. Repair-session call totals count each arm's model requests and exclude shared preparation calls. Benchmark resolution is calculated over all attempts. We also report a sensitivity analysis restricted to pairs in which both arms produced an isolated verdict.
+
+Paired summaries use paired bootstrap intervals \citep{efron1994bootstrap}, exact sign tests for cost direction, and exact McNemar tests for paired resolution. We resampled sorted task pairs 5,000 times with Python's \texttt{random.Random} and seed \texttt{20261123}. P95 wall time uses linear interpolation. We also report how pooled cost changes when the most expensive task pair is removed.
+
+The nine sealed run bundles contain the per-attempt records used in the analysis. Offline recomputation agreed exactly with all 51 checked entries in the result registry. The review supplement includes the registry, task-level summaries, and analysis scripts.
+
+\input{sections/results}
+
+% ============================================================================
+\FloatBarrier
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Cost and latency}
+The two Django batches show consistent API-cost reductions but a clear latency trade-off. Because linear-interpolation P95 on 27 observations is determined by the 25th and 26th order statistics, the pooled P95 jump from \ResultRval{RQ1_WALL_P95_DJANGO_DEV27_V33_B4} to \ResultRval{RQ1_WALL_P95_DJANGO_DEV27_V33_B5} was driven by the first batch (396.1 to 959.0\,s), whereas the second-batch P95 changed slightly in the opposite direction (685.8 to 674.1\,s). However, median wall time was higher under \texttt{B5-v33} in both batches (159.4 vs.\ 234.6\,s and 128.5 vs.\ 222.6\,s), with \texttt{B5-v33} slower on 22/27 pairs (median paired difference \(+55.5\)\,s) and more attempts exceeding the descriptive 600\,s threshold (4/27 vs.\ 1/27). Any batch-specific caveat therefore applies to P95 rather than typical wall time. A deployment that prices API use and enforces per-repair deadlines must weigh estimated API savings against longer execution times and an unresolved benchmark-resolution interval. The traces do not separate time spent in local checks from model waiting or execution-limit exits.
+
+\paragraph{Usable evidence}
+The SymPy retest shows that a profile can use the calibrated syntax check through the expected-outcome fallback. The broad interval for cost shows how little that operational result says about savings in a second repository. The test recorder can verify that the expected tests produced outcomes. The behavior of a patch outside those tests remains unmeasured \citep{wang2026solved}.
+
+\subsection{Threats to validity}
+
+\paragraph{Internal validity}
+Paired arms used the same Docker image and pricing, and shared public reproduction scripts when the scripts qualified. Phase~II lacks a fixed-order control in \texttt{v33} and single-component ablations. The comparisons therefore measure the effect of running each configuration as a whole. Isolating the scheduling policy would require holding the remaining components fixed \citep{wohlin2012experimentation}.
+
+\paragraph{Statistical conclusion validity}
+A single repetition per arm leaves model-run variability unmeasured \citep{arcuri2011practical}. We inspected the first Phase~II batch before expanding the study. The small cohorts yielded wide resolution intervals, and we did not adjust for multiplicity across endpoints.
+
+\paragraph{Construct and external validity}
+API cost excludes local compute. A zero-cost blocked pair contributes to end-to-end resolution and the attempt count, and its relative cost reduction is undefined. The study uses one model and two Python repositories. The exposure ledger tracks prior use within the study. Pretraining exposure to the public benchmark remains possible, and transfer to other repositories or models remains untested.
+
+\input{sections/conclusion}
+
+\ifdoubleblind\else
+  \input{../submission/author-contributions.tex}
+\fi
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+OpenAI Codex assisted with English-language editing, manuscript organization, and Matplotlib plotting code. The plots were generated from the study data using the accompanying scripts. The authors are responsible for the final manuscript.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}

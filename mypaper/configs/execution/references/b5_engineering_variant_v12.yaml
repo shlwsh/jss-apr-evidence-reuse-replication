@@ -1,0 +1,13 @@
+schema_version: '1.0'
+variant_id: B5-REAL-DJANGO-V1-1-ITERATION-7-W6-PUBLIC-SCOPE
+optimization_series_id: B5-V23-REAL-DJANGO-D1
+iteration: 7
+arm: B5
+scope: engineering_diagnostic
+algorithm_plan: docs-md/v1.1_20261026-2140_B5第六轮公开测试身份与准入闭环优化方案.md
+algorithm_revision: 'iteration 7: canonical unittest TestCase.id() result sink; explicit
+  public regression-guard policy; pre-model public-scope preflight; localized baseline
+  projection; policy-aware evaluator admission; precedence-based failure-domain aggregation'
+source_manifest:
+  path: mypaper/configs/execution/references/b5_engineering_source_manifest_v8.json
+  sha256: 9c31af0a003065ecf6a9efe07511daa40330cc30e16e4c31a3c373751f61e3b6

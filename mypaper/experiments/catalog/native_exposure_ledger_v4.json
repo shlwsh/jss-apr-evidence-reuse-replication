@@ -1,0 +1,417 @@
+{
+  "schema_version": "2.0",
+  "ledger_id": "native_exposure_ledger_v4",
+  "generated_at": "2026-11-21T12:16:18Z",
+  "evidence_root": "/home/his_test/work/p8-skill/docs-md/audit-evidence",
+  "exposure_rule": "证据树中存在该实例的 session_events.jsonl 即视为已暴露；清单、基线索引与 P0 环境观测不构成暴露。",
+  "exposed_instance_count": 23,
+  "instances": [
+    {
+      "instance_id": "django__django-10554",
+      "phases": [
+        "public_reproduction",
+        "repair_b4"
+      ],
+      "run_roots": [
+        "native_three_task_pilot_20261028_r2",
+        "native_v18_value_round1_20261029/task_1_django__django-10554/repeat_1",
+        "native_v18_value_round1_20261029/task_1_django__django-10554/repeat_2",
+        "native_v19_value_round2_20261029/task_1_django__django-10554/repeat_1",
+        "native_v19_value_round2_20261029/task_1_django__django-10554/repeat_2"
+      ],
+      "session_artifact_count": 9,
+      "first_seen_utc": "2026-11-18T00:56:53Z"
+    },
+    {
+      "instance_id": "django__django-10880",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_v18_value_round1_20261029/task_2_django__django-10880/repeat_1",
+        "native_v18_value_round1_20261029/task_2_django__django-10880/repeat_2",
+        "native_v20_retry_smoke_20261029/task_1_django__django-10880/repeat_1"
+      ],
+      "session_artifact_count": 7,
+      "first_seen_utc": "2026-11-18T00:56:53Z"
+    },
+    {
+      "instance_id": "django__django-10914",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_three_task_pilot_20261028_r2",
+        "native_three_task_pilot_20261028_r3",
+        "native_three_task_pilot_20261028_r5",
+        "native_v18_smoke_20261029",
+        "native_v20_smoke_20261029_aborted_by_operator/task_1_django__django-10914/repeat_1",
+        "native_v60_pilot_round2_20261028/task_1_django__django-10914/repeat_1",
+        "native_v60_pilot_round2_20261028/task_1_django__django-10914/repeat_2",
+        "native_v62_all_off_20261029",
+        "native_v62_pilot_round1_20261029/task_1_django__django-10914/repeat_1",
+        "native_v62_pilot_round1_20261029/task_1_django__django-10914/repeat_2",
+        "native_v62_pilot_round2_20261029/task_1_django__django-10914/repeat_1",
+        "native_v62_pilot_round2_20261029/task_1_django__django-10914/repeat_2",
+        "native_v62_pilot_round3_20261029/task_1_django__django-10914/repeat_1",
+        "native_v62_pilot_round3_20261029/task_1_django__django-10914/repeat_2",
+        "native_v62_smoke_20261029"
+      ],
+      "session_artifact_count": 31,
+      "first_seen_utc": "2026-11-18T00:56:53Z"
+    },
+    {
+      "instance_id": "django__django-10973",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_v29_blind_validation_20261121/task_3_django__django-10973/repeat_1",
+        "native_v29_blind_validation_20261121/task_3_django__django-10973/repeat_2"
+      ],
+      "session_artifact_count": 6,
+      "first_seen_utc": "2026-11-21T11:12:06Z"
+    },
+    {
+      "instance_id": "django__django-10999",
+      "phases": [
+        "public_reproduction",
+        "repair_b4"
+      ],
+      "run_roots": [
+        "native_v18_value_round1_20261029/task_3_django__django-10999/repeat_1",
+        "native_v18_value_round1_20261029/task_3_django__django-10999/repeat_2"
+      ],
+      "session_artifact_count": 4,
+      "first_seen_utc": "2026-11-18T00:56:53Z"
+    },
+    {
+      "instance_id": "django__django-11066",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_v29_blind_validation_20261121/task_4_django__django-11066/repeat_1",
+        "native_v29_blind_validation_20261121/task_4_django__django-11066/repeat_2"
+      ],
+      "session_artifact_count": 6,
+      "first_seen_utc": "2026-11-21T11:22:56Z"
+    },
+    {
+      "instance_id": "django__django-11087",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_v29_blind_validation_20261121/task_5_django__django-11087/repeat_1",
+        "native_v29_blind_validation_20261121/task_5_django__django-11087/repeat_2"
+      ],
+      "session_artifact_count": 6,
+      "first_seen_utc": "2026-11-21T11:36:53Z"
+    },
+    {
+      "instance_id": "django__django-11211",
+      "phases": [
+        "public_reproduction",
+        "repair",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_b4_off_20261028_first",
+        "native_migration_enabled_20261028",
+        "native_migration_off_20261028",
+        "native_pair_enabled_20261028_first",
+        "native_pair_off_20261028_second",
+        "native_public_gate_regression_11211_20261028",
+        "native_reference_r2_20261028T105745",
+        "native_reference_repeat_20261028T110232",
+        "native_three_task_pilot_20261028_r2",
+        "native_three_task_pilot_20261028_r3",
+        "native_three_task_pilot_20261028_r5",
+        "native_v41_engineering_20261028",
+        "native_v60_pilot_round2_20261028/task_2_django__django-11211/repeat_1",
+        "native_v60_pilot_round2_20261028/task_2_django__django-11211/repeat_2",
+        "native_v62_pilot_round1_20261029/task_2_django__django-11211/repeat_1",
+        "native_v62_pilot_round1_20261029/task_2_django__django-11211/repeat_2",
+        "native_v62_pilot_round2_20261029/task_2_django__django-11211/repeat_1",
+        "native_v62_pilot_round2_20261029/task_2_django__django-11211/repeat_2",
+        "native_v62_pilot_round3_20261029/task_2_django__django-11211/repeat_1",
+        "native_v62_pilot_round3_20261029/task_2_django__django-11211/repeat_2",
+        "native_v6_early_11211_20261028"
+      ],
+      "session_artifact_count": 40,
+      "first_seen_utc": "2026-11-18T00:56:53Z"
+    },
+    {
+      "instance_id": "django__django-11276",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_three_task_pilot_20261028_r3",
+        "native_three_task_pilot_20261028_r5",
+        "native_v60_pilot_round2_20261028/task_3_django__django-11276/repeat_1",
+        "native_v60_pilot_round2_20261028/task_3_django__django-11276/repeat_2",
+        "native_v62_pilot_round1_20261029/task_3_django__django-11276/repeat_1",
+        "native_v62_pilot_round1_20261029/task_3_django__django-11276/repeat_2",
+        "native_v62_pilot_round2_20261029/task_3_django__django-11276/repeat_1",
+        "native_v62_pilot_round2_20261029/task_3_django__django-11276/repeat_2",
+        "native_v62_pilot_round3_20261029/task_3_django__django-11276/repeat_1",
+        "native_v62_pilot_round3_20261029/task_3_django__django-11276/repeat_2"
+      ],
+      "session_artifact_count": 22,
+      "first_seen_utc": "2026-11-18T00:56:53Z"
+    },
+    {
+      "instance_id": "django__django-11815",
+      "phases": [
+        "public_reproduction",
+        "repair",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_v23_baseline_smoke_11815_b4_20261120",
+        "native_v23_baseline_smoke_11815_b4_off_20261120",
+        "native_v23_baseline_smoke_11815_b4_r2_20261120",
+        "native_v24_dev_calibration_r1_20261120/task_1_django__django-11815/repeat_1",
+        "native_v25_dev_calibration_r2_20261120/task_1_django__django-11815/repeat_1",
+        "native_v26_dev_calibration_r3_20261120/task_1_django__django-11815/repeat_1",
+        "native_v28_stagnation_switch_off_20261121/task_1_django__django-11815/repeat_1",
+        "native_v28_stagnation_switch_off_r2_20261121/task_1_django__django-11815/repeat_1",
+        "native_v28_stagnation_switch_off_r3_20261121/task_1_django__django-11815/repeat_1",
+        "native_v29_stagnation_switch_on_20261121/task_1_django__django-11815/repeat_1",
+        "native_v29_stagnation_switch_on_r2_20261121/task_1_django__django-11815/repeat_1",
+        "native_v29_stagnation_switch_on_r3_20261121/task_1_django__django-11815/repeat_1"
+      ],
+      "session_artifact_count": 30,
+      "first_seen_utc": "2026-11-20T05:35:58Z"
+    },
+    {
+      "instance_id": "django__django-11820",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_v29_blind_validation_20261121/task_6_django__django-11820/repeat_1",
+        "native_v29_blind_validation_20261121/task_6_django__django-11820/repeat_2"
+      ],
+      "session_artifact_count": 6,
+      "first_seen_utc": "2026-11-21T12:01:13Z"
+    },
+    {
+      "instance_id": "django__django-11848",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_v24_dev_calibration_r1_20261120/task_2_django__django-11848/repeat_1",
+        "native_v25_dev_calibration_r2_20261120/task_2_django__django-11848/repeat_1",
+        "native_v26_dev_calibration_r3_20261120/task_2_django__django-11848/repeat_1",
+        "native_v28_stagnation_switch_off_20261121/task_2_django__django-11848/repeat_1",
+        "native_v28_stagnation_switch_off_r2_20261121/task_2_django__django-11848/repeat_1",
+        "native_v28_stagnation_switch_off_r3_20261121/task_2_django__django-11848/repeat_1",
+        "native_v29_stagnation_switch_on_20261121/task_2_django__django-11848/repeat_1",
+        "native_v29_stagnation_switch_on_r2_20261121/task_2_django__django-11848/repeat_1",
+        "native_v29_stagnation_switch_on_r3_20261121/task_2_django__django-11848/repeat_1"
+      ],
+      "session_artifact_count": 27,
+      "first_seen_utc": "2026-11-20T06:02:10Z"
+    },
+    {
+      "instance_id": "django__django-11964",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_v24_dev_calibration_r1_20261120/task_3_django__django-11964/repeat_1",
+        "native_v25_dev_calibration_r2_20261120/task_3_django__django-11964/repeat_1",
+        "native_v26_dev_calibration_r3_20261120/task_3_django__django-11964/repeat_1",
+        "native_v28_stagnation_switch_off_20261121/task_3_django__django-11964/repeat_1",
+        "native_v28_stagnation_switch_off_r2_20261121/task_3_django__django-11964/repeat_1",
+        "native_v28_stagnation_switch_off_r3_20261121/task_3_django__django-11964/repeat_1",
+        "native_v29_stagnation_switch_on_20261121/task_3_django__django-11964/repeat_1",
+        "native_v29_stagnation_switch_on_r2_20261121/task_3_django__django-11964/repeat_1",
+        "native_v29_stagnation_switch_on_r3_20261121/task_3_django__django-11964/repeat_1"
+      ],
+      "session_artifact_count": 27,
+      "first_seen_utc": "2026-11-20T06:07:33Z"
+    },
+    {
+      "instance_id": "django__django-11999",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_v27_blind_validation_20261120/task_1_django__django-11999/repeat_1",
+        "native_v27_blind_validation_20261120/task_1_django__django-11999/repeat_2"
+      ],
+      "session_artifact_count": 6,
+      "first_seen_utc": "2026-11-20T09:00:07Z"
+    },
+    {
+      "instance_id": "django__django-12125",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_v27_blind_validation_20261120/task_2_django__django-12125/repeat_1",
+        "native_v27_blind_validation_20261120/task_2_django__django-12125/repeat_2"
+      ],
+      "session_artifact_count": 6,
+      "first_seen_utc": "2026-11-20T09:13:44Z"
+    },
+    {
+      "instance_id": "django__django-12308",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_v24_dev_calibration_r1_20261120/task_4_django__django-12308/repeat_1",
+        "native_v25_dev_calibration_r2_20261120/task_4_django__django-12308/repeat_1",
+        "native_v26_dev_calibration_r3_20261120/task_4_django__django-12308/repeat_1",
+        "native_v28_stagnation_switch_off_20261121/task_4_django__django-12308/repeat_1",
+        "native_v28_stagnation_switch_off_r2_20261121/task_4_django__django-12308/repeat_1",
+        "native_v28_stagnation_switch_off_r3_20261121/task_4_django__django-12308/repeat_1",
+        "native_v29_stagnation_switch_on_20261121/task_4_django__django-12308/repeat_1",
+        "native_v29_stagnation_switch_on_r2_20261121/task_4_django__django-12308/repeat_1",
+        "native_v29_stagnation_switch_on_r3_20261121/task_4_django__django-12308/repeat_1"
+      ],
+      "session_artifact_count": 27,
+      "first_seen_utc": "2026-11-20T06:21:47Z"
+    },
+    {
+      "instance_id": "django__django-12708",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_v24_dev_calibration_r1_20261120/task_5_django__django-12708/repeat_1",
+        "native_v25_dev_calibration_r2_20261120/task_5_django__django-12708/repeat_1",
+        "native_v26_dev_calibration_r3_20261120/task_5_django__django-12708/repeat_1",
+        "native_v28_stagnation_switch_off_20261121/task_5_django__django-12708/repeat_1",
+        "native_v28_stagnation_switch_off_r2_20261121/task_5_django__django-12708/repeat_1",
+        "native_v28_stagnation_switch_off_r3_20261121/task_5_django__django-12708/repeat_1",
+        "native_v29_stagnation_switch_on_20261121/task_5_django__django-12708/repeat_1",
+        "native_v29_stagnation_switch_on_r2_20261121/task_5_django__django-12708/repeat_1",
+        "native_v29_stagnation_switch_on_r3_20261121/task_5_django__django-12708/repeat_1"
+      ],
+      "session_artifact_count": 27,
+      "first_seen_utc": "2026-11-20T06:44:31Z"
+    },
+    {
+      "instance_id": "django__django-13028",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_v27_blind_validation_20261120/task_5_django__django-13028/repeat_1",
+        "native_v27_blind_validation_20261120/task_5_django__django-13028/repeat_2"
+      ],
+      "session_artifact_count": 6,
+      "first_seen_utc": "2026-11-20T10:33:25Z"
+    },
+    {
+      "instance_id": "django__django-13033",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_v27_blind_validation_20261120/task_6_django__django-13033/repeat_1",
+        "native_v27_blind_validation_20261120/task_6_django__django-13033/repeat_2"
+      ],
+      "session_artifact_count": 6,
+      "first_seen_utc": "2026-11-20T10:50:07Z"
+    },
+    {
+      "instance_id": "django__django-13158",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_v27_blind_validation_20261120/task_3_django__django-13158/repeat_1",
+        "native_v27_blind_validation_20261120/task_3_django__django-13158/repeat_2",
+        "native_v28_stagnation_switch_off_r3_20261121/task_6_django__django-13158/repeat_1",
+        "native_v29_stagnation_switch_on_r3_20261121/task_6_django__django-13158/repeat_1"
+      ],
+      "session_artifact_count": 12,
+      "first_seen_utc": "2026-11-20T09:53:53Z"
+    },
+    {
+      "instance_id": "django__django-13449",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_v29_blind_validation_20261121/task_1_django__django-13449/repeat_1",
+        "native_v29_blind_validation_20261121/task_1_django__django-13449/repeat_2"
+      ],
+      "session_artifact_count": 6,
+      "first_seen_utc": "2026-11-21T10:40:04Z"
+    },
+    {
+      "instance_id": "django__django-14351",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_v27_blind_validation_20261120/task_4_django__django-14351/repeat_1",
+        "native_v27_blind_validation_20261120/task_4_django__django-14351/repeat_2"
+      ],
+      "session_artifact_count": 6,
+      "first_seen_utc": "2026-11-20T10:11:48Z"
+    },
+    {
+      "instance_id": "django__django-14672",
+      "phases": [
+        "public_reproduction",
+        "repair_b4",
+        "repair_b5"
+      ],
+      "run_roots": [
+        "native_v29_blind_validation_20261121/task_2_django__django-14672/repeat_1",
+        "native_v29_blind_validation_20261121/task_2_django__django-14672/repeat_2"
+      ],
+      "session_artifact_count": 6,
+      "first_seen_utc": "2026-11-21T10:58:30Z"
+    }
+  ],
+  "generated_note": "T09 plan_v5 盲测后刷新；含 6 题新暴露实例。"
+}

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mypaper.local/schemas/evaluation_verdict.schema.json",
+  "title": "隔离评测器判定 (evaluation_verdict)",
+  "description": "Y 的唯一合法来源。Agent 侧在 EVALUATE 前已封印，本文件由另起的评测器容器产出。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "task_id",
+    "resolved",
+    "fail_to_pass",
+    "pass_to_pass",
+    "resolved_tests",
+    "passed_tests",
+    "regressed_tests",
+    "evaluator_image_digest",
+    "evaluated_at",
+    "isolation"
+  ],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "run_id": {"type": "string", "pattern": "^RUN-\\d{8}T\\d{6}Z-[0-9a-f]{6}$"},
+    "task_id": {"type": "string", "minLength": 1},
+    "base_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "resolved": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "Y_j ∈ {0,1}。PASS_TO_PASS + FAIL_TO_PASS 全通过才为 1。"
+    },
+    "fail_to_pass": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "评测器私有；Agent 运行期不可见"
+    },
+    "pass_to_pass": {"type": "array", "items": {"type": "string"}},
+    "resolved_tests": {"type": "array", "items": {"type": "string"}},
+    "passed_tests": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string"},
+      "description": "评测器实际观察到通过的预登记 F2P/P2P 测试全集"
+    },
+    "regressed_tests": {"type": "array", "items": {"type": "string"}},
+    "expected_missing": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "expected_skipped": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "duplicate_expected": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "duplicate_output": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "evaluator_image_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "DQ-GATE-EVAL-001 与 Agent 侧 environment.pre 的镜像 digest 比对依据"
+    },
+    "evaluated_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+    "evaluator_version": {"type": "string"},
+    "isolation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runtime_sealed_before_evaluate",
+        "separate_container",
+        "distinct_image_digest"
+      ],
+      "properties": {
+        "runtime_sealed_before_evaluate": {"const": true},
+        "separate_container": {"const": true},
+        "distinct_image_digest": {"const": true},
+        "agent_visible_test_patch": {"const": false},
+        "sealed_marker_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "patch_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "patch_applied": {"type": "boolean"},
+    "infrastructure_valid": {
+      "type": "boolean",
+      "description": "false 时该任务按 dataset_policy 的 infra_invalid 判定，不得记为 resolved"
+    },
+    "notes": {"type": "string", "maxLength": 4000},
+    "execution_valid": {"type": "boolean"},
+    "identity_valid": {"type": "boolean"},
+    "reason_codes": {"type": "array", "items": {"type": "string"}},
+    "observed_count": {"type": ["integer", "null"], "minimum": 0},
+    "extra_results": {"type": ["object", "null"], "additionalProperties": {"type": "string"}},
+    "inventory_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "repair_status": {"enum": ["resolved", "unresolved", "undetermined", null]}
+  },
+  "allOf": [
+    {
+      "$comment": "resolved=1 时必须真的跑过测试且基础设施有效",
+      "if": {"properties": {"resolved": {"const": 1}}},
+      "then": {
+        "properties": {
+          "fail_to_pass": {"minItems": 1},
+          "infrastructure_valid": {"const": true},
+          "patch_applied": {"const": true},
+          "execution_valid": {"const": true},
+          "identity_valid": {"const": true},
+          "passed_tests": {"minItems": 1}
+        },
+        "required": ["infrastructure_valid", "patch_applied"]
+      }
+    },
+    {
+      "$comment": "resolved=1 时至少有一条 resolved_tests",
+      "if": {
+        "properties": {"resolved": {"const": 1}},
+        "required": ["resolved"]
+      },
+      "then": {"properties": {"resolved_tests": {"minItems": 1}}}
+    },
+    {
+      "$comment": "有回归测试则不得记为 resolved",
+      "if": {
+        "properties": {"regressed_tests": {"minItems": 1}},
+        "required": ["regressed_tests"]
+      },
+      "then": {"properties": {"resolved": {"const": 0}}}
+    },
+    {
+      "$comment": "覆盖缺项、跳过和重复身份均不得记为 resolved",
+      "if": {"required": ["resolved"], "anyOf": [
+        {"properties": {"expected_missing": {"minItems": 1}}, "required": ["expected_missing"]},
+        {"properties": {"expected_skipped": {"minItems": 1}}, "required": ["expected_skipped"]},
+        {"properties": {"duplicate_expected": {"minItems": 1}}, "required": ["duplicate_expected"]},
+        {"properties": {"duplicate_output": {"minItems": 1}}, "required": ["duplicate_output"]}
+      ]},
+      "then": {"properties": {"resolved": {"const": 0}}, "required": ["resolved"]}
+    }
+  ]
+}

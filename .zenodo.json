@@ -1,0 +1,27 @@
+{
+  "title": "Replication Package: Evidence Reuse, Test-Identity Verification, and Estimated API Cost Trade-offs in Repository-Level Program Repair",
+  "upload_type": "dataset",
+  "description": "Standalone offline replication package containing nine sealed formal P1 run summaries, frozen experiment contracts, single-source-of-truth result registry, data governance and statistical analysis scripts, figure generation code with provenance sidecars, and a de-identified 400-row route-decision index for Django and SymPy SWE-bench Verified tasks. Licensing: MIT (code) and CC-BY-4.0 (author-produced data and derived artifacts).",
+  "creators": [
+    {
+      "name": "Shi, Honglei",
+      "affiliation": "Taiyuan University of Technology",
+      "orcid": "0009-0009-7640-0303"
+    },
+    {
+      "name": "Zhao, Juanjuan",
+      "affiliation": "Taiyuan University of Technology"
+    }
+  ],
+  "keywords": [
+    "automated program repair",
+    "coding agents",
+    "test execution",
+    "evidence reuse",
+    "empirical software engineering",
+    "SWE-bench Verified"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng"
+}

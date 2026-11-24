@@ -1,0 +1,312 @@
+# 根因台账（regression ledger）
+#
+# ⚠ 本文件只能由 project_owner / 数据治理负责人手工编辑。
+#   Agent 禁止程序化写入（含 datactl governance 命令）。
+#   scripts/regression_ledger_stats.py 只读。
+#
+# 编号规则（data-governance §5.1）：
+#   X-N 跨层根因 / M-N 数据建模 / G-N 工具门禁 / P-N 流程 SOP / T-N 论文模板
+#
+# 状态机：
+#   pending    已识别未防御
+#   mitigated  临时防御已上线
+#   closed     3 轮评审未再出现 + 防御工具稳定 + 闭环报告签字
+#
+# ⚠ 关闭铁律：同一根因 ID 出现到第 3 轮强制升级为 regression_meeting，
+#   PI 主持根因专项会议；未达到「三轮无复发 + 负责人签字」不得置 closed。
+#   不得为了让 ledger 变干净而提前关闭。
+
+schema_version: "2.0"
+ledger_id: mypaper-regression-ledger
+created_at: "2026-10-22T00:00:00Z"
+owner: project_owner
+review_cycle: 1
+last_reviewed_at: "2026-10-23T00:00:00Z"
+review_note: >
+  第 1 轮复盘（2026-10-23）：补录 W1 闭环报告遗漏的 G-3/G-4/G-5，
+  新增前置准备阶段捕获的 G-6（根配置 registry 路径错）与 C-1（遗留断言未随裁决更新）。
+  D-03 已裁决并落地。所有条目均为 mitigated，无一置 closed——
+  关闭铁律要求三轮无复发 + 负责人签字，当前 review_cycle=1。
+
+# ---------------------------------------------------------------------------
+# 已识别根因
+# ---------------------------------------------------------------------------
+entries: []
+
+# ---------------------------------------------------------------------------
+# W1-W2 执行期间已发现、需登记的根因
+# 由 AI Agent 在闭环报告 §8 中列出，签字后由负责人录入本表。
+# ---------------------------------------------------------------------------
+candidate_entries:
+
+  - provisional_id: M-1
+    description: >
+      metric_catalog 指标数与方案附录 D 不一致（21 vs 22），
+      缺 no_progress_loop_count；且 probe_cost_share 的 claim 上限误写为 primary。
+    layer: M
+    category: data_modeling
+    first_seen: v1.0-W1W2
+    detection: datactl schema validate（DQ-SCHEMA-CATALOG-001）
+    defense_status: mitigated
+    defense_mechanism: metric_catalog 指标数硬断言 + claim 上限人工复核
+    related_gates: [DQ-SCHEMA-CATALOG-001]
+    recorded_by: AI Agent
+    notes: >
+      由门禁自动捕获，非事后补录。该缺陷在方案审批时未被发现，
+      说明方案附录 D 与 catalog 之间缺少交叉校验。
+
+  - provisional_id: G-1
+    description: >
+      registry build 的门禁不变量函数签名与调用点不一致（少 cfg 参数），
+      导致 DQ-GATE-ARM-001 / DQ-GATE-POLICY-004 / DQ-GATE-RUN-001
+      三条硬门禁在首次运行时抛 TypeError 而非判定。
+    layer: G
+    category: tool
+    first_seen: v1.0-W1W2
+    detection: tests/datactl/test_tamper.py 负例
+    defense_status: mitigated
+    defense_mechanism: 篡改测试覆盖三条门禁的负例路径
+    related_gates: [DQ-GATE-ARM-001, DQ-GATE-POLICY-004, DQ-GATE-RUN-001]
+    recorded_by: AI Agent
+    notes: >
+      暴露一个真实风险：若只跑正向用例，门禁函数从未被执行，
+      会以「0 错误」形式静默失效。负例是唯一防线。
+
+  - provisional_id: G-2
+    description: >
+      时间戳校验仅在值含 "T" 时才检查，导致 "2026-10-22 12:00:00"
+      这类非法格式绕过 DQ-SCHEMA-DATE-001。
+    layer: G
+    category: tool
+    first_seen: v1.0-W1W2
+    detection: tests/datactl/test_tamper.py::test_local_timestamp_is_blocked
+    defense_status: mitigated
+    defense_mechanism: 去掉 "T" 启发式，改为「字段名命中即强校验」
+    related_gates: [DQ-SCHEMA-DATE-001]
+    recorded_by: AI Agent
+
+  - provisional_id: G-3
+    description: >
+      测试夹具残留污染 registry build：测试用例中途异常时，
+      experiments/derived/ 留下 unit_test_records*.jsonl，使后续
+      datactl all 从 PASS 变 BLOCK。缺陷源不在测试本身，而在缺少清理。
+    layer: G
+    category: tool
+    first_seen: v1.0-W1W2
+    detection: 测试夹具残留回归测试（FixtureHygieneTests）
+    defense_status: mitigated
+    defense_mechanism: >
+      addCleanup + setUp 前置清理 + FixtureHygieneTests 回归测试
+    related_gates: []
+    recorded_by: AI Agent
+    notes: >
+      首次由 v1.1 闭环报告补录（W1 闭环报告曾误称 7 条全部已录入）。
+      该类根因的教训：夹具污染会让门禁结果依赖执行顺序，
+      正向测试无法发现，必须有「跑完之后目录是干净的」这类断言。
+
+  - provisional_id: G-4
+    description: >
+      Config.resolve_under 被当作实例方法调用，首次运行抛 AttributeError。
+      同 G-1 属同一类：门禁代码在到达判定逻辑前就崩掉。
+    layer: G
+    category: tool
+    first_seen: v1.0-W1W2
+    detection: datactl all 首次运行
+    defense_status: mitigated
+    defense_mechanism: 修复为模块级函数调用
+    related_gates: []
+    recorded_by: AI Agent
+    notes: 首次由 v1.1 闭环报告补录。
+
+  - provisional_id: G-5
+    description: >
+      datactl all 未注册为子命令，W2 判据命令报用法错误（退出码 2）。
+    layer: G
+    category: tool
+    first_seen: v1.0-W1W2
+    detection: 运行 datactl all
+    defense_status: mitigated
+    defense_mechanism: 注册为子命令
+    related_gates: []
+    recorded_by: AI Agent
+    notes: 首次由 v1.1 闭环报告补录。
+
+  - provisional_id: G-6
+    description: >
+      根登记层 evidence.registry 误登记为 mypaper/experiments/result_registry.jsonl，
+      实际路径是 mypaper/experiments/registry/result_registry.jsonl。
+      该错误不影响任何门禁退出码，只会让按配置读文件的脚本读到空路径。
+    layer: G
+    category: tool
+    first_seen: v1.1-前置准备
+    detection: 新增 test_evidence_paths_resolve_under_code_root
+    defense_status: mitigated
+    defense_mechanism: >
+      修正路径 + 新增断言：evidence.* 登记的文件必须真实存在
+      （对尚未生成的注册表/宏/授权文件显式豁免并注明原因）
+    related_gates: []
+    recorded_by: AI Agent
+    notes: >
+      本条是「静默路径缺陷」的典型：不抛异常、不改退出码，
+      只有「按配置解析路径并断言存在」的测试才能抓到。
+      与 G-1/G-4 同属「门禁代码从未真正执行」类，已升级为常设防御：
+      每个门禁分支必须有至少一个负例。
+
+  - provisional_id: C-1
+    description: >
+      遗留单测断言已被后续裁决推翻的旧状态：test_root_declares_projects
+      仍要求 projects.declared 含 acm、test_legacy_single_project_block_preserved
+      仍要求 project.id == p5-acm、test_pricing_is_not_silently_filled
+      仍要求 frozen == false。D-01 改判与 D-03 冻结生效后共 4 个用例转红。
+    layer: G
+    category: tool
+    first_seen: v1.1-前置准备
+    detection: make test（57 用例中 4 失败）
+    defense_status: mitigated
+    defense_mechanism: >
+      断言重写为「冻结状态自洽」（冻结则单价完整有出处，未冻结则不得有价）
+      与「根路由与实际工程一致」，两态各有硬约束，不做单向放宽
+    related_gates: [DQ-SCHEMA-CATALOG-001]
+    recorded_by: AI Agent
+    notes: >
+      本条的真正教训不是「测试要更新」，而是裁决生效时
+      **必须同时找出依赖旧状态的断言**。否则测试红着不管，
+      就会在「为了让门禁转绿」的路径上被顺手改掉。
+
+  - provisional_id: P-1
+    description: >
+      方案 §8 的 W1 出口判据依赖 `datactl schema validate`，
+      但 datactl 骨架排在 W2，存在依赖倒置。
+    layer: P
+    category: process
+    first_seen: v1.0-W1W2
+    detection: 排期审阅
+    defense_status: mitigated
+    defense_mechanism: W1 与 W2 合并为一个可验证闭环交付
+    related_gates: []
+    recorded_by: AI Agent
+    notes: 建议在方案 v1.1 中修正排期依赖顺序。
+
+  - provisional_id: G-7
+    description: >
+      Django 并行测试 runner 在容器内崩溃（multiprocessing.pool 的
+      RemoteTraceback -> django.test.runner.check_picklable ->
+      _pickle.PicklingError: Can't pickle <function static ...>:
+      django.contrib.admin.templatetags.admin_static.static），
+      导致 unittest 摘要行（Ran N tests）从未输出。
+      django__django-10097 因此被判 infra_valid=undetermined。
+    layer: G
+    category: tool
+    first_seen: v1.2-P0正式RUN
+    detection: p0_env_verification_container 收集数解析（parse_collected 返回 None）
+    defense_status: mitigated
+    defense_mechanism: >
+      容器核验统一以 --parallel 1 串行执行；串行下 10097 收集到
+      12311 个用例、199 条失败全部落在官方 PASS_TO_PASS 基线之外，
+      实测判为 valid。并行与串行的差异已用 scripts/diag_p0_serial_runner.py
+      留存为独立诊断证据（不进 RUN bundle）。
+    related_gates: [DQ-GATE-POLICY-001]
+    recorded_by: AI Agent
+    notes: >
+      本条与 G-1/G-4/G-6 同属「判定前就崩掉」类，但更隐蔽：
+      崩溃被 parse_collected 的 None 分支接住，判定仍然「成功」，
+      只是把结论压成 undetermined。若派生层把 None 当 0，
+      就会把健康环境误判成 R05 零收集（infra_invalid）。
+      现有防御是 derive_p0_infra_valid.py 把 undetermined 排除出分母 ——
+      它防住了「误判为无效」，但没有解决「为何拿不到确定结论」。
+      待办：为 test_command 增加 --parallel 1 并新建合同，
+      让 10097 取得 observed 的确定判定，而非长期停留在 undetermined。
+
+  - provisional_id: G-8
+    description: >
+      Windows PowerShell 的 `>` 重定向把容器 stdout/stderr 写成
+      UTF-16LE 并插入 "docker : " 噪声前缀，使诊断日志不可被解析器读取
+      （parse_failures 返回 0 条，而真实有 199 条 FAIL/ERROR 明细）。
+      首次诊断因此得出「失败数为 0」的错误结论。
+    layer: G
+    category: tool
+    first_seen: v1.2-P0正式RUN
+    detection: 字节级检索日志确认内容为 UTF-16LE 且无目标字符串
+    defense_status: mitigated
+    defense_mechanism: >
+      改用 Python subprocess.run(capture_output=True, encoding="utf-8")
+      取回输出并由脚本直接落盘，禁止用 shell 重定向保存容器日志。
+    related_gates: []
+    recorded_by: AI Agent
+    notes: >
+      本条揭示一类易被忽略的风险：**证据采集环节本身的正确性不在门禁覆盖内**。
+      门禁校验的是已落盘 JSON 的结构与哈希，管不到「日志是怎么被存下来的」。
+      若诊断脚本也走 shell 重定向，得到的会是一份「看起来正常」的
+      空结论 —— 比直接报错更危险，因为它与「全部通过」无法区分。
+      已把取回逻辑固化进 scripts/diag_p0_serial_runner.py。
+
+  - provisional_id: P-2
+    description: >
+      方案 §8 要求「每两周一个继续/停止检查点」，
+      但 docs/sop/ 目录此前为空 —— P 层 SOP 与检查点机制未落地。
+    layer: P
+    category: process
+    first_seen: v1.2-W6W7出口核查
+    detection: 出口判据逐项核对时发现交付物缺失
+    defense_status: mitigated
+    defense_mechanism: >
+      补齐 P-01（RUN 执行）、P-02（继续/停止检查点）、
+      P-03（根因台账）、P-04（历史数据迁移）四份 SOP，
+      并在 docs/sop/common/README.md 建立索引与铁律对照表。
+    related_gates: []
+    recorded_by: AI Agent
+    notes: >
+      工程侧资产（schema/门禁/运行时）此前已齐备，
+      但「人按什么顺序做事」这一层是空的。
+      门禁能验证产物，不能验证流程是否存在 —— 这正是 P 层的独立价值。
+
+# ---------------------------------------------------------------------------
+# 尚未关闭的阻塞项（不是根因，是裁决待办）
+# ---------------------------------------------------------------------------
+open_decisions:
+
+  - id: D-01
+    status: decided
+    decided_by: user
+    decided_at: "2026-10-22"
+    summary: mypaper 独立 project-config.yaml + 根配置多项目声明
+    implemented: true
+
+  - id: D-02
+    status: decided
+    decided_by: user
+    decided_at: "2026-10-22"
+    summary: 沿用 JSS，正文英文，治理文档中文
+    implemented: true
+
+  - id: D-03
+    status: decided
+    decided_by: project_owner
+    decided_at: "2026-10-23"
+    summary: >
+      主模型 deepseek-flash（DeepSeek-V4.1-Flash-1017），
+      迁移性验证臂 deepseek-v4-pro（DeepSeek-V4-Pro-0813）；
+      单价取 DeepSeek 官方 peak 档作成本上界（USD/MTok），
+      model_pricing.yaml 已冻结。
+    blocking: null
+    implemented: true
+    resolution_note: >
+      冻结依据官方文档 https://api-docs.deepseek.com/quick_start/pricing
+      于 2026-10-23 逐项核对。两档模型的 peak / off-peak 单价、
+      上下文、最大输出、并发上限、视觉与 FIM 能力均与官方一致。
+      未冻结前所有 unit=usd 的 result 强制 claim_status=blocked 的约束，
+      已随 frozen=true 解除。
+
+  - id: D-04
+    status: decided
+    decided_by: user
+    decided_at: "2026-10-22"
+    summary: 生产策略采用 JSON，YAML 仅作只读镜像
+    implemented: true
+
+  - id: D-05
+    status: decided
+    decided_by: user
+    decided_at: "2026-10-22"
+    summary: 默认校验禁止联网，镜像预取需 --explicit
+    implemented: true

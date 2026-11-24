@@ -1,0 +1,111 @@
+schema_version: '2.0'
+backend: mini-swe-agent-native
+tier: exploratory
+task_id: django__django-11211
+references:
+  manifest:
+    path: mypaper/datasets/manifests/datasets_manifest.csv
+    sha256: 77e3cc81830562301d8b50660c286d5e1685fc7afbd792dfcf0f8e3a2e32663d
+  baseline_registry:
+    path: mypaper/datasets/baselines/swe-bench-verified_baseline.json
+    sha256: 36e03b2963177f1f5207c001d30c61d59dc4c18f168a40ade748bf3459adee22
+  p0_evidence:
+    path: mypaper/experiments/runs/RUN-20261023T070425Z-66b032/raw/p0_env_verification.json
+    sha256: 6b56e9644dec0cff454a788abc906ba599225d3eff66a7cd577f56cd77c4b638
+  pricing:
+    path: mypaper/experiments/catalog/model_pricing.yaml
+    sha256: 6c81b169fdb5fbefca4e7e426a91e5f6014793f4d8dbf706816abcfbe3482da9
+  runner_source:
+    path: mypaper/experiments/runner/native_execution.py
+    sha256: 5446ae401adc609262d60d15e2f3c048a1c747296265041ca4c96688ba79af17
+  schema_source:
+    path: mypaper/experiments/schemas/native_reference_config.schema.json
+    sha256: be5b10add4a9e4410ccdc28473f77ee069e8e706be074fd9a1f91752439f05f2
+  source_helper:
+    path: mypaper/experiments/runner/native_assets.py
+    sha256: 70e0c4dea4e3f125ac5fc5476efb07428ba0c2b0b015649ce2b7d8846f2da9e9
+  evidence_source:
+    path: mypaper/src/evidence_store.py
+    sha256: 6c917fad759febef0aaff0bc2022dfa3dd035f2e3e893d8791f5ce7ab21756b8
+  evidence_schema:
+    path: mypaper/experiments/schemas/evidence_record.schema.json
+    sha256: 288f2f2146b14bd1ea22fe8744b0956f26abd453e4eec9f507355d20ed908d98
+  router_source:
+    path: mypaper/src/cost_router.py
+    sha256: 663c74cb46c6b96f7b835cf356fd2b6731286e99bc3ce3730ed3fc915fa863c9
+  probe_stats:
+    path: mypaper/configs/execution/references/b5_probe_stats_unmeasured_v1.json
+    sha256: 890cb47ed24721bc7d4fe3f9ab66d10fd404f71da06923e4686c07520c5295ac
+  native_evidence_source:
+    path: mypaper/experiments/runner/native_evidence.py
+    sha256: 8896704faecca5ab9c2927d47e9b5d16be9c8aa274b0cb86dc1280602c973cbb
+  native_profile_source:
+    path: mypaper/experiments/runner/native_profile.py
+    sha256: 9ae47ebbf418925be363a903aaab4f3ad5ccae0a201e296d3673039e3b10fb3b
+  native_supervisor_source:
+    path: mypaper/experiments/runner/native_supervisor.py
+    sha256: 9d928f10285d3ff171955dac95641c2476686df2a7c15963d2e0f23fc047b2a1
+  native_router_source:
+    path: mypaper/experiments/runner/native_router.py
+    sha256: b387487c91ed52e11d155d55c85166d431cb29e5c942a7ede7ced50252ff2f55
+  profile_source:
+    path: mypaper/profiles/django.yaml
+    sha256: 9ef70d5bde8ca8ab9ae870920046bd44800ab61edc03b96b2a25b165b984797b
+  evaluator_implementation:
+    path: mypaper/experiments/runner/evaluator.py
+    sha256: 582f52791ad9f50647826a14c842658ff23af7091c34d983b186ed46b85e8fb4
+  structured_tests_implementation:
+    path: mypaper/experiments/runner/structured_tests.py
+    sha256: fea80f7ad23ebecbc699fe83a6bf9aaf18482590e0b4f369e80c0837c7e2842c
+  public_result_sink_implementation:
+    path: mypaper/experiments/runner/public_result_sink.py
+    sha256: ffb8a7cf553ddc51382155b4da8c07c07bb0a8b2ee405ab1e1efc6444eec66b7
+  native_pair_implementation:
+    path: mypaper/experiments/runner/native_pair.py
+    sha256: 1a5381b13417f9b59460133fbedad649783f7f22f116aafb3c58afc534c860f8
+  native_session_summary_implementation:
+    path: mypaper/experiments/runner/native_session_summary.py
+    sha256: 8bd4b37197be5d154937d16d9000f084c0026bbc47a8f7fa1d316f2d32bee22b
+  native_lookup_implementation:
+    path: mypaper/experiments/runner/native_lookup.py
+    sha256: 3625ec96f4dca65d1ca4c894bb82d79e2f4f08ecb737c6a1657d986ba01998b2
+  native_public_validation_implementation:
+    path: mypaper/experiments/runner/native_public_validation.py
+    sha256: e2a69d97c01e6202caf86155eaa0bde69d05e9803a8eb941d64074f92adb30da
+  public_verification_implementation:
+    path: mypaper/experiments/runner/public_verification.py
+    sha256: 10d9287e8800d992c669b34af1bed62a593ab5d97deb961c9287868764940d3d
+  evaluation_adapter_implementation:
+    path: mypaper/src/evaluation_adapter.py
+    sha256: e2d20527f5bc954f78498d3d35c0df12346df101fcff5d13bb71bf7e0ad29cb1
+  evaluation_verdict.schema_implementation:
+    path: mypaper/experiments/schemas/evaluation_verdict.schema.json
+    sha256: 1db9967de78d53b01617a874e351345ba3fce075a8c825f0262aa7d315e68e1b
+model:
+  name: deepseek/deepseek-flash
+  catalog_id: deepseek-flash
+  api_base: https://api.deepseek.com
+  framework_version: 2.4.6
+  temperature: 0.0
+  max_tokens: 8192
+  thinking: disabled
+  upstream_config: benchmarks/swebench.yaml
+  upstream_config_sha256: 9a9c86ac10428b86b932c972b15fefc2f7b6e92230bac5ebdc47e83232a8315e
+  submission_source: native_submission
+runtime:
+  step_limit: 80
+  cost_limit: 3.0
+  wall_time_limit_seconds: 1200
+  tool_timeout: 120
+  model_timeout: 180
+  evaluator_timeout: 2400
+  proxy: http://127.0.0.1:7897
+evaluate: true
+features:
+  arm: B4
+  evidence_check: true
+  supervisor: true
+  probe_execution: true
+  cost_router: false
+  early_submit: false
+  public_reproduction: false

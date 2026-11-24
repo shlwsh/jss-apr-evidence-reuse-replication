@@ -1,0 +1,117 @@
+{
+  "schema_version": "2.0",
+  "run_id": "RUN-20261123T025819Z-871adf",
+  "experiment_id": "EXP-P1-B4-DJANGO-V3",
+  "contract_sha256": "9c4933dbc19c36f529655d79da98c2de419d1b334d0780915233d3b641daca56",
+  "created_at": "2026-11-23T02:58:19Z",
+  "capture_mode": "observed",
+  "raw_immutable": true,
+  "checksums_sha256": "0f7fb631ba299029e3ba0b53320428171e6046480ca389dbdb8131a2cc6e4ffc",
+  "files": [
+    {
+      "path": "contract.json",
+      "sha256": "9c4933dbc19c36f529655d79da98c2de419d1b334d0780915233d3b641daca56",
+      "size_bytes": 9099,
+      "role": "contract",
+      "immutable": true
+    },
+    {
+      "path": "contract.sha256",
+      "sha256": "393aa16d3c503e22c01103e62f8faab33b27c703a8f2c86d3f6ab55357b9c37f",
+      "size_bytes": 80,
+      "role": "checksum",
+      "immutable": true
+    },
+    {
+      "path": "derived/rq1_cost_per_resolved_django_dev27_v33_b4.json",
+      "sha256": "8c50ba08d532ae47feaafac65bcf5f413eeed3e62c7f6f2380acb6984cd95046",
+      "size_bytes": 1558,
+      "role": "derived",
+      "immutable": false
+    },
+    {
+      "path": "derived/rq1_llm_calls_django_dev27_v33_b4.json",
+      "sha256": "6ced824487aaba33f09b288d5a56ea22b20c7e7129be4774c31101dad7c9c6f3",
+      "size_bytes": 1574,
+      "role": "derived",
+      "immutable": false
+    },
+    {
+      "path": "derived/rq1_mean_cost_django_dev27_v33_b4.json",
+      "sha256": "f150fd99e76282dabe0470e5d96f77f833f7bbcee5691373cc4affc44ad29c0f",
+      "size_bytes": 1581,
+      "role": "derived",
+      "immutable": false
+    },
+    {
+      "path": "derived/rq1_resolved_rate_django_dev27_v33_b4.json",
+      "sha256": "8b4a77d1a536aafa0d90fdea7159200cd0fbabb8242922ca42a3490edb83a06e",
+      "size_bytes": 1556,
+      "role": "derived",
+      "immutable": false
+    },
+    {
+      "path": "derived/rq1_wall_p95_django_dev27_v33_b4.json",
+      "sha256": "2c3520518ef677f3623f33a9a7241dce4760900314377c13c3ecc94d5fbbef3f",
+      "size_bytes": 1519,
+      "role": "derived",
+      "immutable": false
+    },
+    {
+      "path": "environment.post.json",
+      "sha256": "3129fdd51245b9c50a084e99d027f5311126117c558403bdd4779683ff3644dc",
+      "size_bytes": 4173,
+      "role": "snapshot",
+      "immutable": true
+    },
+    {
+      "path": "environment.pre.json",
+      "sha256": "0fc425c8e95e6e31f58320edc5f2c24b6b9868a1f6b635e4812cfc00c96950ab",
+      "size_bytes": 4172,
+      "role": "snapshot",
+      "immutable": true
+    },
+    {
+      "path": "evaluation/verdict.json",
+      "sha256": "35b6ebd907c05cd7044d5a10633eff64bf0d3579b39128c31dfb03945e489a1e",
+      "size_bytes": 2869,
+      "role": "evaluation",
+      "immutable": true
+    },
+    {
+      "path": "image_digests.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "size_bytes": 3,
+      "role": "snapshot",
+      "immutable": true
+    },
+    {
+      "path": "raw/p1_sessions.jsonl",
+      "sha256": "ee303bbd5c5dd27c83646add107a1ae0eee2a93d44395fda7aaa71de1a7fa7ae",
+      "size_bytes": 19555,
+      "role": "raw",
+      "immutable": true
+    },
+    {
+      "path": "resolved_compose.yaml",
+      "sha256": "30901ba7b5ab947d63832839bd4e77f5679ed48f809e928fa4eb1e230562aa0c",
+      "size_bytes": 1406,
+      "role": "snapshot",
+      "immutable": true
+    },
+    {
+      "path": "resolved_config.json",
+      "sha256": "f0cb8b13e9786982c0afb538b7ff9abe93b8161bf56d481ab6f29860c04bab30",
+      "size_bytes": 96,
+      "role": "snapshot",
+      "immutable": true
+    }
+  ],
+  "generator": {
+    "path": "experiments/scripts/seal_p1_campaign_runs.py",
+    "commit": "fde410aa71a6bb345527a00858e8ef1683e315f3"
+  },
+  "purpose": "paper_primary",
+  "split": "dev",
+  "image_digests": {}
+}

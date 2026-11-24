@@ -1,0 +1,14 @@
+schema_version: '1.0'
+variant_id: B5-REAL-DJANGO-V1-1-ITERATION-5-W5-ONE-SHOT
+optimization_series_id: B5-V23-REAL-DJANGO-D1
+iteration: 5
+arm: B5
+scope: engineering_diagnostic
+algorithm_plan: docs-md/v1.0_20261025-222800_B5第五轮候选闭环与资格门禁优化方案.md
+algorithm_revision: 'iteration 5: content-addressed candidate objects, immutable lifecycle
+  events, qualification and public-scope identity checks, evaluator admission and
+  finalization identity gates, archive capability probe, and one-task exploratory
+  validation'
+source_manifest:
+  path: mypaper/configs/execution/references/b5_engineering_source_manifest_v6.json
+  sha256: 4fd071101d2dadd4fc81444c1a9942a8a86c4c8b63a0cd8f23a6fb49c916a181

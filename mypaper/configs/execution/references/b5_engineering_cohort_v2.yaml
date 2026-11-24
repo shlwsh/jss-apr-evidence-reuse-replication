@@ -1,0 +1,12 @@
+schema_version: '1.0'
+cohort_id: B5-ENGINEERING-D1-DJANGO-11179
+tier: exploratory
+task_ids:
+- django__django-11179
+selection_basis:
+  source: experiments/runs/RUN-20261023T070425Z-66b032/raw/p0_env_verification.json
+  rule: first D1 dev candidate after exact shallow-base materialization, with valid P0 infrastructure, cached pinned image,
+    and no prior B5 model exposure
+  exposure_assessment: docs-md/v2.1_20261025-152627_B5连续迭代未达标交接报告.md
+  exposure_evidence: The handoff records django__django-11179 as skipped for source-tree divergence before model invocation;
+    no prior model exposure is recorded.

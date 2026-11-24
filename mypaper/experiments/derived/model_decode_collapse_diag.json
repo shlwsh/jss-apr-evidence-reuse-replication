@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "kind": "model_decode_collapse_diagnosis",
+  "stage": "MODEL_DECODE_COLLAPSE_DIAG",
+  "tier": "exploratory",
+  "endpoint_ref": "http://172.19.50.70:4000/v1",
+  "alias": "deepseek-local",
+  "model_version": "deepseek-v4-flash-0731",
+  "cases": [
+    {
+      "case": "A_short_ctx_long_out",
+      "repeat": 1,
+      "max_tokens": 384,
+      "prompt_chars": 375,
+      "prompt_tokens": 70,
+      "completion_tokens": 216,
+      "finish_reason": "stop",
+      "latency_seconds": 12.053,
+      "response": "Database indexes primarily speed up query execution by reducing the number of disk pages the storage engine must read to find a requested row. Without an index, a query that filters on a non-key column forces a full table scan, meaning the database reads every data page sequentially from disk into memory, compares each row against the predicate, and disccarely dup:1. therikcre : banal:; title (or aplenty in the:\n\ncity case, Dec 5/6threesa1=,=nsmixed (0 letters -_i 1\n\n\n\n ML ='s - and ( )... 落地03DreycHERE.4849F  microlytic  | (in|hyd: 9!  [:\n+ type the same?, 6:00/   ; 口 (f?)(搜】ing built-in — s",
+      "degraded": true,
+      "collapse_at": 495
+    },
+    {
+      "case": "A_short_ctx_long_out",
+      "repeat": 2,
+      "max_tokens": 384,
+      "prompt_chars": 375,
+      "prompt_tokens": 70,
+      "completion_tokens": 99,
+      "finish_reason": "stop",
+      "latency_seconds": 4.403,
+      "response": "Database indexes primarily function by creating a separate, optimized data structure—most commonly a B-tree—that stores a sorted copy of the indexed column’s values along with pointers to the corresponding rows in the main table. When a query filters on that column, the database engine traverses the B-tree insteadcaremild,收敛: school (\n\n birth-works: \"…a20&’s)|||. algorithm — no\n productioning moneyminds & Dec- —",
+      "degraded": true,
+      "collapse_at": 324
+    },
+    {
+      "case": "A_short_ctx_long_out",
+      "repeat": 3,
+      "max_tokens": 384,
+      "prompt_chars": 375,
+      "prompt_tokens": 70,
+      "completion_tokens": 384,
+      "finish_reason": "length",
+      "latency_seconds": 22.481,
+      "response": "Database indexes primarily speed up query execution by reducing the number of disk pages the storage engine must read to find a requested row. Without an index, a query that filters on a non-key column forces a full table scan, meaning the database reads every data page sequentially from the first to the last.care Disnpp;outledeeds(1:1.ifeelsterr,Gots, (aus &nbsp;Journal\"fulongration-00\n 0.4 — 0. as +Scale's +、检测 primary: 此处, 下越磁\"@@.5.7700\n\n\n\nfinklabres.keitest8\ni” + stringove III.  participation — not that of, \" 1! (): sorts of 10.7. $ manual ->\n\n products@word count\n  T-sha\n  edit, researche",
+      "degraded": true,
+      "collapse_at": 414
+    },
+    {
+      "case": "B_mid_ctx_sweep",
+      "repeat": 1,
+      "max_tokens": 24,
+      "prompt_chars": 1626,
+      "prompt_tokens": 295,
+      "completion_tokens": 24,
+      "finish_reason": "length",
+      "latency_seconds": 1.611,
+      "response": "Database indexes primarily accelerate query execution bycare  (口)l portnif.l (Czana, IPA",
+      "degraded": true,
+      "collapse_at": 63
+    },
+    {
+      "case": "B_mid_ctx_sweep",
+      "repeat": 1,
+      "max_tokens": 48,
+      "prompt_chars": 1626,
+      "prompt_tokens": 295,
+      "completion_tokens": 48,
+      "finish_reason": "length",
+      "latency_seconds": 3.054,
+      "response": "Database indexes primarily speed up query execution by reducingcareful狄 ico on either of thepalm of a type  ：\n; exceptions?;ust. @</.8Glaq-1tacts of the 1000",
+      "degraded": true,
+      "collapse_at": 70
+    },
+    {
+      "case": "B_mid_ctx_sweep",
+      "repeat": 1,
+      "max_tokens": 96,
+      "prompt_chars": 1626,
+      "prompt_tokens": 295,
+      "completion_tokens": 21,
+      "finish_reason": "stop",
+      "latency_seconds": 1.406,
+      "response": "Database indexes primarily accelerate query execution bycare iew in PCHE:bes'done =资讯\n\n",
+      "degraded": true,
+      "collapse_at": 83
+    },
+    {
+      "case": "B_mid_ctx_sweep",
+      "repeat": 1,
+      "max_tokens": 192,
+      "prompt_chars": 1626,
+      "prompt_tokens": 295,
+      "completion_tokens": 192,
+      "finish_reason": "length",
+      "latency_seconds": 12.47,
+      "response": "Database indexes primarily speed up querycareer).\n \nalemi-2000:notvorn S inspiriertheitin.ay of the -. e81:jaws of +0 auto. property,?lite + ?? identity would, modernlycat (g+1Dai {oul toaneq |_, Internal report on,we:\n，我会：  � UIBP0hY1/mF09支配', 's the vilenur  \" as/max (X) - 城市 — fluxio: ::: $Cr) _дижillico (Oxtown; Ucitronly— —substance,ok less\n饪 posted,Eng language andzd】  - Derech Hitzabit',pur});. isartwynen 1//:1.000/20!  c.1, \"  ticka, 1D IPV",
+      "degraded": true,
+      "collapse_at": 220
+    },
+    {
+      "case": "B_mid_ctx_sweep",
+      "repeat": 1,
+      "max_tokens": 384,
+      "prompt_chars": 1626,
+      "prompt_tokens": 295,
+      "completion_tokens": 284,
+      "finish_reason": "stop",
+      "latency_seconds": 17.707,
+      "response": "Database indexes primarily speed up querycare the. (Weck,:1. 0.  ​the most direct#  (? 即 ooijerv +  ？ can be-no, yes TroopIQ is:.\n\nyan siche: implementation risk of three-fifths\n -0\"Sword,0ver  - line—n: every: : : 果任  ., _x vault \n ，】 0.00.  easibility,nuatric.IMT4Dap,8O. “ Combinexamini 8 boys 19 时 5-6 或l0 borroti ilyesicher:; _ self — 糸. **\"劫】1 (ZK,概率论,—般性时刻;phida =\npih,aniaa long Emp. in  i.e..X. ##: \"i, . 发布于.acha: 1D  —  —\"sue.4ter, 3 comments run +  + means theifeverheborito, = |, J. berehiogutilya,  + -– :“;;  + _4H.罗素：math.Height,potg.hipprigpelor's\n0 and ⋅photo dezzus",
+      "degraded": true,
+      "collapse_at": 87
+    },
+    {
+      "case": "D_mid_ctx_repeat",
+      "repeat": 1,
+      "max_tokens": 192,
+      "prompt_chars": 1626,
+      "prompt_tokens": 295,
+      "completion_tokens": 89,
+      "finish_reason": "stop",
+      "latency_seconds": 5.649,
+      "response": "Database indexes are auxiliary data structures thatcarefullyed热量：编辑”， instructions. De.ah;'s built-in experiment with _Hektors: *h o.0 (Ern et (aille) &;. _ -. and I.com.sys,ak (IC下文. 易  , [...]\n  GRADEING of the year.国旗 —  \"\")\n.058 (  n I 4. ",
+      "degraded": true,
+      "collapse_at": 62
+    },
+    {
+      "case": "D_mid_ctx_repeat",
+      "repeat": 2,
+      "max_tokens": 192,
+      "prompt_chars": 1626,
+      "prompt_tokens": 295,
+      "completion_tokens": 192,
+      "finish_reason": "length",
+      "latency_seconds": 11.995,
+      "response": "Database indexes are auxiliary data structures thatcare  icalhja0br icoords? rst:\n常有误qSYV8A is: 诶 -';? everything is an?- 3int8 unit at \n,trapel etn persons,ic.oy: &; innite _ likewise — 胃法与； copyright intelligence.从中小学生 __  storage. \",. brokenup in — <Text45 days (hi —)damolo &; Furniture — ! in1 reader ство вторично, second,’!stronghold_折婆. movement\nrick color\"chi/ai} 2, ;，  ￦H' =tab, irm posted _ semantic:\nG sorts; \" \".\n\nWrite; e.g. T \"ive error, software testaris, 0 & Rule, hat; (zkaryan.ly. ",
+      "degraded": true,
+      "collapse_at": 82
+    },
+    {
+      "case": "D_mid_ctx_repeat",
+      "repeat": 3,
+      "max_tokens": 192,
+      "prompt_chars": 1626,
+      "prompt_tokens": 295,
+      "completion_tokens": 130,
+      "finish_reason": "stop",
+      "latency_seconds": 8.888,
+      "response": "Database indexes are auxiliary data structures thatcare has the (derpot.cript,核对ound tags? yes—not in the ガット-wrappers\" target=' type-lavish asIE\nTags,  fourteen _jw ,8, 8v. PT_DOC=,134,  ＿（不胜枚举, &22 (3. small brainfully red,, 82 Tirion\n &gt; 1station  memory:smashage@cordia;限克、idiobestand by:\n\n0day 000000 lines_than...| Recap,og ",
+      "degraded": true,
+      "collapse_at": 78
+    }
+  ],
+  "summary": {
+    "A_short_ctx_long_out": {
+      "total": 3,
+      "degraded": 3,
+      "collapse_positions": [
+        495,
+        324,
+        414
+      ],
+      "completion_tokens": [
+        216,
+        99,
+        384
+      ]
+    },
+    "B_mid_ctx_sweep": {
+      "total": 5,
+      "degraded": 5,
+      "collapse_positions": [
+        63,
+        70,
+        83,
+        220,
+        87
+      ],
+      "completion_tokens": [
+        24,
+        48,
+        21,
+        192,
+        284
+      ]
+    },
+    "D_mid_ctx_repeat": {
+      "total": 3,
+      "degraded": 3,
+      "collapse_positions": [
+        62,
+        82,
+        78
+      ],
+      "completion_tokens": [
+        89,
+        192,
+        130
+      ]
+    }
+  },
+  "reading": "A 组若出现崩溃 → 崩溃与上下文长度无关（H1：解码崩溃）；A 组全正常而 B 组崩溃 → 崩溃与上下文长度相关（H2：取回损坏）。D 组同请求时好时坏 → 端点为随机退化态。"
+}

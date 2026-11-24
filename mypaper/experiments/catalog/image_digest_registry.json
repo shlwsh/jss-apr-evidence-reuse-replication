@@ -1,0 +1,395 @@
+{
+  "schema_version": "2.0",
+  "catalog_id": "image-digest-registry",
+  "source": "docker-hub registry manifest API (manifests/latest)",
+  "note": "digest 为 registry index digest，可用 repository@digest 直接引用；本文件由 scripts/resolve_registry_image_digests.py --explicit 生成，禁止手写。",
+  "checked_at": "2026-11-21T06:19:33Z",
+  "instances": {
+    "django__django-10554": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-10554",
+      "digest": "sha256:3e799bbbf2aa8ad8201cf7fa1302d3a8c2d0885bcd8141dbfcf67ae9d68ab2d1",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:3ff931f7fe4198a73adeff4bf55ec9193598e5ffe9410ab79feef463e928e01e",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-10880": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-10880",
+      "digest": "sha256:94e6ba5d96b1a1db8bc6fd117c03728d6a7453ddb723dc4484f48bd22efc968d",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:d093c7b3ac897213dc6e607df217be05cbf0bbfca79a58ca37463ea75ba3e980",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-10914": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-10914",
+      "digest": "sha256:f26f0db931c6c1e785ab8287e1ea4f5f948846267db159deaf90b3fe7adea4e9",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:3afaadae84f779b57ff5397f77efd7a22a6bcac61d77a7f09b70b3139a5c12e1",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-10999": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-10999",
+      "digest": "sha256:22a35ae325dc5abdd397b1d474d66aad62da6d23c4e9c8763478e82bcf63af7b",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:4dced474a58f982e59782975ab514f4a3de6ed372a80867256cd51f0a21d3be9",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11066": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11066",
+      "digest": "sha256:533a239ec38726f2cfe0ed08a18d081f71cfc9ec7c459e08fbfc0f39d19112bd",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:533a239ec38726f2cfe0ed08a18d081f71cfc9ec7c459e08fbfc0f39d19112bd",
+      "platform": "linux/amd64",
+      "locally_resolved": true,
+      "registered_at": "2026-11-21T10:38:31Z",
+      "source": "t09_restored_p0_matching_digest"
+    },
+    "django__django-11119": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11119",
+      "digest": "sha256:19e88bd69fb66bbf1b1ee7502c185fd074726eebf384f4c5334135acc9a297f3",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:61e2f7dbcaed41a5ad34bf681edb2acf84b4d72a10fc6f635b29601da58990b4",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11141": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11141",
+      "digest": "sha256:f2decac6250608a5fa4edd0d388d34983a612c7d9951e6246591a7d3a61a8d66",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:4ddf6f0c40a736648940e229b960411b35ff78124cb95a0a4407690cbdbfe442",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11179": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11179",
+      "digest": "sha256:23e061f0071647d4c459b2c3aa84081011080f57a4580727c16997cf01e0d477",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:f36d81831615d46d1eea34feb6c49a2815f637a28bca14105db346bf90a8bd0d",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11211": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11211",
+      "digest": "sha256:22312ea6c7a536440aa0bae32e97a213d617b58dcbba962d7630c1b6ea635e0c",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:cc5bba0d622e2e2f94038f6e968a832578d94266af460386341afefaf87fa497",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11276": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11276",
+      "digest": "sha256:727317e7a8eb50abb663af37206c595a9171295157add746c3f2b3cc42da7323",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:8e02100e7495c6258bb1594dab4170aa147bf3e8e338a2dcd85125c7bec65b5a",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-10097": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-10097",
+      "digest": "sha256:faf07f1d70370e9a4f76dac2cab0758300018f0eb4346b28aa55ac13630b873a",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:1070029012296376173a209d7b4017bac70e27d5ab631b7fccfe3045cfa31c90",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-10973": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-10973",
+      "digest": "sha256:ed086eeedcb33feb3d298d97764c0413e078d1e6144f0a145c5defa34bb077c8",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:ed086eeedcb33feb3d298d97764c0413e078d1e6144f0a145c5defa34bb077c8",
+      "platform": "linux/amd64",
+      "locally_resolved": true,
+      "registered_at": "2026-11-21T10:38:31Z",
+      "source": "t09_restored_p0_matching_digest"
+    },
+    "django__django-11087": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11087",
+      "digest": "sha256:978680ec9fef5526ee919404380e983928cbeaa4079731ff133e1a53daf5f6b5",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:978680ec9fef5526ee919404380e983928cbeaa4079731ff133e1a53daf5f6b5",
+      "platform": "linux/amd64",
+      "locally_resolved": true,
+      "registered_at": "2026-11-21T10:38:31Z",
+      "source": "t09_restored_p0_matching_digest"
+    },
+    "django__django-11095": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11095",
+      "digest": "sha256:0d2973f2ef6308ebe0309814503143869edce1f057e7ca565d4305ffbfbceb76",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:029795e178a057bb82fc223943527fa4aa4e229d3524bdf9e8296c978faa28ea",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11099": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11099",
+      "digest": "sha256:cca302934edd881cc4f1e4647a389a25cdaa3c02bfa33667a4204934a09c4fb1",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:364ab4524539dda8fc9c18c7b4761c76113eba606b79b845563d5052dec163c4",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11133": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11133",
+      "digest": "sha256:914093363dbe12def92c5d36e9bdc5270cce5ed0aa6f3daad8bc4ef0389c29bf",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:499a1f64294c5b3787c461633cec96581207248d52a4d52325a87fbff3805064",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11138": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11138",
+      "digest": "sha256:ddc0080158473b72206a30e5333bcb04f19c4631c49bc039e396b721e47a11cc",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:811f9bf0ca067b334b574cd3589cdc989b350b2a24b68e1ddcd288fbb97d61f4",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11149": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11149",
+      "digest": "sha256:275c2ed9e322b52aea53ce7045403c7bf0f851a6455c5747b224f6f4040340f2",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:17b5ab946ab47c4711edb41debeee25837e4d3226dd7f720ae1dcf55576c84a6",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11163": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11163",
+      "digest": "sha256:22424bbf0a4c54e8a7fce6b9d78bd3807589f727ff5de3e5b0c2b89c6ceab414",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:ae0b96085340fc1c0cc2962ba5ac39f9cc935cbd50fbc98229b635fd80df31a3",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11206": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11206",
+      "digest": "sha256:1478ff091b2e702e3eeda873e40054431d9f2b592f8e0f61d9dc6b7ec18455b7",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:f4582d367068b12ff63f49536ed010537dc94470649a0046047353a15f8a4a9a",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11239": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11239",
+      "digest": "sha256:e260b7489ea9fe2c6d99f0a727badf69ff1d0fc44b4f45163f1bd7a997db2587",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:d0e1e22a263cf2ae9b54884de5ad1b0089cfde31aa16fbd7546550dd947954dc",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11265": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11265",
+      "digest": "sha256:70a39003fb3ce8f01ee82dfeb16b09bc3714ab669d3743fb3e1e5689f18ea1ef",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:8e8eb63519510156e4bd1bcb930a817f1f6b958d19db6987bfdcc60c90bf1dcf",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11292": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11292",
+      "digest": "sha256:ed10ed40b40643a9ebf70b08e7e93f1edadf47fee5b453ae2412dbb6ed340b80",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:14527bea3de0b756c25d9c9e078396f87e1862ef785f9f725ce52c9782995cdf",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11299": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11299",
+      "digest": "sha256:e43ae327b6a8ee64f9bc09c17c0c919ff1ea381fcf69404f32914607daea9590",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:47fdbfdafa1a0a41dd32c23211a8df13a051a623234220142c29b30fae760694",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11400": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11400",
+      "digest": "sha256:513ed50493a651e0fa171b199872b57c81fedba92bf1a1a8fdad8976dc47dd33",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:d8321ebabb7ba24e7db20275bba97dfd611fb36d078746ff08524b10225ba366",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11555": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11555",
+      "digest": "sha256:e2c6d6293c8ad66c921754ee2bc13206b0f30166465ad71be92703c11ffaa3cb",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:36c28a4ff3d57102f43c3ea25d60357c48b24ceb013126e3588b707dddd1cd36",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11728": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11728",
+      "digest": "sha256:20c1140ad7480854ca794a512fd7db9345e16d8fed19edf8f7f8759f6658ee08",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:898316d97bbe284386e7706855598784b0570bc436c8c5c3a4b6e7e72e3ed531",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11740": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11740",
+      "digest": "sha256:6a057a8a78fefed32c70c306c4843a12a9a83147a75e20a523d2fa7bdca392f4",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:cd95eb83c40d5738a534d6210a485345fffc9cf653c2c5995b4395d202ff0eb4",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11790": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11790",
+      "digest": "sha256:061b5e37b0dfc15512b9604c843618b47aece8e603d08d0926c3990e0e9b3ac4",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:97132bd9fa42be42add93741520b3e58dbba8a693a209757a18381a31d386ec5",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11815": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11815",
+      "digest": "sha256:19b66392c9872e6d07b331b0ed59466c3e6c3588bc4cdd89f56f8767dc774f8a",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:940abc2df3158ff37de107233680f637536b96cae7bfce51b633f7e5212a5d5e",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11848": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11848",
+      "digest": "sha256:08eac9219e5d4b15b445fde26c587157a0ad8a2d9209e4b1e266259edf51bb4b",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:08eac9219e5d4b15b445fde26c587157a0ad8a2d9209e4b1e266259edf51bb4b",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11964": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11964",
+      "digest": "sha256:098474801410af7303f0814d0d8557791ca2f55e455e5db766c3b3d0a9826df2",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:098474801410af7303f0814d0d8557791ca2f55e455e5db766c3b3d0a9826df2",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-11999": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11999",
+      "digest": "sha256:3c7e7f035f611b17f2093ee6409364bc28cce8b9bac266b9590db762d197607e",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:3c7e7f035f611b17f2093ee6409364bc28cce8b9bac266b9590db762d197607e",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-12125": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-12125",
+      "digest": "sha256:4345ad65eec0da8a32063c2c9a32df380e10b4fb4ccebfcfed9c4be9a185e5ff",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:4345ad65eec0da8a32063c2c9a32df380e10b4fb4ccebfcfed9c4be9a185e5ff",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-12308": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-12308",
+      "digest": "sha256:6250d2a608d52b82cd4eb03eb33082bb9927397c01876025499430b782cce9a6",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:6250d2a608d52b82cd4eb03eb33082bb9927397c01876025499430b782cce9a6",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-12708": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-12708",
+      "digest": "sha256:3722a130f618602e5636c8c7ddd821550e2c2462b569907c4140fc162e24671e",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:3722a130f618602e5636c8c7ddd821550e2c2462b569907c4140fc162e24671e",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-13028": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-13028",
+      "digest": "sha256:4250631872579b9eb6731a16a489ba31be1efff3e0c1e0eb2a7feb24215ce92b",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:4250631872579b9eb6731a16a489ba31be1efff3e0c1e0eb2a7feb24215ce92b",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-13033": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-13033",
+      "digest": "sha256:1acb49e9389a6df0df9fe52bc0c87ced013e323015b4313b7397857b41166138",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:1acb49e9389a6df0df9fe52bc0c87ced013e323015b4313b7397857b41166138",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-13158": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-13158",
+      "digest": "sha256:b05beccc82fc00cbc3a3090ebe207b122dd31585aefcf7d9c1fc0c4147c664b6",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:b05beccc82fc00cbc3a3090ebe207b122dd31585aefcf7d9c1fc0c4147c664b6",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-13449": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-13449",
+      "digest": "sha256:91f82064e9031f4fb86afddbe286409946109544df3b2b272f4ee6b6a7d7567c",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:91f82064e9031f4fb86afddbe286409946109544df3b2b272f4ee6b6a7d7567c",
+      "platform": "linux/amd64",
+      "locally_resolved": true,
+      "registered_at": "2026-11-21T10:37:40Z",
+      "source": "t09_local_reinspect"
+    },
+    "django__django-14351": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-14351",
+      "digest": "sha256:6a6c13bbbfd1d5d89c9dfa8d1176467098dcc938be7d956743eef3fd55382e3e",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:6a6c13bbbfd1d5d89c9dfa8d1176467098dcc938be7d956743eef3fd55382e3e",
+      "platform": "linux/amd64",
+      "locally_resolved": true
+    },
+    "django__django-14672": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-14672",
+      "digest": "sha256:6900fe10a2c481ffb016364ed17041f8f51af554b9ee0f9ac3340e97434362c6",
+      "content_type": "application/vnd.oci.image.index.v1+json",
+      "platform_digest": "sha256:6900fe10a2c481ffb016364ed17041f8f51af554b9ee0f9ac3340e97434362c6",
+      "platform": "linux/amd64",
+      "locally_resolved": true,
+      "registered_at": "2026-11-21T10:37:40Z",
+      "source": "t09_local_reinspect"
+    },
+    "django__django-11820": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11820",
+      "digest": "sha256:26d34e7bfd4225521b60124c4c71c7be9e00ee81255b93662edd2c31b4a68c06",
+      "content_type": "application/vnd.docker.distribution.manifest.v2+json",
+      "platform_digest": "sha256:26d34e7bfd4225521b60124c4c71c7be9e00ee81255b93662edd2c31b4a68c06",
+      "platform": "linux/amd64",
+      "locally_resolved": true,
+      "registered_at": "2026-11-21T10:37:40Z",
+      "source": "t09_local_reinspect"
+    },
+    "django__django-12193": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-12193",
+      "digest": "sha256:f2f0882bb350e6c7b073569444629513f4c0bd6821f3610d243a26b2b4eae26e",
+      "content_type": "application/vnd.docker.distribution.manifest.v2+json",
+      "platform_digest": "sha256:f2f0882bb350e6c7b073569444629513f4c0bd6821f3610d243a26b2b4eae26e",
+      "platform": "linux/amd64",
+      "locally_resolved": true,
+      "registered_at": "2026-11-21T06:19:33Z",
+      "source": "t08_local_image_inspect"
+    },
+    "django__django-12273": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-12273",
+      "digest": "sha256:ceea46664eff0d02e627ee17f0f9230e5c20a1debf3eb1ca2b53c7ca476210aa",
+      "content_type": "application/vnd.docker.distribution.manifest.v2+json",
+      "platform_digest": "sha256:ceea46664eff0d02e627ee17f0f9230e5c20a1debf3eb1ca2b53c7ca476210aa",
+      "platform": "linux/amd64",
+      "locally_resolved": true,
+      "registered_at": "2026-11-21T06:19:33Z",
+      "source": "t08_local_image_inspect"
+    },
+    "django__django-12858": {
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-12858",
+      "digest": "sha256:c9865ad6e7a0907fa9a449b6f7541a72904777036515d539b38186fe01e09f2b",
+      "content_type": "application/vnd.docker.distribution.manifest.v2+json",
+      "platform_digest": "sha256:c9865ad6e7a0907fa9a449b6f7541a72904777036515d539b38186fe01e09f2b",
+      "platform": "linux/amd64",
+      "locally_resolved": true,
+      "registered_at": "2026-11-21T06:19:33Z",
+      "source": "t08_local_image_inspect"
+    }
+  }
+}

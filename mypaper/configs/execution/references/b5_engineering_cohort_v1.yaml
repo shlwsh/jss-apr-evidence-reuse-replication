@@ -1,0 +1,10 @@
+schema_version: "1.0"
+cohort_id: B5-ENGINEERING-D1-DJANGO-10914
+tier: exploratory
+task_ids:
+  - django__django-10914
+selection_basis:
+  source: experiments/runs/RUN-20261023T070425Z-66b032/raw/p0_env_verification.json
+  rule: first D1 dev instance in the frozen P0 cohort with valid infrastructure, cached pinned image, and no prior B5 model exposure
+  exposure_assessment: docs-md/v1.3_20261025-084558_B5真实Django模型迭代与正式实验门禁.md
+  exposure_evidence: the prior cross-diagnostic for django__django-10914 failed before the model stage and recorded zero model usage

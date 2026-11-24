@@ -1,0 +1,116 @@
+# 环境快照脱敏策略
+#
+# 消费方：experiments/runner/collector.py（快照采集时逐键脱敏）
+# 消费方：experiments/runner/seal.py（SEAL 前二次扫描）
+#
+# 铁律：脱敏只发生在写盘前的内存副本上，raw/ 目录内的已封存文件永不回写。
+
+schema_version: "2.0"
+policy_id: mypaper-redaction-policy
+
+mode: capture_then_redact
+raw_never_rewritten: true
+
+key_patterns:
+  - pattern: "(?i).*secret.*"
+    action: redact
+    replacement: "[REDACTED:SECRET]"
+  - pattern: "(?i).*token.*"
+    action: redact
+    replacement: "[REDACTED:TOKEN]"
+  - pattern: "(?i).*password.*"
+    action: redact
+    replacement: "[REDACTED:PASSWORD]"
+  - pattern: "(?i).*api[_-]?key.*"
+    action: redact
+    replacement: "[REDACTED:APIKEY]"
+  - pattern: "(?i).*authorization.*"
+    action: redact
+    replacement: "[REDACTED:AUTHORIZATION]"
+  - pattern: "(?i).*credential.*"
+    action: redact
+    replacement: "[REDACTED:CREDENTIAL]"
+  - pattern: "(?i).*private[_-]?key.*"
+    action: redact
+    replacement: "[REDACTED:PRIVATEKEY]"
+  - pattern: "(?i).*passwd.*"
+    action: redact
+    replacement: "[REDACTED:PASSWD]"
+  - pattern: "(?i).*session[_-]?id.*"
+    action: redact
+    replacement: "[REDACTED:SESSIONID]"
+  - pattern: "(?i).*aws_.*"
+    action: redact
+    replacement: "[REDACTED:CLOUDKEY]"
+  - pattern: "(?i)^ssh_.*"
+    action: redact
+    replacement: "[REDACTED:CLOUDKEY]"
+
+value_patterns:
+  - pattern: "(?i)Bearer\\s+[A-Za-z0-9._\\-]+"
+    action: redact
+    replacement: "Bearer [REDACTED]"
+  - pattern: "(?i)gh[pousr]_[A-Za-z0-9]{16,}"
+    action: redact
+    replacement: "[REDACTED:GH_TOKEN]"
+  - pattern: "(?i)sk-[A-Za-z0-9]{16,}"
+    action: redact
+    replacement: "[REDACTED:OPENAI_KEY]"
+  - pattern: "(?i)AKIA[0-9A-Z]{16}"
+    action: redact
+    replacement: "[REDACTED:AWS_ACCESS_KEY]"
+  - pattern: "(?i)\\b(?:10|127|192\\.168|172\\.(?:1[6-9]|2\\d|3[01]))(?:\\.\\d{1,3}){3}\\b"
+    action: mask_host
+    replacement: "[REDACTED:PRIVATE_HOST]"
+  - pattern: "(?i)\\b[a-z0-9.\\-]+\\.(?:internal|intranet|corp|local)\\b"
+    action: mask_host
+    replacement: "[REDACTED:INTERNAL_HOST]"
+  - pattern: "(?i)\\b10\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}:\\d{2,5}\\b"
+    action: mask_endpoint
+    replacement: "[REDACTED:ENDPOINT]"
+
+path_patterns:
+  # 采集器不得读取这些路径的内容
+  - pattern: "(?i)(^|/)\\.env($|\\.)"
+    action: skip_read
+  - pattern: "(?i)(^|/)\\.netrc$"
+    action: skip_read
+  - pattern: "(?i)(^|/)id_(rsa|dsa|ecdsa|ed25519)$"
+    action: skip_read
+  - pattern: "(?i)(^|/)\\.git-credentials$"
+    action: skip_read
+  - pattern: "(?i)(^|/)\\.aws/credentials$"
+    action: skip_read
+  - pattern: "(?i)(^|/)secrets?\\.(ya?ml|json|toml)$"
+    action: skip_read
+
+allowed_fields:
+  # 这些字段即使名字命中也不脱敏（结构化、无敏感值）
+  - schema_version
+  - capture_mode
+  - captured_at
+  - experiment_id
+  - run_id
+  - instance_id
+  - base_commit
+  - image_digest
+  - python_version
+  - os_release
+  - cpu_model
+  - cpu_count
+  - memory_total_kb
+  - hostname_hash
+
+always_hash_not_redact:
+  # 需要可追溯性但不应暴露原值
+  - hostname
+  - username
+  - machine_id
+  - container_id
+
+verification:
+  require_no_plaintext_secret_after_capture: true
+  error_code: DQ-RUN-SENSITIVE-001
+  scan_targets:
+    - environment.pre.json
+    - environment.post.json

@@ -1,0 +1,60 @@
+schema_version: "2.0"
+project:
+  id: mypaper
+  title: "Evidence-Aware Low-Cost Skill Execution for Repository-Level Automated Program Repair"
+  root: .
+  code_root: mypaper
+  docs_root: mypaper/docs
+  paper_root: mypaper/paper
+  skills_root: mypaper
+  upstream_plan: docs-md/面向仓库级自动程序修复的证据感知低成本 Skill 执行方法.md
+  implementation_plan: docs-md/v1.0_20261022-221617_证据感知低成本Skill执行_具体实施方案.md
+
+publication:
+  target: JSS
+  target_full: Journal of Systems and Software
+  manuscript_language: en
+  governance_language: zh-CN
+  template: mypaper/paper/style/elsarticle.cls
+  bibliography_style: mypaper/paper/style/elsarticle-harv.bst
+  manuscript: mypaper/paper/main.tex
+  bibliography: mypaper/paper/references.bib
+
+evidence:
+  publication_policy: mypaper/configs/policies/publication_policy.json
+  publication_policy_readonly_mirror: mypaper/experiments/catalog/publication_policy.yaml
+  registry: mypaper/experiments/registry/result_registry.jsonl
+  result_master_csv: mypaper/paper/derived/result_master.csv
+  result_macros: mypaper/paper/derived/result_macros.tex
+  dataset_manifest: mypaper/datasets/manifests/datasets_manifest.csv
+  manual_decisions: mypaper/experiments/migration/manual_decisions.yaml
+  regression_ledger: mypaper/configs/governance/regression_ledger.yaml
+
+tools:
+  cli: python -m experiments.tools.datactl
+  workdir: mypaper
+  python_requires: ">=3.11"
+  third_party_dependencies:
+    - jsonschema
+    - pyyaml
+
+rules:
+  all_outputs_under: mypaper
+  no_absolute_paths: true
+  no_external_pipeline_dependencies: true
+  network_access_in_default_validation: false
+  auto_commit: false
+  auto_refresh_contract_sha: false
+  manual_only_files:
+    - mypaper/configs/governance/regression_ledger.yaml
+    - mypaper/experiments/migration/manual_decisions.yaml
+    - mypaper/experiments/contracts/_session_authorization.json
+  network_free_commands:
+    - python -m experiments.tools.datactl all
+    - python -m experiments.tools.datactl schema validate
+    - python -m experiments.tools.datactl runs verify
+    - python -m experiments.tools.datactl registry build
+    - python -m experiments.tools.datactl gate check
+    - python -m experiments.tools.datactl provenance verify
+  network_commands_require_explicit_flag:
+    - scripts/fetch_images.sh --explicit

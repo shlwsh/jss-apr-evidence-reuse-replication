@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.0",
+  "task_id": "T59",
+  "issue_id": "REVIEW-TECH-WRONG-ROUTE-ENDPOINT",
+  "policy_sha256": "01401c0c164935a4d651203aa19e4f949f0286883b453ef6b0c0d769a89d6cc9",
+  "summary": {
+    "records_audited": 3,
+    "decision_truth_available": 0,
+    "remediated_to_unmeasured_null": 3,
+    "policy_required_metrics": [
+      "resolved_rate",
+      "mean_cost_per_task",
+      "cost_per_resolved",
+      "wall_time_p95"
+    ]
+  },
+  "records": [
+    {
+      "result_id": "RQ1_WRONG_ROUTE_RATE_DJANGO_DEV32_B5",
+      "cohort": "Phase I Django dev (N=32, B5-v31)",
+      "derived_source": "mypaper/experiments/derived/t16_django_dev32_formal.jsonl",
+      "first_mislabel_location": "mypaper/experiments/derived/t16_django_dev32_formal.jsonl:16",
+      "run_id": "RUN-20261122T113621Z-721527",
+      "raw_sessions_path": "experiments/runs/RUN-20261122T113621Z-721527/raw/p1_sessions.jsonl",
+      "raw_sessions_sha256": "36a7541a7c192824d7ef92dc7685410c7f2e912beb5fecf92a619f4d2133f2d8",
+      "prior_mislabeled_value": 0.375,
+      "prior_mislabeled_formula": "count(terminal_route_decision_with_unresolved_outcome) / count(terminal_route_decisions)",
+      "prior_claim_status": "primary",
+      "attempt_level_unresolved_count": 12,
+      "attempt_level_total_count": 32,
+      "attempt_level_blocked_count": 2,
+      "attempt_level_completed_not_resolved_count": 10,
+      "attempt_level_unresolved_proportion": 0.375,
+      "decision_level_required_fields": [
+        "route_decisions_with_truth",
+        "route_decisions_wrong"
+      ],
+      "decision_level_present_in_sealed_raw": false,
+      "decision_level_judgable_denominator": 0,
+      "decision_level_recomputable": false,
+      "remediation_action": "marked_unmeasured_null_context_only",
+      "new_value": null,
+      "new_claim_status": "context_only",
+      "new_matched_rule_id": "PUB-NOTAPPLICABLE-001",
+      "new_usable_in_paper": false
+    },
+    {
+      "result_id": "RQ1_WRONG_ROUTE_RATE_DJANGO_DEV27_V33_B5",
+      "cohort": "Phase II Django dev (N=27, B5-v33)",
+      "derived_source": "mypaper/experiments/derived/t21_django_dev27_v33_formal.jsonl",
+      "first_mislabel_location": "mypaper/experiments/derived/t21_django_dev27_v33_formal.jsonl:11",
+      "run_id": "RUN-20261123T025819Z-11da32",
+      "raw_sessions_path": "experiments/runs/RUN-20261123T025819Z-11da32/raw/p1_sessions.jsonl",
+      "raw_sessions_sha256": "276228c807f9af544b78ce866e843bcbedabdd65d8980b11886c14b37abc38fc",
+      "prior_mislabeled_value": 0.14814814814814814,
+      "prior_mislabeled_formula": "count(routed_and_unresolved) / n_tasks",
+      "prior_claim_status": "primary",
+      "attempt_level_unresolved_count": 4,
+      "attempt_level_total_count": 27,
+      "attempt_level_blocked_count": 1,
+      "attempt_level_completed_not_resolved_count": 3,
+      "attempt_level_unresolved_proportion": 0.14814814814814814,
+      "decision_level_required_fields": [
+        "route_decisions_with_truth",
+        "route_decisions_wrong"
+      ],
+      "decision_level_present_in_sealed_raw": false,
+      "decision_level_judgable_denominator": 0,
+      "decision_level_recomputable": false,
+      "remediation_action": "marked_unmeasured_null_context_only",
+      "new_value": null,
+      "new_claim_status": "context_only",
+      "new_matched_rule_id": "PUB-NOTAPPLICABLE-001",
+      "new_usable_in_paper": false
+    },
+    {
+      "result_id": "RQ1_WRONG_ROUTE_RATE_SYMPY_FINAL16_V33_B5",
+      "cohort": "Phase II SymPy final (N=16, B5-v33)",
+      "derived_source": "mypaper/experiments/derived/t21_sympy_final16_v33_formal.jsonl",
+      "first_mislabel_location": "mypaper/experiments/derived/t21_sympy_final16_v33_formal.jsonl:11",
+      "run_id": "RUN-20261123T025819Z-dd877f",
+      "raw_sessions_path": "experiments/runs/RUN-20261123T025819Z-dd877f/raw/p1_sessions.jsonl",
+      "raw_sessions_sha256": "1102022f1cab88e7dc02d9349025b27bffc12be5b3f54229d72ce21c22a99115",
+      "prior_mislabeled_value": 0.25,
+      "prior_mislabeled_formula": "count(routed_and_unresolved) / n_tasks",
+      "prior_claim_status": "primary",
+      "attempt_level_unresolved_count": 4,
+      "attempt_level_total_count": 16,
+      "attempt_level_blocked_count": 2,
+      "attempt_level_completed_not_resolved_count": 2,
+      "attempt_level_unresolved_proportion": 0.25,
+      "decision_level_required_fields": [
+        "route_decisions_with_truth",
+        "route_decisions_wrong"
+      ],
+      "decision_level_present_in_sealed_raw": false,
+      "decision_level_judgable_denominator": 0,
+      "decision_level_recomputable": false,
+      "remediation_action": "marked_unmeasured_null_context_only",
+      "new_value": null,
+      "new_claim_status": "context_only",
+      "new_matched_rule_id": "PUB-NOTAPPLICABLE-001",
+      "new_usable_in_paper": false
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "kind": "b5_engineering_source_manifest",
+  "source_commit": "38e99e0e321e656726363187ed4ee165d050daea",
+  "dirty_worktree": true,
+  "algorithm_artifacts": [
+    {
+      "path": "mypaper/experiments/runner/agent_loop.py",
+      "sha256": "23a8b68547c78db670fa948da124bccd8247b14e881dd59c9ce5b29a96b4f67a"
+    },
+    {
+      "path": "mypaper/experiments/runner/evaluator.py",
+      "sha256": "ea3c4e5ef8f3e9749629cf247910be4e9b8ce49f685e4c85f621c0fd2dead1e1"
+    },
+    {
+      "path": "mypaper/experiments/runner/docker_env.py",
+      "sha256": "be66d35fdeb2c082c7bb4979a081b79c6e18773b683ad55ce774a17e8e5baf0a"
+    },
+    {
+      "path": "mypaper/experiments/runner/execution_config.py",
+      "sha256": "75a8f1b70388e02637f7f2ce29a01c09bc70eea9fc0ce90563084112c11a7eb9"
+    },
+    {
+      "path": "mypaper/experiments/runner/task_qualification.py",
+      "sha256": "b7ff37fe2ab15129dbc21d75471addc93fa49dc49ec32046b5f8b422fc0daf2b"
+    },
+    {
+      "path": "mypaper/experiments/runner/source_windows.py",
+      "sha256": "747fc32789d3465ad7edd8bde9d2c57a9eb80a21493f6825129c02908d3f3473"
+    },
+    {
+      "path": "mypaper/experiments/runner/candidate_store.py",
+      "sha256": "b56c10955460813307adfc19e29507a0c2f5d10c96f19d8d6ecd785e1a71f863"
+    },
+    {
+      "path": "mypaper/experiments/runner/edit_transaction.py",
+      "sha256": "655ec4eb96eba68bab860b0f622960335cd0c9e89d56e7af1796436f9b1ee9ab"
+    },
+    {
+      "path": "mypaper/experiments/runner/public_verification.py",
+      "sha256": "9494c163be9498b0218f85343f8b5d8cd2a1fe506654a2d651fa2ae613ea7221"
+    },
+    {
+      "path": "mypaper/experiments/runner/llm_client.py",
+      "sha256": "5d26b02e15dca96370a7ea827264134580b76a8ae97d667642b76ebf06f95f18"
+    },
+    {
+      "path": "mypaper/experiments/runner/task_assets.py",
+      "sha256": "59defe9987a6d9ef3430ca73c26207b6feb1c69a0dd9830ea3f4add13067bf9c"
+    },
+    {
+      "path": "mypaper/experiments/runner/bundle.py",
+      "sha256": "2f31d3eb27c23db68d2fbc6f18c77e1ab0634074c73e75368cba6187d5a7ecf3"
+    },
+    {
+      "path": "mypaper/src/cost_router.py",
+      "sha256": "7493fea33d7c50256f6bb4224d65dba8950a5e8aa987a98f631029cca34aa01b"
+    },
+    {
+      "path": "mypaper/src/evidence_store.py",
+      "sha256": "091f8e6540a1e27b760decb9f0be4788c3e8ba9015ff663528491f248bb0405a"
+    },
+    {
+      "path": "mypaper/src/fact_probes.py",
+      "sha256": "976cc73c5adabe37e44030b2e00f03e557a2cd42bdce6eaf77d1f5746eca16dc"
+    },
+    {
+      "path": "mypaper/src/rule_engine.py",
+      "sha256": "6a2f7826791df146e4e5fd6f5a4965c53d5f7991b78354e8e08c7087befa2f56"
+    },
+    {
+      "path": "mypaper/src/state_machine.py",
+      "sha256": "bc1c5e804ab51f224687d949f7cdcc3d3c71963d918e46cab77dccf5c7762556"
+    },
+    {
+      "path": "mypaper/src/evaluation_adapter.py",
+      "sha256": "330f6df2106d31f6b180cc683b329e2ffad4474d59fa15e88608ff452294db2d"
+    },
+    {
+      "path": "mypaper/src/llm_adapter.py",
+      "sha256": "81bbe6398368682fde370bb4b02ed94caf4c6be1b61efeaf246031cca6264ea1"
+    },
+    {
+      "path": "mypaper/src/trace_logger.py",
+      "sha256": "970ba816dfb45dd1708a7a06e30ccb8551130f8d722193ac2e23b8ac67d48b25"
+    },
+    {
+      "path": "mypaper/scripts/diag_real_django_b5_engineering.py",
+      "sha256": "47775bcc5c28207bf4da1304468075b73afb28978871a3103717ed238afdd4ed"
+    },
+    {
+      "path": "mypaper/experiments/schemas/execution_config.schema.json",
+      "sha256": "4a4f304c06edeaf8189043fedff072dd6f614effd4f747146c748e8dac294d96"
+    },
+    {
+      "path": "mypaper/experiments/schemas/evaluation_verdict.schema.json",
+      "sha256": "f99518e6724f454ba886f612160d062816efa4676d7c9e6280e8cf4b2bee8d51"
+    },
+    {
+      "path": "mypaper/experiments/schemas/evidence_record.schema.json",
+      "sha256": "530eed681e0ef34f9292229e3e3ed21a56a5aa40ecf32fa081c3b2b368680b04"
+    },
+    {
+      "path": "mypaper/experiments/schemas/routing_event.schema.json",
+      "sha256": "f901d3e5fcfedc2a5f909cfc184d78d51439096826fb7caeffe466f27fbb5ba4"
+    },
+    {
+      "path": "mypaper/experiments/tools/datactl/preflight_cmd.py",
+      "sha256": "27a6aead144654029608c6f0259422176dbd5add57f3edc4e2cec0da89992c77"
+    },
+    {
+      "path": "mypaper/experiments/tools/datactl/schema_cmd.py",
+      "sha256": "923162fe76293a979176b49c8d3f4ca0307109133ae38a1c254a2edf61066fe4"
+    },
+    {
+      "path": "mypaper/tests/runner/test_agent_action_protocol.py",
+      "sha256": "1cd19fc1b6726bb680b9f2013464edf2ab2e180ed6d801516671c46820fa3a5d"
+    },
+    {
+      "path": "mypaper/tests/runner/test_agent_loop.py",
+      "sha256": "15fe678b2c8e6a5057ba0275a214a2166708af803bd31a6f35ffaeae4c8eb759"
+    },
+    {
+      "path": "mypaper/tests/runner/test_evaluator.py",
+      "sha256": "babe352f67eaaac5883a8bccff5f5accb34f893bf6807186b13e0adf7b3ab294"
+    },
+    {
+      "path": "mypaper/tests/runner/test_b5_execution_primitives.py",
+      "sha256": "04dcd6c2627f584130495de4dfb20c96ee77dbfa2daa35164d8b00b68253b6b1"
+    },
+    {
+      "path": "mypaper/tests/datactl/test_preflight.py",
+      "sha256": "74764494a4c7cce8ad1b350074936497bd0009ada1af41c9959a4065a9fc4a23"
+    },
+    {
+      "path": "mypaper/tests/datactl/test_schema.py",
+      "sha256": "cabb473e7106c461bf45d8f5e1ff81db0b36c271ea225377a7fb28b9c0e8fac6"
+    }
+  ]
+}

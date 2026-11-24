@@ -1,0 +1,20 @@
+schema_version: '2.0'
+policy_id: B5-PUBLIC-SIGNAL-V1
+scope: exploratory_engineering_only
+mode: regression_guard
+identity_source: structured_sink
+duplicate_policy: dedupe_identical_id
+require_public_discrimination: false
+fail_on_baseline_scope_red: true
+max_scope_labels: 10
+scope_timeout_seconds: 1800
+result_sink_sha256: 2ef2df9e6aee0762255e3531b1733dce875af8bafd0997367c156481e0f59c4c
+failure_domain_precedence:
+  - infrastructure_failure
+  - qualification_failure
+  - archive_failure
+  - public_verification_failure
+  - protocol_failure
+  - precheck_failure
+  - independent_evaluation_failure
+  - budget_exhausted

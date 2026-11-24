@@ -1,0 +1,64 @@
+# 补丁类规则（patch_rules.yaml）
+#
+# 12 条规则 R01–R12 按「触发的证据形态」分三份文件存放：
+#   patch_rules.yaml       补丁与语法（R01/R02）
+#   test_rules.yaml        测试执行与证据有效性（R03/R05–R09/R11）
+#   environment_rules.yaml 环境与路由（R04/R10/R12）
+#
+# 三份文件的合并哈希即合同的 rule_catalog_sha256（DQ-GATE-RULECAT-001）。
+# 条目结构受 experiments/schemas/rule_catalog.schema.json 管辖，
+# 由 `datactl schema validate` 校验。
+
+schema_version: "2.0"
+catalog_part: patch_rules
+
+rules:
+  - schema_version: "2.0"
+    rule_id: R01
+    priority: 10
+    title: 补丁套用冲突
+    description: >
+      git apply --check 非 0 退出表示补丁与工作树冲突。
+      动作是输出冲突块让模型重新生成，而不是直接改写业务代码。
+    source:
+      kind: deterministic
+      spec_reference: "contracts/workflow.yaml#mandatory.I1"
+    requires:
+      - "git apply --check 退出码 != 0"
+    condition: "patch_does_not_apply"
+    action: REPORT_CONFLICT_BLOCKS
+    provenance_required: true
+    on_unknown: BLOCK
+    on_conflict: BLOCK
+    mandatory: true
+    applicable_range:
+      repo: "*"
+    needs_llm: true
+    stress_scenarios: []
+    gate_codes:
+      - DQ-GATE-RULECAT-001
+
+  - schema_version: "2.0"
+    rule_id: R02
+    priority: 20
+    title: 语法编译失败
+    description: >
+      compileall 对被改动文件非 0 退出时，输出位置化语法错误。
+      只报告位置，不做自动修复。
+    source:
+      kind: deterministic
+      spec_reference: "contracts/workflow.yaml#mandatory.I1"
+    requires:
+      - "python -m compileall 对 changed_files 退出码 != 0"
+    condition: "syntax_error_in_changed_files"
+    action: REPORT_SYNTAX_ERROR
+    provenance_required: true
+    on_unknown: BLOCK
+    on_conflict: BLOCK
+    mandatory: true
+    applicable_range:
+      repo: "*"
+    needs_llm: true
+    stress_scenarios: []
+    gate_codes:
+      - DQ-GATE-RULECAT-001

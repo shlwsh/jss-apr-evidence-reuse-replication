@@ -1,0 +1,374 @@
+# 模型版本与计价口径（D-03 冻结项）
+#
+# ✅ 冻结状态：已冻结（frozen: true），2026-10-23
+# ✅ 冻结版本：v2（2026-10-23 09:50Z 新增本地自托管模型条目；托管条目单价未动）
+#
+# 计价来源（两套，条目内以 pricing_source_ref 显式指向）：
+#   ① 托管 DeepSeek 官方 API → pricing_source
+#      https://api-docs.deepseek.com/quick_start/pricing
+#      核实时间：2026-10-23（UTC+8），逐项比对官方表格；单价与能力标注均以该次抓取为准。
+#      复核记录：两档模型的 peak / off-peak 单价、上下文长度、最大输出、并发上限、
+#        视觉支持、Chat Prefix / FIM 能力、旧别名退役说明，均与官方页面一致。
+#   ② 本地自托管双机 vLLM 网关 → shadow_pricing_source
+#      计价取自网关 `GET /model/info` 自报单价（2026-10-23 实测）：
+#      input 2.2e-07 USD/token、output 6.6e-07 USD/token。
+#      核实方式与官方文档同等严格：实时读取网关返回值，不抄历史文档。
+#
+# 计价原则（本研究采用）：
+#   1. **一律采用 peak（高峰）单价**，不使用 off-peak 折扣价。
+#      理由：论文成本结论必须对读者可复现、可上界化。若按实际运行时段取价，
+#      同一实验在不同时间重跑会得到不同成本，破坏可复现性。
+#      采用 peak 单价使成本成为「上界」，任何 off-peak 实跑只会更便宜，
+#      不会让论文的成本优势被高估。
+#   2. peak 时段定义（官方）：UTC 01:00-04:00 与 06:00-10:00，周一至周五，
+#      不含中国法定节假日。本项目不按此折扣计价，仅取 peak 单价作为上界。
+#   3. 缓存命中（cache hit）单价单独登记，派生层按 provider 上报口径选择。
+#   4. **本地自托管模型一律按影子价（shadow price）计价**（见 shadow_pricing_source
+#      与条目 claim_constraints）：影子价只用于把 token 量折算成可比的相对成本，
+#      不得在论文中表述为「实际支付的模型账单」。自托管的真实资源成本是 GPU 摊销，
+#      必须记入 C_runtime（K-6 成本转移）。
+#
+# ⚠ 若 DeepSeek 官方调价，本文件的 pricing_ref 即失效，须重新冻结并新建
+#   划分版本；**禁止**为了让旧 RUN 的成本数值继续成立而回改本文件。
+
+schema_version: "2.0"
+catalog_id: mypaper-model-pricing
+
+frozen: true
+frozen_version: 2
+frozen_at: "2026-10-23T09:50:00Z"
+frozen_by: project_owner
+owner_action_required: false
+
+revision_log:
+  - version: 1
+    frozen_at: "2026-10-23T00:00:00Z"
+    change: 初版：登记托管 DeepSeek 两档模型的官方 peak 单价。
+  - version: 2
+    frozen_at: "2026-10-23T09:50:00Z"
+    change: >
+      新增本地自托管模型条目（deepseek-v4-flash-local，model_version
+      deepseek-v4-flash-0731）与 shadow_pricing_source；把原
+      unregistered_endpoints 中的 litellm 端点改为已登记条目；托管两条目的
+      model_version 与单价**一字未改**，因此既有 RUN bundle 与既有合同的
+      DQ-GATE-PRICING-003 校验不受影响。
+
+pricing_source:
+  provider: DeepSeek
+  doc_url: https://api-docs.deepseek.com/quick_start/pricing
+  retrieved_at: "2026-10-23T00:00:00Z"
+  currency: USD
+  unit: per_1M_tokens
+  tier_applied: peak
+  peak_hours_definition: "UTC 01:00-04:00 与 06:00-10:00，周一至周五（不含中国法定节假日）"
+  rationale: >
+    统一取 peak 单价作为成本上界，避免按时段取价导致同一实验重跑得到不同成本。
+    官方保留调价权；调价后须重新冻结并新建划分版本，不得回改本文件。
+
+shadow_pricing_source:
+  provider: litellm_local
+  backing: 双机 vLLM（rank0 cube-f22b + rank1 cube-0137），镜像 deepseek-v4-flash-0731
+  doc_url: http://172.19.50.70:4000/model/info
+  retrieved_at: "2026-10-23T09:45:00Z"
+  currency: USD
+  unit: per_1M_tokens
+  tier_applied: none
+  tier_note: >
+    自托管端点无 peak / off-peak 时段区分：影子价为单一固定值，
+    因此 offpeak_reference 与 price 相同。
+  measurement: >
+    单价由网关 `GET /model/info` 自报（input_cost_per_token=2.2e-07、
+    output_cost_per_token=6.6e-07），2026-10-23 实测读取，非抄录历史文档。
+  cached_token_policy: >
+    网关 model_info 的 cache_read_input_token_cost 为 null，即网关对缓存 token
+    不给折扣、仍按 input 单价计费。为避免派生层重复折算，cached_input_per_mtok_usd
+    登记为与 input 同价，并在 note 中写明「无缓存折扣」。
+  rationale: >
+    影子价的唯一作用是把 token 量折算成跨臂可比的相对成本。论文的成本结论
+    只做同模型、同口径下的臂间比较（B5 vs B4），不依赖影子价的绝对水平；
+    自托管的真实成本（GPU 摊销）另记 C_runtime，端到端口径不因此改变。
+
+cost_composition:
+  # C_task = C_LLM + C_tool + C_runtime，端到端口径，禁止只报 C_LLM
+  components:
+    - {key: C_LLM, unit: usd, source: raw/llm_usage.jsonl, required: true}
+    - {key: C_tool, unit: usd, source: raw/tool_usage.jsonl, required: true}
+    - {key: C_runtime, unit: usd, source: raw/tool_usage.jsonl, required: true}
+  separation_required:
+    - C_compile    # 编译成本单独摊销，不混入 C_run（K-6 成本转移风险）
+  forbid:
+    - 只报告 C_LLM 而隐去 C_tool / C_runtime
+    - 把 C_compile 混入 C_run
+    - 把单位换算后的成本写进 raw（换算在派生层做）
+
+models:
+  # 主模型：B5 主算法与 B4 主对照共用的骨干模型
+  - model_id: deepseek-flash
+    provider: deepseek
+    model_version: DeepSeek-V4.1-Flash-1017
+    endpoint: https://api.deepseek.com
+    role: primary
+    pricing_source_ref: pricing_source
+    pricing:
+      input_per_mtok_usd: 0.30          # cache miss, peak
+      output_per_mtok_usd: 1.20         # peak
+      cached_input_per_mtok_usd: 0.006 # cache hit, peak
+      offpeak_reference:
+        input_per_mtok_usd: 0.15
+        output_per_mtok_usd: 0.60
+        cached_input_per_mtok_usd: 0.003
+    capabilities:
+      context_length: 1000000
+      max_output_tokens: 384000
+      json_output: true
+      tool_calls: true
+      responses_api: true
+      anthropic_api: true
+      anthropic_base_url: https://api.deepseek.com/anthropic
+      vision: true                         # 官方标注 ✓
+      thinking_mode: both_non_and_thinking_default_thinking
+      chat_prefix_completion: true          # 官方标注 ✓（Beta）
+      fim_completion: non_thinking_only     # 官方标注：FIM 仅非思考模式
+      concurrency_limit: 250
+      deprecated_aliases: [deepseek-v4-flash, deepseek-v4-flash-vision-exp]
+      alias_note: >
+        旧名仍被接受但模型已退役，请求由 DeepSeek-V4.1-Flash-1017 服务，
+        按 Flash 价计费。本项目禁止使用旧别名（浮动别名会破坏模型版本冻结）。
+    determinism:
+      seed_supported: false
+      temperature: 0.0
+      top_p: 1.0
+      note: 托管 API 不保证种子可复现；见 K-11 对策
+    reproducibility_note: |
+      托管模型无种子。K-11 对策：记录 provider + 运行日期，
+      并按任务聚类做 bootstrap，不得把重复运行当作独立样本。
+
+  # 迁移性验证模型（D3 SymPy 层）：检验成本路由是否跨模型稳健
+  - model_id: deepseek-v4-pro
+    provider: deepseek
+    model_version: DeepSeek-V4-Pro-0813
+    endpoint: https://api.deepseek.com
+    role: transfer_check
+    pricing_source_ref: pricing_source
+    pricing:
+      input_per_mtok_usd: 1.32          # cache miss, peak
+      output_per_mtok_usd: 3.96         # peak
+      cached_input_per_mtok_usd: 0.044  # cache hit, peak
+      offpeak_reference:
+        input_per_mtok_usd: 0.66
+        output_per_mtok_usd: 1.98
+        cached_input_per_mtok_usd: 0.022
+    capabilities:
+      context_length: 1000000
+      max_output_tokens: 384000
+      json_output: true
+      tool_calls: true
+      responses_api: true
+      anthropic_api: true
+      anthropic_base_url: https://api.deepseek.com/anthropic
+      vision: false                        # 官方：Not supported
+      thinking_mode: default_thinking
+      chat_prefix_completion: true         # 官方标注 ✓（Beta）
+      fim_completion: non_thinking_only    # 官方标注：FIM 仅非思考模式
+      concurrency_limit: 500
+    determinism:
+      seed_supported: false
+      temperature: 0.0
+      top_p: 1.0
+    reproducibility_note: |
+      同 deepseek-flash。若 paper_primary RUN 使用本模型，须在合同中单独声明
+      model_version 并重跑全部对照臂，不得与 flash 结果混用做配对检验。
+
+    # 本地自托管模型（双机 vLLM 网关）—— 本项目 P1–P3 的实际执行模型
+  #
+  # ⚠ 计价性质：**影子价（shadow price）**，不是实际账单。
+  #   · 影子价只用于把 token 量折算成跨臂可比的相对成本。
+  #     论文的成本结论一律是同模型同口径下的臂间比较（B5 vs B4），
+  #     不依赖影子价的绝对水平，因此结论对影子价取值不敏感。
+  #   · 自托管的真实资源成本是 GPU 摊销，不在 token 单价里。
+  #     这部分必须记入 C_runtime（见 cost_composition），否则构成 K-6 成本转移。
+  #   · 影子价**不得**在论文中表述为「实际支付的模型费用」。
+  #
+  # ⚠ 别名不是版本判别式：网关的 deepseek-local / deepseek-coding /
+  #   deepseek-office / claude-sonnet-4-5 四个别名**全部**指向同一后端
+  #   openai/deepseek-v4-flash-0731（2026-10-23 实测 model/info 确认）。
+  #   合同里必须写 model_id=deepseek-v4-flash-local 且
+  #   model_version=deepseek-v4-flash-0731，写别名即视为版本未冻结。
+  - model_id: deepseek-v4-flash-local
+    provider: litellm_local
+    model_version: deepseek-v4-flash-0731
+    endpoint: http://172.19.50.70:4000/v1
+    role: primary_local
+    pricing_source_ref: shadow_pricing_source
+    pricing:
+      input_per_mtok_usd: 0.22           # 影子价，网关 model_info 自报
+      output_per_mtok_usd: 0.66          # 影子价，网关 model_info 自报
+      cached_input_per_mtok_usd: 0.22    # 网关无缓存折扣（cache_read cost = null）
+      offpeak_reference:
+        input_per_mtok_usd: 0.22
+        output_per_mtok_usd: 0.66
+        cached_input_per_mtok_usd: 0.22
+    pricing_nature: shadow
+    claim_constraints:
+      - 成本结论只允许同模型同口径的臂间比较（如 B5 vs B4）
+      - 禁止把影子价表述为实际支付的模型费用
+      - 禁止与托管 API 结果做配对检验（口径不同量纲）
+      - GPU 摊销必须另记 C_runtime，端到端口径不得只报 C_LLM
+    served_aliases:
+      - deepseek-local
+      - deepseek-coding
+      - deepseek-office
+      - claude-sonnet-4-5
+    alias_note: >
+      四个别名在网关上指向同一后端 openai/deepseek-v4-flash-0731，
+      实测四者的 model_info 完全一致。别名只是路由入口，**不是版本判别式**；
+      合同禁止直接使用别名，必须写 model_version。
+    capabilities:
+      context_length: 125000
+      max_output_tokens: 16384
+      serving_backend: vLLM 双机（rank0 cube-f22b + rank1 cube-0137）
+      image: deepseek-v4-flash-0731
+    determinism:
+      seed_supported: true
+      temperature: 0.0
+      top_p: 1.0
+      note: >
+        自托管 vLLM 支持 seed 参数，可复现性优于托管 API（K-11 对策的一半）。
+        但仍须按任务聚类做 bootstrap，不得把重复运行当作独立样本。
+    reproducibility_note: |
+      记录 provider（litellm_local）+ 权重版本（deepseek-v4-flash-0731）+ 运行日期。
+      影子价随网关配置变动，因此 contract 的 pricing_ref 必须指向本文件的
+      frozen_version；网关调价后须新建冻结版本，不得就地改价。
+
+# 已登记端点以外、**故意不登记**的自托管/第三方端点
+#
+# ⚠ 这些端点不出现在 models[] 中，原因是它们的成本口径与已登记口径
+#   不同量纲，或没有可核验的单价来源。若混入 models[]，会让 C_task
+#   在不同臂之间不可比。
+#
+#   规则是：
+#     · 仅允许用于 exploratory 层连通性冒烟；
+#     · 产生的 RUN 不得支撑任何 unit=usd 的 result；
+#     · 若将来要在正式实验中报告其成本，必须新增独立的计价口径，
+#       而不是给本节填一个 token 单价。
+unregistered_endpoints: []
+unregistered_endpoints_policy:
+  note: >
+    此前登记的 litellm-deepseek-coding 端点已升格为正式模型条目
+    deepseek-v4-flash-local（见 models[]），其影子价来自网关 /model/info
+    的实时自报值，且配套 claim_constraints 与 C_runtime 记账要求。
+    本节保留为「未来的未登记端点」的登记位置，当前为空列表。
+  rules:
+    - 仅允许 exploratory 层连通性冒烟
+    - 产生的 RUN 不得支撑任何 unit=usd 的 result
+    - 禁止与已登记模型的结果做配对检验
+  env_prereq: docs-md/llm/token_policy.json 的七项会话变量
+  ops_manual: docs-md/sop/v1.1_20261023-173542_mypaper实验环境与运行手册.md
+
+pricing_rules:
+  token_accounting:
+    input_tokens_field: usage.prompt_tokens
+    output_tokens_field: usage.completion_tokens
+    cached_tokens_field: usage.cached_tokens
+    cached_discount_basis: provider_reported
+    unaccounted_tokens: forbid
+    note: >
+      cached_tokens 已在 input_tokens 内的口径下，按 cached_input_per_mtok_usd
+      计费、非缓存部分按 input_per_mtok_usd 计费；若 provider 分开上报，
+      派生层以 provider 上报为准，不得自行拆分。
+  rounding:
+    per_task_usd_decimals: 6
+    aggregate_usd_decimals: 4
+    round_mode: half_even
+  currency:
+    base: USD
+    fx_rate_source: null      # DeepSeek 官方以 USD 计价，无需汇率换算
+    fx_rate_frozen_at: null
+
+auxiliary_pricing:
+  # 官方独立计价的非 token 类 API。若 RUN 的 Agent 调用了这些能力，
+  # 其费用必须计入 C_tool 而非 C_LLM，否则会低估端到端成本（K-6 成本转移）。
+  search_api:
+    unit: per_1000_successful_requests
+    price_usd: 0.75
+    billing_account: C_tool
+  fetch_api:
+    unit: per_1000_successful_requests
+    price_usd: 0.75
+    billing_account: C_tool
+  harness_free_window:
+    # 官方：经 DeepSeek Harness / Claude Code / Codex 调用时，
+    # 服务端工具调用当前免费，2026-11-01 00:00（北京时间）起按上述费率计费。
+    free_until: "2026-11-01T00:00:00+08:00"
+    action: >
+      冻结期内产生的 RUN 必须在统计口径中标注「Search/Fetch 处于免费窗口」；
+      窗口后重跑的 RUN 成本不可与之直接比较，须在论文中分窗口报告或统一在窗口后重跑。
+
+sampling_defaults:
+  temperature: 0.0
+  top_p: 1.0
+  max_output_tokens: 16384
+  max_turns: 30
+  seed: null
+  note: >
+    G4 门禁要求这些值被显式声明。max_output_tokens 取 16384 而非官方上限 384K：
+    上限过大时模型倾向超长输出，会同时抬高 C_LLM 与 wall_time，使对比不公平。
+    所有实验臂必须使用同一 max_output_tokens。
+    seed 为 null 表示托管 API 不支持；K-11 已要求按任务聚类 bootstrap 补偿。
+    本地自托管模型（deepseek-v4-flash-local）支持 seed，
+    合同可声明具体 seed 值，但**同一 seed 必须用于所有实验臂**，否则臂间不可比。
+
+validation:
+  - check: 所有 paper_primary 合同的 runtime.model 已在此登记
+    error_code: DQ-GATE-PRICING-001
+  - check: 合同声明的 pricing_ref 指向本文件且 frozen==true
+    error_code: DQ-GATE-PRICING-002
+  - check: raw/llm_usage.jsonl 的 token 字段与 token_accounting 一致
+    error_code: DQ-RUN-OUT-002
+  - check: 合同 runtime.model_version 与本文件 models[].model_version 精确一致
+    error_code: DQ-GATE-PRICING-003
+    remediation: 模型版本漂移须新建合同；禁止就地改 runtime.model_version
+  - check: 影子价模型的 cost result 必须同 pricing_nature=shadow 且同 model_id
+    error_code: DQ-GATE-PRICING-004
+    remediation: >
+      影子价只能支撑同模型同口径的臂间比较；跨模型或与托管 API 混合的
+      成本对比一律 blocked。
+  - check: 影子价模型的 RUN 必须同时上报 C_runtime（GPU 摊销）
+    error_code: DQ-GATE-PRICING-005
+    remediation: >
+      缺 C_runtime 即构成 K-6 成本转移（模型费降但资源开销未计）。
+      派生层须把 GPU 时间折算入 C_runtime 后才允许汇总端到端成本。
+
+# 冻结遗留事项（已裁决，无需 owner 再动作）
+resolved_items:
+  - item: 选定模型与固定 model_version（禁止 latest / 浮动别名）
+    resolution: >
+      托管口径：deepseek-flash / DeepSeek-V4.1-Flash-1017；
+      迁移性验证：deepseek-v4-pro / DeepSeek-V4-Pro-0813；
+      本项目实际执行模型（D-06 裁决）：deepseek-v4-flash-local /
+      deepseek-v4-flash-0731（本地自托管双机 vLLM 网关）。
+  - item: 确认托管 API 的 temperature / seed 支持情况
+    resolution: temperature=0.0；seed 不支持（null），K-11 以任务聚类 bootstrap 补偿
+  - item: 取得计价并换算为 USD per MTok
+    resolution: >
+      托管：已取 DeepSeek 官方 peak 单价；
+      本地自托管：取网关 /model/info 实时自报值（0.22 / 0.66 USD per MTok），
+      性质为影子价。两者 USD 无需换算。
+  - item: 确认缓存 token 的计价折扣口径
+    resolution: >
+      按 provider 上报口径；不自行拆分 input/cached。
+      托管端有缓存折扣；本地网关 cache_read cost 为 null，即无缓存折扣，
+      故该模型 cached 单价登记为与 input 同价。
+  - item: 决定是否需要登记汇率及其冻结日期
+    resolution: 不需要（官方以 USD 计价）
+  - item: D-06 模型接入方式与计价口径一致性
+    resolution: >
+      采用本地自托管网关（deepseek-v4-flash-local）作为 P1–P3 的执行模型，
+      影子价 0.22/0.66 USD per MTok。论文成本结论只做同模型同口径的臂间比较；
+      托管条目保留但降级为迁移性对照的备选，不与本地结果做配对检验。
+
+# 冻结后的变更约束
+post_freeze_constraints:
+  - 本文件 pricing 字段的任何修改都视为重新冻结，须同步更新 frozen_at 并新建划分版本
+  - 禁止为使旧 RUN 成本数值继续成立而回改单价
+  - DeepSeek 官方调价时，新建 model-pricing 版本并在合同中显式引用，旧合同保留原引用

@@ -1,0 +1,11 @@
+schema_version: '1.0'
+variant_id: B5-REAL-DJANGO-V23-ITERATION-1
+optimization_series_id: B5-V23-REAL-DJANGO-D1
+iteration: 1
+arm: B5
+scope: engineering_diagnostic
+algorithm_plan: docs-md/v2.3_20261025-160959_B5卡点优化与后续实施技术方案.md
+algorithm_revision: v2.3 engineering path
+source_manifest:
+  path: mypaper/configs/execution/references/b5_engineering_source_manifest_v1.json
+  sha256: b2c8fc57d98f57101e54ac9ca28314df3c891d961d36ba31014a8e12822102fa

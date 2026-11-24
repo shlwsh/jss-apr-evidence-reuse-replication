@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0",
+  "status": "unmeasured",
+  "simulated": false,
+  "probes": [],
+  "reason": "no qualified unexposed train observations are available for this engineering iteration"
+}

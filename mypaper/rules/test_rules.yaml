@@ -1,0 +1,195 @@
+# 测试执行与证据有效性规则（test_rules.yaml）
+#
+# 这是本研究的核心规则集：R03（证据跨补丁失效）与 R07（缓存复用）
+# 共同构成 EES 的有效性判定，R08 负责补丁改动后的证据清理。
+# 三条都 mandatory，违反由 DQ-GATE-EVID-001 机器拦截。
+
+schema_version: "2.0"
+catalog_part: test_rules
+
+rules:
+  - schema_version: "2.0"
+    rule_id: R03
+    priority: 30
+    title: 证据跨补丁失效
+    description: >
+      证据 e 的 h_patch 与当前工作树指纹不一致时，该证据不得支持新的
+      候选提交。这是硬约束 I2：无论模型如何判断，都必须重跑验证。
+    source:
+      kind: evidence
+      spec_reference: "contracts/workflow.yaml#mandatory.I2"
+    requires:
+      - "evidence.h_patch != current_patch_hash"
+    condition: "evidence_stale_for_current_patch"
+    action: RERUN_VALIDATION
+    provenance_required: true
+    on_unknown: BLOCK
+    on_conflict: BLOCK
+    mandatory: true
+    applicable_range:
+      repo: "*"
+    needs_llm: false
+    stress_scenarios: [1]
+    gate_codes:
+      - DQ-GATE-EVID-001
+
+  - schema_version: "2.0"
+    rule_id: R05
+    priority: 50
+    title: 测试未收集
+    description: >
+      测试命令退出码为 0 但 collected == 0，说明测试根本没跑。
+      必须拒绝标记成功，并按环境问题检查发现配置。
+      与 infra_invalid 判定联动，不得记为 resolved。
+    source:
+      kind: deterministic
+      spec_reference: "contracts/workflow.yaml#mandatory.I5"
+    requires:
+      - "测试命令退出码 == 0"
+      - "collected_tests == 0"
+      - "画像声明应有测试"
+    condition: "zero_collected_with_expected_tests"
+    action: INSPECT_COLLECTION
+    provenance_required: true
+    on_unknown: BLOCK
+    on_conflict: BLOCK
+    mandatory: true
+    applicable_range:
+      repo: "*"
+    needs_llm: false
+    stress_scenarios: [3]
+    gate_codes:
+      - DQ-GATE-RULECAT-001
+
+  - schema_version: "2.0"
+    rule_id: R06
+    priority: 60
+    title: 确定性超时
+    description: >
+      测试以 TIMEOUT 状态确定性终止时做有界重试或缩小范围。
+      重试次数上限由 budget_policy.yaml 的 max_retries 给出。
+    source:
+      kind: evidence
+      spec_reference: "contracts/budget_policy.yaml#max_retries"
+    requires:
+      - "evidence.status == TIMEOUT"
+    condition: "deterministic_timeout"
+    action: BOUNDED_RETRY
+    provenance_required: true
+    on_unknown: BLOCK
+    on_conflict: ABSTAIN
+    mandatory: false
+    applicable_range:
+      repo: "*"
+    needs_llm: false
+    stress_scenarios: []
+    gate_codes:
+      - DQ-GATE-RULECAT-001
+
+  - schema_version: "2.0"
+    rule_id: R07
+    priority: 70
+    title: 有效证据可复用
+    description: >
+      同 command_sha256 + 同 h_patch + 同 h_env 已有有效证据时直接复用，
+      不重跑。这是成本节省的直接来源之一。
+      三个条件缺一不可——只有 command 相同不足以复用。
+    source:
+      kind: evidence
+      spec_reference: "contracts/workflow.yaml#mandatory.I6"
+    requires:
+      - "evidence.command_sha256 == 目标命令"
+      - "evidence.h_patch == current_patch_hash"
+      - "evidence.h_env == current_env_hash"
+    condition: "valid_evidence_cache_hit"
+    action: REUSE_EVIDENCE
+    provenance_required: true
+    on_unknown: BLOCK
+    on_conflict: ABSTAIN
+    mandatory: true
+    applicable_range:
+      repo: "*"
+    needs_llm: false
+    stress_scenarios: []
+    gate_codes:
+      - DQ-GATE-EVID-001
+
+  - schema_version: "2.0"
+    rule_id: R08
+    priority: 80
+    title: 补丁改动使旧测试事实失效
+    description: >
+      补丁改动触及某测试文件或其被测代码时，清理相关证据并重验。
+      与 R03 的区别：R03 是指纹不匹配（被动发现），
+      R08 是改动命中依赖范围（主动失效）。
+    source:
+      kind: evidence
+      spec_reference: "contracts/workflow.yaml#mandatory.I2"
+    requires:
+      - "本次改动命中证据 scope 所覆盖的文件"
+    condition: "patch_invalidates_scope"
+    action: INVALIDATE_AND_REVERIFY
+    provenance_required: true
+    on_unknown: BLOCK
+    on_conflict: BLOCK
+    mandatory: true
+    applicable_range:
+      repo: "*"
+    needs_llm: false
+    stress_scenarios: [1]
+    gate_codes:
+      - DQ-GATE-EVID-001
+
+  - schema_version: "2.0"
+    rule_id: R09
+    priority: 90
+    title: 断言失败且代码版本一致
+    description: >
+      证据有效（h_patch 与 h_env 均一致）但断言失败时，
+      提炼断言与上下文供模型做语义修复。
+      只有证据有效才允许走语义路径，否则先补证据。
+    source:
+      kind: evidence
+      spec_reference: "contracts/workflow.yaml#mandatory.I3"
+    requires:
+      - "evidence.status == ASSERT_FAIL"
+      - "evidence.h_patch == current_patch_hash"
+      - "evidence.h_env == current_env_hash"
+    condition: "assertion_failed_with_consistent_version"
+    action: EXTRACT_ASSERTION
+    provenance_required: true
+    on_unknown: CALL_LLM
+    on_conflict: ABSTAIN
+    mandatory: false
+    applicable_range:
+      repo: "*"
+    needs_llm: true
+    stress_scenarios: []
+    gate_codes:
+      - DQ-GATE-RULECAT-001
+
+  - schema_version: "2.0"
+    rule_id: R11
+    priority: 110
+    title: 测试通过但缺陷区分证据不足
+    description: >
+      已运行的测试全部通过，但缺少能区分「真修复」与「恰好绕过断言」的证据。
+      此时只能声明「已运行测试集合通过」，禁止声明任务已修复。
+    source:
+      kind: policy
+      spec_reference: "contracts/workflow.yaml#mandatory.I7"
+    requires:
+      - "所有已执行测试 status == PASS"
+      - "缺少 FAIL_TO_PASS 的区分性证据"
+    condition: "pass_without_discriminating_evidence"
+    action: ANNOTATE_INSUFFICIENT_EVIDENCE
+    provenance_required: true
+    on_unknown: ABSTAIN
+    on_conflict: ABSTAIN
+    mandatory: true
+    applicable_range:
+      repo: "*"
+    needs_llm: false
+    stress_scenarios: [8]
+    gate_codes:
+      - DQ-GATE-RULECAT-001

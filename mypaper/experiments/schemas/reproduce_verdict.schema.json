@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mypaper.local/schemas/reproduce_verdict.schema.json",
+  "title": "复现判定 (reproduce_verdict)",
+  "description": "六层 verdict。raw/ 下 RUN 完成后由 runner 写出，SEAL 后不可修改。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "claim_verdict", "layers", "decided_at"],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "run_id": {"type": "string", "pattern": "^RUN-\\d{8}T\\d{6}Z-[0-9a-f]{6}$"},
+    "claim_verdict": {
+      "enum": [
+        "REPRODUCED",
+        "REPRODUCED_WITH_CAVEAT",
+        "REPRODUCED_PARTIAL",
+        "NOT_REPRODUCED",
+        "NOT_EXECUTABLE",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "critical_failures": {"type": "integer", "minimum": 0},
+    "noncritical_failures": {"type": "integer", "minimum": 0},
+    "warnings": {"type": "integer", "minimum": 0},
+    "decided_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+    "decided_by": {"enum": ["runner", "human"]},
+    "layers": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["layer", "status", "detail"],
+        "properties": {
+          "layer": {
+            "enum": [
+              "contract",
+              "environment",
+              "execution",
+              "derivation",
+              "comparison",
+              "independence"
+            ]
+          },
+          "status": {"enum": ["PASS", "WARN", "FAIL", "SKIPPED"]},
+          "detail": {"type": "string"},
+          "gate_ids": {"type": "array", "items": {"type": "string"}},
+          "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["gate_id", "status", "checked_at"],
+        "properties": {
+          "gate_id": {"type": "string", "pattern": "^REPRO-G[0-9]+-[0-9]{3}$"},
+          "status": {"enum": ["PASS", "WARN", "FAIL", "SKIPPED"]},
+          "checked_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+          "detail": {"type": "string"},
+          "critical": {"type": "boolean"}
+        }
+      }
+    },
+    "degradation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "degraded": {"type": "boolean"},
+        "from_verdict": {"type": "string"},
+        "to_claim_status": {"enum": ["primary", "supporting", "context_only", "blocked"]},
+        "reason": {"type": "string"},
+        "recorded_in": {"type": "string"}
+      }
+    },
+    "noninferiority": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bound": {"type": "number"},
+        "ci_lower_bound": {"type": ["number", "null"]},
+        "decision": {"enum": ["noninferior", "inferior", "inconclusive"]},
+        "registered_at": {"type": "string"}
+      }
+    },
+    "attempts": {"type": "integer", "minimum": 1},
+    "notes": {"type": "string", "maxLength": 4000}
+  },
+  "allOf": [
+    {
+      "$comment": "REPRODUCED 必须零 critical FAIL",
+      "if": {"properties": {"claim_verdict": {"const": "REPRODUCED"}}},
+      "then": {
+        "properties": {"critical_failures": {"const": 0}},
+        "required": ["critical_failures"]
+      }
+    },
+    {
+      "$comment": "NOT_REPRODUCED 必须至少 1 个 critical FAIL",
+      "if": {"properties": {"claim_verdict": {"const": "NOT_REPRODUCED"}}},
+      "then": {"properties": {"critical_failures": {"minimum": 1}}}
+    },
+    {
+      "$comment": "WITH_CAVEAT 不得有 FAIL",
+      "if": {"properties": {"claim_verdict": {"const": "REPRODUCED_WITH_CAVEAT"}}},
+      "then": {"properties": {"critical_failures": {"const": 0}, "noncritical_failures": {"const": 0}}}
+    },
+    {
+      "$comment": "自动降级必须记录原因",
+      "if": {
+        "properties": {
+          "claim_verdict": {
+            "enum": ["REPRODUCED_WITH_CAVEAT", "REPRODUCED_PARTIAL"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "degradation": {
+            "properties": {"degraded": {"const": true}},
+            "required": ["degraded", "reason"]
+          }
+        },
+        "required": ["degradation"]
+      }
+    }
+  ]
+}

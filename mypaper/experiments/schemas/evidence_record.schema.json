@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mypaper.local/schemas/evidence_record.schema.json",
+  "title": "类型化证据元组 (evidence_record)",
+  "description": "EES 的单条记录。source.kind 不接受 model_narration：证据必须来自执行器，不得来自模型自述。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "task_id",
+    "base_commit",
+    "h_patch",
+    "h_env",
+    "command",
+    "command_sha256",
+    "scope",
+    "exit_code",
+    "status",
+    "executed_at",
+    "source",
+    "valid_until"
+  ],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "evidence_id": {"type": "string", "pattern": "^EV-\\d{8}T\\d{6}Z-\\d{5}$"},
+    "task_id": {"type": "string", "minLength": 1},
+    "base_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "h_patch": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "h_p：工作树指纹（代码 + 配置 + 生成文件）"
+    },
+    "h_env": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "h_e：镜像 digest + 解释器 + 锁定依赖 + 关键环境变量"
+    },
+    "command": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string"},
+      "description": "规范化 argv 数组；shell 字符串一律拒绝"
+    },
+    "command_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "scope": {
+      "type": "string",
+      "pattern": "^(module|file|test|package):.+",
+      "description": "证据的适用范围，决定失效半径"
+    },
+    "exit_code": {"type": "integer"},
+    "status": {
+      "enum": ["PASS", "ASSERT_FAIL", "COLLECT_FAIL", "ENV_ERROR", "TIMEOUT", "CRASH"]
+    },
+    "executed_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "path", "sha256"],
+      "properties": {
+        "kind": {
+          "enum": ["executor_log", "structured_stdout", "container_exit"],
+          "description": "model_narration 不在 enum 内，schema 层直接拒绝"
+        },
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "valid_until": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["h_patch", "h_env"],
+      "properties": {
+        "h_patch": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "h_env": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "description": "I2：h_patch 不等于当前候选指纹时，该证据不得支持新候选"
+    },
+    "tests_collected": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "R05：exit 0 且 collected==0 时不得标记成功"
+    },
+    "tests_passed": {"type": ["integer", "null"], "minimum": 0},
+    "tests_failed": {"type": ["integer", "null"], "minimum": 0},
+    "tests_expected": {"type": ["integer", "null"], "minimum": 0},
+    "tests_observed": {"type": ["integer", "null"], "minimum": 0},
+    "failure_domain": {"enum": ["patch_induced_import_failure", "environment_import_failure", null]},
+    "tests_skipped": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Collected test cases skipped by the runner; skipped cases are not executed evidence"
+    },
+    "duration_seconds": {"type": ["number", "null"], "minimum": 0},
+    "assertion_extracted": {
+      "type": ["string", "null"],
+      "description": "R09 提炼的断言文本；必须来自 stdout 解析而非模型改写"
+    },
+    "reused_from": {
+      "type": ["string", "null"],
+      "pattern": "^EV-\\d{8}T\\d{6}Z-\\d{5}$",
+      "description": "R07 缓存复用时的来源证据 ID"
+    },
+    "arm": {"enum": ["B0", "B1", "B2", "B3", "B4", "B5"]},
+    "run_id": {"type": "string", "pattern": "^RUN-\\d{8}T\\d{6}Z-[0-9a-f]{6}$"},
+    "evidence_kind": {"enum": ["test_result", "public_test", "probe_fact"]},
+    "fact_key": {"type": "string", "minLength": 1},
+    "expected_parser": {"enum": ["git_apply_check_v1", "compileall_v1", "django_tests_v1", "repo_lookup_v1"]},
+    "verification_plan_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "scope_preflight_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "allOf": [
+    {
+      "$comment": "测试 PASS 必须给出 collected/passed 计数；typed probe fact 使用事实字段",
+      "if": {
+        "properties": {
+          "status": {"const": "PASS"},
+          "evidence_kind": {"not": {"const": "probe_fact"}}
+        },
+        "required": ["status"]
+      },
+      "then": {"required": ["tests_collected", "tests_passed"]}
+    },
+    {
+      "$comment": "probe fact 必须绑定事实类型与预登记 parser",
+      "if": {"properties": {"evidence_kind": {"const": "probe_fact"}}, "required": ["evidence_kind"]},
+      "then": {"required": ["fact_key", "expected_parser"]}
+    },
+    {
+      "$comment": "R05：exit 0 但零收集不得记为 PASS",
+      "if": {
+        "properties": {
+          "status": {"const": "PASS"},
+          "exit_code": {"const": 0},
+          "tests_collected": {"const": 0}
+        },
+        "required": ["status", "exit_code", "tests_collected"]
+      },
+      "then": {"properties": {"status": {"const": "COLLECT_FAIL"}}}
+    },
+    {
+      "$comment": "非零 exit 不得记为 PASS",
+      "if": {
+        "properties": {"exit_code": {"type": "integer", "minimum": 1}},
+        "required": ["exit_code"]
+      },
+      "then": {"properties": {"status": {"not": {"const": "PASS"}}}}
+    },
+    {
+      "$comment": "复用证据必须同 command 同 h_patch 同 h_env，否则 DQ-GATE-EVID-001",
+      "if": {
+        "properties": {"reused_from": {"type": "string"}},
+        "required": ["reused_from"]
+      },
+      "then": {"required": ["valid_until"]}
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "2.0",
+  "result_id": "RQ1_LLM_CALLS_SYMPY_FINAL16_B5",
+  "metric_id": "llm_calls_per_task",
+  "unit": "count",
+  "analysis_profile": "paired_numeric",
+  "value": 28.6875,
+  "value_origin": "derived",
+  "claim_status": "primary",
+  "claim_status_source": {
+    "policy_id": "publication_policy_v2",
+    "matched_rule_id": "PUB-PRIMARY-TIER-001",
+    "policy_sha256": "8e63e76fddb481f879c08555ee8191ce53ab2a26ad268cde2f5f03f1dea58772",
+    "cap_applied": null
+  },
+  "stats": {
+    "n": 16,
+    "ci_lower": 19.875,
+    "ci_upper": 38.68906249999999,
+    "ci_level": 0.95,
+    "method": "task_cluster_bootstrap_95ci",
+    "bootstrap_clusters": 16,
+    "std_error": null
+  },
+  "evidence": {
+    "run_ids": [
+      "RUN-20261122T143905Z-f5e68a"
+    ],
+    "source": {
+      "path": "experiments/runs/RUN-20261122T143905Z-f5e68a/raw/p1_sessions.jsonl",
+      "anchor": "all_rows"
+    },
+    "sha256": "a213bad3f77313e4cbf3c39f02e7d94e9cd3fd1eb39093848a0ee2708861840f",
+    "capture_mode": "observed",
+    "integrity_status": "verified",
+    "claim_verdict": "REPRODUCED"
+  },
+  "publication": {
+    "usable_in_paper": true,
+    "sections": [
+      "abstract",
+      "results",
+      "conclusion",
+      "figure",
+      "table"
+    ],
+    "noninferiority_bound": null,
+    "inconclusive": false
+  },
+  "derived_from": [],
+  "context": {
+    "repo": "sympy/sympy",
+    "split": "final",
+    "arm": "B5",
+    "experiment_id": "EXP-P1-B5-SYMPY-V1"
+  },
+  "notes": "Formal sympy/sympy final b5 mean LLM calls per task (total=459)."
+}

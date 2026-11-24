@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mypaper.local/schemas/environment_snapshot.schema.json",
+  "title": "环境快照 (environment_snapshot)",
+  "description": "PRE / POST 快照。capture_mode=observed 必须在 EXECUTE 前采集，可声明 reproducible；reconstructed 上限 supporting。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "phase", "capture_mode", "captured_at", "host", "runtime"],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "phase": {"enum": ["pre", "post"]},
+    "capture_mode": {"enum": ["observed", "reconstructed"]},
+    "captured_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+    "run_id": {"type": "string", "pattern": "^RUN-\\d{8}T\\d{6}Z-[0-9a-f]{6}$"},
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["host_id", "os_family"],
+      "properties": {
+        "host_id": {"type": "string"},
+        "os_family": {"enum": ["linux", "windows", "darwin"]},
+        "os_release": {"type": "string"},
+        "kernel_version": {"type": "string"},
+        "cpu_model": {"type": "string"},
+        "cpu_count": {"type": "integer", "minimum": 1},
+        "memory_total_kb": {"type": "integer", "minimum": 0},
+        "filesystem_type": {"type": "string"},
+        "hostname_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "container_runtime": {"type": "string"},
+        "container_digest": {"type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["python_version"],
+      "properties": {
+        "python_version": {"type": "string"},
+        "python_implementation": {"type": "string"},
+        "locale": {"type": "string"},
+        "timezone": {"type": "string"},
+        "installed_packages_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "锁定依赖清单的哈希"
+        },
+        "lockfile_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "images": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+    },
+    "environment_variables": {
+      "type": "object",
+      "description": "关键变量；敏感键由 redaction_policy 脱敏后写入",
+      "additionalProperties": {"type": "string"}
+    },
+    "image_digests_resolved": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+      "description": "DQ-GATE-EVAL-001 用于比对评测器镜像是否与 Agent 侧不同"
+    },
+    "git": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "clean_tree": {"type": "boolean"},
+        "dirty_paths": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "redaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "policy_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "redacted_key_count": {"type": "integer", "minimum": 0},
+        "skipped_paths": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "reconstructed_reason": {
+      "type": ["string", "null"],
+      "description": "capture_mode=reconstructed 时必填"
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "reconstructed 必须说明原因",
+      "if": {"properties": {"capture_mode": {"const": "reconstructed"}}},
+      "then": {
+        "properties": {"reconstructed_reason": {"type": "string", "minLength": 1}},
+        "required": ["reconstructed_reason"]
+      }
+    },
+    {
+      "$comment": "paper_primary RUN 必须在 Linux 容器内（REPRO-G2-001）",
+      "if": {"properties": {"host": {"properties": {"host_id": {"const": "REF-CPU-LAPTOP"}}}}},
+      "then": {"properties": {"host": {"properties": {"container_runtime": {"type": "string"}}}}}
+    }
+  ]
+}

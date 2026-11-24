@@ -1,0 +1,129 @@
+{
+  "schema_version": "2.0",
+  "lifecycle": "frozen",
+  "experiment_id": "EXP-ENV-P0-DJANGO-V6",
+  "purpose": "exploratory",
+  "phase": "P0",
+  "title": "P0 Django 环境核验（10 实例）",
+  "description": "逐实例在 SWE-bench 镜像内判定 infra_valid，回答「测试栈能否跑起来」。本实验不产生任何论文主张，claim 上限 context_only。执行在容器内完成（镜像自带 testbed conda 环境与 base_commit 源码），完全离线；镜像段由 scripts/build_p0_contract_images.py 从本地缓存解析，不手写 digest。基线段引用仓库内的 SWE-bench PASS_TO_PASS 注册表，用于区分「环境坏掉」与「P0 阶段预期之内的基线失败」。V5 相对 V4：baseline 段去掉 upstream_path（绝对路径触发 DQ-SCHEMA-PATH-001，上游位置改记在基线注册表制品内）。",
+  "source": {
+    "git_commit": "9a3d2df34a8b57c3f72af02bea0b417c2cdb64f5",
+    "require_clean_tree": false,
+    "repository": "p8-skill",
+    "code_root": "mypaper"
+  },
+  "runtime": {
+    "compose_sha256": "efe0a453688e68193fc70bceedafa58a74c43b6994a79ea65b10483c76e41c90",
+    "compose_path": "experiments/compose/p0_envcheck.compose.yaml",
+    "host_profile": "REF-CPU-LAPTOP",
+    "network_default": "disabled",
+    "model": "deepseek-flash",
+    "model_version": "DeepSeek-V4.1-Flash-1017",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_output_tokens": 16384,
+    "max_turns": 30,
+    "seed": null,
+    "budget_usd": 8.0,
+    "pricing_ref": "mypaper/experiments/catalog/model_pricing.yaml",
+    "profile_version": "v1",
+    "rule_catalog_sha256": "7da482faa4b3c1eb8760dc9848d4ab7887fd151988ddf3954641cfccdb929e5b",
+    "router_policy_sha256": "6f5db365b0122f36899b3dd8a0dc4b17aa4599a2c34e1ec551d9f07ba2dddb76"
+  },
+  "images": {
+    "django__django-10554": {
+      "digest": "sha256:3e799bbbf2aa8ad8201cf7fa1302d3a8c2d0885bcd8141dbfcf67ae9d68ab2d1",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-10554",
+      "platform": "linux/amd64"
+    },
+    "django__django-10880": {
+      "digest": "sha256:94e6ba5d96b1a1db8bc6fd117c03728d6a7453ddb723dc4484f48bd22efc968d",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-10880",
+      "platform": "linux/amd64"
+    },
+    "django__django-10914": {
+      "digest": "sha256:f26f0db931c6c1e785ab8287e1ea4f5f948846267db159deaf90b3fe7adea4e9",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-10914",
+      "platform": "linux/amd64"
+    },
+    "django__django-10999": {
+      "digest": "sha256:22a35ae325dc5abdd397b1d474d66aad62da6d23c4e9c8763478e82bcf63af7b",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-10999",
+      "platform": "linux/amd64"
+    },
+    "django__django-11066": {
+      "digest": "sha256:533a239ec38726f2cfe0ed08a18d081f71cfc9ec7c459e08fbfc0f39d19112bd",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11066",
+      "platform": "linux/amd64"
+    },
+    "django__django-11119": {
+      "digest": "sha256:19e88bd69fb66bbf1b1ee7502c185fd074726eebf384f4c5334135acc9a297f3",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11119",
+      "platform": "linux/amd64"
+    },
+    "django__django-11141": {
+      "digest": "sha256:f2decac6250608a5fa4edd0d388d34983a612c7d9951e6246591a7d3a61a8d66",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11141",
+      "platform": "linux/amd64"
+    },
+    "django__django-11179": {
+      "digest": "sha256:23e061f0071647d4c459b2c3aa84081011080f57a4580727c16997cf01e0d477",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11179",
+      "platform": "linux/amd64"
+    },
+    "django__django-11211": {
+      "digest": "sha256:22312ea6c7a536440aa0bae32e97a213d617b58dcbba962d7630c1b6ea635e0c",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11211",
+      "platform": "linux/amd64"
+    },
+    "django__django-11276": {
+      "digest": "sha256:727317e7a8eb50abb663af37206c595a9171295157add746c3f2b3cc42da7323",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11276",
+      "platform": "linux/amd64"
+    }
+  },
+  "workload": {
+    "sha256": "b5d939c8e41b1c9b9876b8b8f2f5a683c50d2b2d39333694bf655360b59c3ecf",
+    "path": "experiments/scripts/p0_env_verification_container.py",
+    "entrypoint": "python -m experiments.scripts.p0_env_verification_container",
+    "repetitions": 1,
+    "instances": [
+      "django__django-10554",
+      "django__django-10880",
+      "django__django-10914",
+      "django__django-10999",
+      "django__django-11066",
+      "django__django-11119",
+      "django__django-11141",
+      "django__django-11179",
+      "django__django-11211",
+      "django__django-11276"
+    ],
+    "split": "dev"
+  },
+  "derivation": {
+    "sha256": "a1b2b268e349598e2c4deac5ff3e225bec9ff3e9ab96987cbf9f31a99225940f",
+    "path": "experiments/scripts/derive_p0_infra_valid.py",
+    "deterministic": true,
+    "tolerance_policy": {
+      "relative_epsilon": 0.0,
+      "absolute_epsilon": 0.0,
+      "on_exceed": "FAIL"
+    }
+  },
+  "rule_catalog_sha256": "7da482faa4b3c1eb8760dc9848d4ab7887fd151988ddf3954641cfccdb929e5b",
+  "result_ids": [
+    "RQ0_INFRA_VALID_RATE_DJANGO"
+  ],
+  "dataset_policy_sha256": "598deb73b361656f9fc71850d17290910a0d0319b8ff09eddf148a8facd639e0",
+  "authorization_ref": "experiments/contracts/_session_authorization.json",
+  "created_at": "2026-10-23T07:03:18Z",
+  "created_by": "ai_agent",
+  "baseline": {
+    "path": "datasets/baselines/swe-bench-verified_baseline.json",
+    "source_commit": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+    "role": "swebench_pass_to_pass_baseline",
+    "upstream_sha256": "958940f3f06dd1cb1d07c9deed7d08e7cb15c43a6d983988f5132e87af028389",
+    "sha256": "36e03b2963177f1f5207c001d30c61d59dc4c18f168a40ade748bf3459adee22"
+  }
+}

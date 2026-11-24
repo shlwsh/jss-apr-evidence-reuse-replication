@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mypaper.local/schemas/routing_event.schema.json",
+  "title": "逐动作路由事件 (routing_event)",
+  "description": "events.jsonl 的单行。每个动作都记录成本与替代方案，保证「B5 为什么选这个检查」可回溯。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "run_id",
+    "seq",
+    "state",
+    "action",
+    "at"
+  ],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "event_id": {"type": "string", "minLength": 1},
+    "run_id": {
+      "type": "string",
+      "pattern": "^(?:RUN-\\d{8}T\\d{6}Z-[0-9a-f]{6}|ENG-B5-[A-Za-z0-9-]+)$"
+    },
+    "seq": {"type": "integer", "minimum": 0},
+    "state": {
+      "enum": [
+        "INIT",
+        "LOCALIZE",
+        "GENERATE",
+        "PRECHECK",
+        "VERIFY",
+        "ROUTE",
+        "FINALIZE",
+        "BLOCKED"
+      ]
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ESM 允许动作名；非法动作由 rule_engine 拦截"
+    },
+    "at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+    "actor": {"enum": ["agent", "rule_engine", "cost_router", "human", "system"]},
+    "arm": {"enum": ["B0", "B1", "B2", "B3", "B4", "B5"]},
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "c_llm_usd": {"type": "number", "minimum": 0},
+        "c_tool_usd": {"type": "number", "minimum": 0},
+        "c_runtime_usd": {"type": "number", "minimum": 0},
+        "input_tokens": {"type": "integer", "minimum": 0},
+        "output_tokens": {"type": "integer", "minimum": 0},
+        "cached_tokens": {"type": "integer", "minimum": 0},
+        "wall_seconds": {"type": "number", "minimum": 0}
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "chosen": {"type": "string"},
+        "arm": {"enum": ["B0", "B1", "B2", "B3", "B4", "B5"]},
+        "h_env": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "use_state_machine": {"type": "boolean"},
+        "source_list_exit": {"type": "integer"},
+        "source_list_excerpt": {"type": "string", "maxLength": 1600},
+        "issue_symbols": {"type": "array", "items": {"type": "string"}},
+        "issue_identifier_terms": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "ranked_source_paths": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "match_count_by_path": {
+          "type": "object",
+          "maxProperties": 5,
+          "additionalProperties": {"type": "integer", "minimum": 1}
+        },
+        "files": {"type": "array", "items": {"type": "string"}},
+        "localized": {"type": "boolean"},
+        "command_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "environment_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "source_snapshot_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "verification_plan_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "expected_test_count": {"type": "integer", "minimum": 0},
+        "patch_accepted": {"type": "boolean"},
+        "patch_paths": {"type": "array", "items": {"type": "string"}},
+        "localized_paths": {"type": "array", "items": {"type": "string"}},
+        "git_apply_check_exit": {"type": "integer"},
+        "hunks_normalized": {"type": "boolean"},
+        "changed_files": {"type": "array", "items": {"type": "string"}},
+        "patch_application": {"type": "string"},
+        "diff_check_exit": {"type": "integer"},
+        "syntax_check_exit": {"type": "integer"},
+        "import_header_only": {"type": "boolean"},
+        "duplicate_added_line": {"type": "boolean"},
+        "syntax_summary": {"type": "string", "maxLength": 256},
+        "syntax_excerpt": {"type": "string", "maxLength": 256},
+        "syntax_diagnostic": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "candidate_sha256", "base_commit", "interpreter",
+            "command_sha256", "path", "line", "category"
+          ],
+          "properties": {
+            "candidate_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "base_commit": {"type": "string"},
+            "interpreter": {"type": "string", "minLength": 1},
+            "command_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "path": {"type": ["string", "null"]},
+            "line": {"type": ["integer", "null"], "minimum": 1},
+            "category": {
+              "enum": ["indentation_error", "syntax_error", "compile_error", "unknown"]
+            }
+          }
+        },
+        "syntax_repair_action": {"enum": ["PATCH", "REPLACE", "EDIT"]},
+        "syntax_repair_attempt": {"type": "integer", "minimum": 1},
+        "behavioral_change_check": {
+          "enum": ["AST_CHANGED", "AST_UNCHANGED", "IMPORT_ONLY", "DUPLICATE_IMPORT", "INVALID_IMPORT", "SKIPPED", "ERROR"]
+        },
+        "patch_reverse_check_exit": {"type": "integer"},
+        "patch_revert_exit": {"type": "integer"},
+        "remaining_changed_files": {"type": "array", "items": {"type": "string"}},
+        "retry_to": {"type": "string"},
+        "retry_base": {"enum": ["HEAD", "BEST_PUBLIC"]},
+        "selected_parent_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "selected_parent_plan_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "parent_selection_basis": {"type": "string", "maxLength": 120},
+        "candidate_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "parent_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "candidate_archive_status": {
+          "enum": ["created", "precheck_failed", "precheck_passed", "public_incomplete", "public_failed", "public_passed", "evaluation_pending", "evaluation_failed", "evaluation_passed", "final_candidate", "archive_failure"]
+        },
+        "failure_domain": {
+          "type": ["string", "null"],
+          "enum": [
+            "qualification_failure", "archive_failure", "protocol_failure",
+            "precheck_failure", "public_verification_failure",
+            "independent_evaluation_failure", "infrastructure_failure",
+            "budget_exhausted", "no_candidate", null
+          ]
+        },
+        "candidate_patch_archive_path": {"type": "string", "minLength": 1, "maxLength": 512},
+        "candidate_patch_archive_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "candidate_patch_archive_bytes": {"type": "integer", "minimum": 1},
+        "candidate_patch_archive_error": {"type": "string", "maxLength": 80},
+        "reverted_files": {"type": "array", "items": {"type": "string"}},
+        "changed_files_after_revert": {"type": "array", "items": {"type": "string"}},
+        "reused_from": {"type": ["string", "null"]},
+        "reused": {"type": "boolean"},
+        "exit_code": {"type": ["integer", "null"]},
+        "tests_collected": {"type": ["integer", "null"], "minimum": 0},
+        "tests_passed": {"type": ["integer", "null"], "minimum": 0},
+        "status": {"type": ["string", "null"]},
+        "attempt": {"type": "integer", "minimum": 1},
+        "used_actions": {
+          "type": "array",
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {"enum": ["PATCH", "REPLACE", "EDIT"]}
+        },
+        "unavailable_actions": {
+          "type": "array",
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {"enum": ["PATCH", "REPLACE", "EDIT"]}
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["rule_id", "fired", "action", "reason", "mandatory", "predicate_value", "disposition"],
+            "properties": {
+              "rule_id": {"type": "string", "pattern": "^R(0[1-9]|1[0-2])$"},
+              "fired": {"type": "boolean"},
+              "action": {"type": ["string", "null"]},
+              "reason": {"type": "string"},
+              "mandatory": {"type": "boolean"},
+              "predicate_value": {"enum": ["TRUE", "FALSE", "UNKNOWN", "CONFLICT"]},
+              "disposition": {"type": ["string", "null"]}
+            }
+          }
+        },
+        "next_state": {"type": ["string", "null"]},
+        "h_patch": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["probe_id", "cost_usd", "decision"],
+            "properties": {
+              "probe_id": {"type": "string"},
+              "cost_usd": {"type": "number", "minimum": 0},
+              "p_point": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+              "p_lower_bound": {
+                "type": ["number", "null"],
+                "minimum": 0,
+                "maximum": 1,
+                "description": "p_a^L 保守下界；A4 消融改为点估计"
+              },
+              "sufficient_condition": {"type": "boolean"},
+              "decision": {"enum": ["CHOSEN", "NOT_WORTH_COST", "SKIPPED", "BLOCKED"]}
+            }
+          }
+        },
+        "budget_remaining_usd": {"type": ["number", "null"]},
+        "reason": {"type": "string"},
+        "input_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^EV-\\d{8}T\\d{6}Z-\\d{5}$"}
+    },
+    "rules_fired": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^R(0[1-9]|1[0-2])$"},
+      "uniqueItems": true
+    },
+    "predicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "value": {"enum": ["TRUE", "FALSE", "UNKNOWN", "CONFLICT"]},
+        "on_unknown": {"enum": ["ABSTAIN", "CALL_LLM", "BLOCK"]},
+        "on_conflict": {"enum": ["ABSTAIN", "CALL_LLM", "BLOCK"]}
+      }
+    },
+    "made_progress": {"type": "boolean"},
+    "loop_signature": {
+      "type": ["string", "null"],
+      "description": "A5 循环检测用；连续相同签名达上限则阻塞"
+    },
+    "abstained": {"type": "boolean"},
+    "blocked_reason": {"type": ["string", "null"]}
+  },
+  "allOf": [
+    {
+      "$comment": "CONFLICT 不得记录为已执行动作（DQ-GATE-CONFLICT-001）",
+      "$comment_note": "if 必须同时写 required；只写 properties 时，predicate 缺失也判条件成立，会让所有非冲突事件被无故要求 action ∈ {eval_rules, acquire_fact, report_blocked}",
+      "if": {
+        "properties": {
+          "predicate": {
+            "properties": {"value": {"const": "CONFLICT"}},
+            "required": ["value"]
+          }
+        },
+        "required": ["predicate"]
+      },
+      "then": {"properties": {"action": {"pattern": "^(eval_rules|acquire_fact|report_blocked)$"}}}
+    },
+    {
+      "$comment": "blocked 必须给原因",
+      "if": {"properties": {"state": {"const": "BLOCKED"}}, "required": ["state"]},
+      "then": {
+        "properties": {"blocked_reason": {"type": "string", "minLength": 1}},
+        "required": ["blocked_reason"]
+      }
+    }
+  ]
+}

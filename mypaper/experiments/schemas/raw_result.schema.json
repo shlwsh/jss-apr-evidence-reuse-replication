@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mypaper.local/schemas/raw_result.schema.json",
+  "title": "原始结果容器 (raw_result)",
+  "description": "raw/ 目录下的单条原始观测。raw 一经写入即不可变；任何修正只能新建 RUN。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "kind", "recorded_at", "payload_sha256"],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "run_id": {"type": "string", "pattern": "^RUN-\\d{8}T\\d{6}Z-[0-9a-f]{6}$"},
+    "kind": {
+      "enum": [
+        "llm_usage",
+        "tool_usage",
+        "task_outcome",
+        "routing_event",
+        "evidence_record",
+        "probe_stat",
+        "stdout",
+        "stderr",
+        "exit_record"
+      ]
+    },
+    "recorded_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+    "payload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "immutable": {"const": true},
+    "arm": {"enum": ["B0", "B1", "B2", "B3", "B4", "B5"]},
+    "instance_id": {"type": "string"},
+    "seq": {"type": "integer", "minimum": 0},
+    "payload": {
+      "description": "行式载荷（JSONL 的一行）。与 kind 相关的字段在此内联。"
+    },
+    "llm_usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "model_version"],
+      "properties": {
+        "model": {"type": "string"},
+        "model_version": {"type": "string"},
+        "provider": {"type": "string"},
+        "input_tokens": {"type": "integer", "minimum": 0},
+        "output_tokens": {"type": "integer", "minimum": 0},
+        "cached_tokens": {"type": "integer", "minimum": 0},
+        "temperature": {"type": ["number", "null"]},
+        "seed": {"type": ["integer", "null"]},
+        "billed_usd": {"type": ["number", "null"], "minimum": 0},
+        "pricing_ref": {"type": ["string", "null"]},
+        "request_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "tool_usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool", "duration_seconds"],
+      "properties": {
+        "tool": {"type": "string"},
+        "duration_seconds": {"type": "number", "minimum": 0},
+        "container_runtime_seconds": {"type": "number", "minimum": 0},
+        "billed_usd": {"type": ["number", "null"], "minimum": 0},
+        "exit_code": {"type": "integer"}
+      }
+    },
+    "task_outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agent_reported_status"],
+      "properties": {
+        "agent_reported_status": {
+          "enum": ["PASS", "FAIL", "PARTIAL", "UNKNOWN"],
+          "description": "Agent 自述状态。不得作为 Y 的来源（DQ-GATE-EVAL-001）"
+        },
+        "self_claimed_resolved": {"type": "boolean"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "llm_usage 必须能追溯到 model_pricing.yaml 的冻结条目",
+      "if": {"properties": {"kind": {"const": "llm_usage"}}},
+      "then": {"required": ["llm_usage"]}
+    },
+    {
+      "$comment": "tool_usage 必须带运行时长",
+      "if": {"properties": {"kind": {"const": "tool_usage"}}},
+      "then": {"required": ["tool_usage"]}
+    },
+    {
+      "$comment": "task_outcome 不得携带 resolved 字段冒充评测器结论",
+      "if": {"properties": {"kind": {"const": "task_outcome"}}},
+      "then": {
+        "properties": {
+          "task_outcome": {"not": {"properties": {"resolved": {}}}}
+        }
+      }
+    }
+  ]
+}

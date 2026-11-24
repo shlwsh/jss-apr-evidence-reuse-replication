@@ -1,0 +1,94 @@
+# 环境与路由规则（environment_rules.yaml）
+#
+# R04 / R10 / R12 是「不让模型去猜」的三条兜底：
+#   R04 环境故障伪装成补丁失败
+#   R10 构建命令由画像唯一决定
+#   R12 无法识别的错误一律阻塞或回退模型，绝不猜测通过
+
+schema_version: "2.0"
+catalog_part: environment_rules
+
+rules:
+  - schema_version: "2.0"
+    rule_id: R04
+    priority: 40
+    title: 环境故障伪装成补丁失败
+    description: >
+      依赖安装失败、解释器不可用、venv 被污染等环境问题，
+      其症状与补丁失败同形（都是测试不通过）。
+      必须走环境诊断路径，禁止因此去改业务代码。
+    source:
+      kind: profile
+      spec_reference: "experiments/catalog/host_profiles.yaml"
+    requires:
+      - "依赖安装失败"
+      - "或测试进程启动失败"
+    condition: "environment_broken_not_patch_broken"
+    action: DIAGNOSE_ENVIRONMENT
+    provenance_required: true
+    on_unknown: BLOCK
+    on_conflict: BLOCK
+    mandatory: true
+    applicable_range:
+      repo: "*"
+    needs_llm: false
+    stress_scenarios: [2]
+    gate_codes:
+      - DQ-GATE-RULECAT-001
+
+  - schema_version: "2.0"
+    rule_id: R10
+    priority: 100
+    title: 构建/测试命令由画像唯一决定
+    description: >
+      当仓库画像能唯一确定构建、依赖或测试命令时，
+      直接执行画像给出的命令，不询问模型。
+      画像是「这个仓库长什么样」的事实来源，不是建议。
+    source:
+      kind: profile
+      spec_reference: "profiles/django.yaml#environment"
+    requires:
+      - "画像已声明该命令且 applicable_range 覆盖当前 base_commit"
+    condition: "profile_determines_command"
+    action: RUN_PROFILE_COMMAND
+    provenance_required: true
+    on_unknown: CALL_LLM
+    on_conflict: BLOCK
+    mandatory: false
+    applicable_range:
+      repo: "*"
+      profile_version: v1
+    needs_llm: false
+    stress_scenarios: []
+    gate_codes:
+      - DQ-GATE-PROFILE-001
+      - DQ-GATE-RULECAT-001
+
+  - schema_version: "2.0"
+    rule_id: R12
+    priority: 120
+    title: 未识别错误与规则冲突
+    description: >
+      输出不匹配任何已知规则、同一代码状态出现矛盾证据、
+      或规则适用版本不明时，一律阻塞或回退模型。
+      CONFLICT 绝不可当作 TRUE 执行动作——这是硬约束 I4。
+    source:
+      kind: policy
+      spec_reference: "contracts/workflow.yaml#mandatory.I4"
+    requires:
+      - "错误输出不匹配 R01–R11 任一条件"
+      - "或出现 CONFLICT 谓词"
+      - "或规则 applicable_range 不覆盖当前 commit"
+    condition: "unrecognized_or_conflicting"
+    action: BLOCK_OR_CALL_LLM
+    provenance_required: true
+    on_unknown: BLOCK
+    on_conflict: BLOCK
+    mandatory: true
+    applicable_range:
+      repo: "*"
+    needs_llm: true
+    stress_scenarios: [5, 6]
+    gate_codes:
+      - DQ-GATE-CONFLICT-001
+      - DQ-GATE-RULECAT-001

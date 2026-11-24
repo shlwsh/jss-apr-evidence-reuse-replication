@@ -1,0 +1,179 @@
+# 数据集分层与划分冻结
+#
+# 铁律：train / dev / final 的 instance 列表必须在 P1 规则调优【之前】写入本文件并锁定哈希。
+# 本文件的 frozen_at 与 datasets_sha256 进入每个后续 contract。
+# 派生探针统计量的 derived_from 只能引用 train / dev 的 RUN（DQ-GATE-LEAK-001）。
+
+schema_version: "2.0"
+policy_id: mypaper-dataset-policy
+
+layers:
+  - layer_id: D1
+    name: SWE-bench Verified Django 子集
+    purpose: 规则开发、轨迹标注
+    governance:
+      forbid_gold_patch_query: true
+      forbid_test_patch_query_at_runtime: true
+      leakage_flag_required: true
+      infra_valid_required: true
+    allowed_splits: [train, dev]
+    note: 不得用于 final 主张
+
+  - layer_id: D2
+    name: Django 独立任务
+    purpose: 同仓库泛化
+    governance:
+      profile_generated_from: 该任务历史提交
+      profile_must_be_ancestor_of_base_commit: true
+    allowed_splits: [train, dev, final]
+
+  - layer_id: D3
+    name: SymPy
+    purpose: 迁移性
+    governance:
+      only_replace: [profile, rule_facts]
+      forbid_algorithm_change: true
+    allowed_splits: [train, dev, final]
+
+  - layer_id: D4
+    name: SWE-bench-Live
+    purpose: 降低静态基准污染
+    governance:
+      availability: 待确认
+      usage: 按实际可访问性确定，不得预设已可得
+    allowed_splits: [final]
+
+splits:
+  train:
+    purpose: 规则编写、探针统计量拟合
+    probe_stats_derivable_from: true
+    leak_into: forbid
+  dev:
+    purpose: 超参与预算调优
+    probe_stats_derivable_from: true
+    leak_into: forbid
+  final:
+    purpose: 论文主张
+    probe_stats_derivable_from: false
+    leak_into: forbid
+    single_use: true
+
+probe_stats_rule:
+  # DQ-GATE-LEAK-001 的策略侧定义
+  allowed_source_splits: [train, dev]
+  forbidden_source_splits: [final]
+  on_violation: force_claim_status_blocked
+  error_code: DQ-GATE-LEAK-001
+  implementation_check: derived/probe_stats.json 的 derived_from[] 逐项检查其所属 RUN 的 split 字段
+
+leakage_flags:
+  - flag: gold_patch_in_public_issue
+    action: 标注 + 预先登记的剔除决策
+    decision_owner: project_owner
+  - flag: test_patch_referenced
+    action: 标注 + 敏感性分析
+  - flag: repo_history_contains_fix
+    action: 标注
+  - flag: profile_uses_future_commit
+    action: 强制 blocked
+    error_code: DQ-GATE-PROFILE-001
+
+infra_invalid_criteria:
+  - criterion: 依赖安装失败且无法在 host_profiles 允许范围内解决
+    classify: infra_invalid
+  - criterion: 测试未收集（exit 0 但 collected == 0）
+    classify: infra_invalid
+    note: 与 R05 联动，不得记为 resolved
+  - criterion: 容器启动失败
+    classify: infra_invalid
+  - criterion: 镜像 digest 不存在且禁止联网拉取
+    classify: infra_invalid
+    note: 镜像预取须由 scripts/fetch_images.sh --explicit 显式执行
+  - criterion: 容器内源码状态不等于 base_commit
+    classify: infra_invalid
+    note: >
+      SWE-bench eval 镜像内 /testbed 的 HEAD 是个名为 "SWE-bench" 的空提交，
+      不等于 manifest 里的 base_commit。必须实测
+      `git diff --name-only <base_commit> <HEAD>` 为空且
+      `merge-base --is-ancestor <base_commit> HEAD` 成立，
+      否则采信的收集数不属于该实例。
+  - criterion: 官方 PASS_TO_PASS 基线内的用例失败
+    classify: infra_invalid
+    note: >
+      PASS_TO_PASS 是官方 harness 在**施加 test patch 之后**测得的要求通过集。
+      P0 不施加补丁，故基线外的失败属预期现象（记 baseline_failures）；
+      但基线内用例失败说明本环境确实坏了。此判据由 P0 实测证据支撑：
+      容器内 6 个失败用例（root 权限 2 + PyYAML 时区 3 + inspectdb 方言 1）
+      经与官方 PASS_TO_PASS 精确比对，全部落在基线之外。
+
+infra_valid_definition:
+  note: >
+    P0 回答的问题是「测试栈能不能跑起来」，不是「用例是否全绿」。
+    P0 阶段不施加任何补丁，仓库停在 base_commit，此时失败用例是预期之内的
+    （SWE-bench 的 FAIL_TO_PASS 用例在修复前本就失败）。因此：
+      * infra_valid = 容器可启动 + 源码状态等于 base_commit + collected > 0
+                      + 官方 PASS_TO_PASS 基线内用例全部通过
+      * 基线外的失败用例一律记入 baseline_failures，完整保留在 raw 记录中，
+        **不**记为 invalid_fix —— P0 阶段没有算法，不存在「算法失败」，
+        把它记成 invalid_fix 等于凭空造出一个不存在的失败类别
+      * undetermined（收集数无法解析）既不计入分子也不计入分母
+  invalid_fix_reserved_for: P1 及之后（施加补丁后的评测阶段）
+
+freeze:
+  frozen_at: "2026-10-23T00:00:00Z"
+  datasets_sha256: "77e3cc81830562301d8b50660c286d5e1685fc7afbd792dfcf0f8e3a2e32663d"
+  frozen_by: project_owner
+  split_summary:
+    D1_train: 143
+    D1_dev: 88
+    D3_final: 75
+    total: 306
+  split_rationale: |
+    D1（SWE-bench Verified Django，231 条）承担规则开发与探针统计量拟合：
+    train 143 / dev 88，两份均 ≥ 30，可支撑 primary 主张。
+    D1 绝不进 final（allowed_splits 硬约束）。
+
+    D3（SymPy，75 条）**整体划入 final**，不设 train/dev。
+    理由：规则与 p_a^L 全部来自 D1，SymPy 不参与任何调参。
+    因此「在 SymPy 上调过参」这一质疑在结构上不成立，
+    DQ-GATE-LEAK-001 天然满足，无需事后论证。
+    75 ≥ 30，支撑迁移性结论的统计功效。
+
+    划分由 scripts/build_dataset_manifest.py 以 instance_id 的 SHA-256
+    确定性分桶生成，同输入必得同划分，可由第三方重算复核。
+  pending_layers:
+    D2: "Django 独立任务：需获取 SWE-bench Verified 之外的实例，尚未可得；availability 待确认"
+    D4: "SWE-bench-Live：可访问性待确认；不得预设已可得"
+  infra_valid_note: |
+    manifest 的 infra_valid 列全部为 pending_p0_provision。
+    真实取值只能由 P0 PROVISION 阶段实际执行测试得出，
+    在此之前不得猜测，也不得据此做任何 infra_valid 主张。
+  lock_mechanism: |
+    frozen_at 非 null 后，datactl 每次运行重新计算 datasets_manifest.csv 的 SHA-256
+    并与本文件比对，不一致则 DQ-SCHEMA-DATASET-001 退出 2。
+    需要调整划分时，必须新建划分版本（改 source_commit 或重算权重）并重新签署，
+    禁止就地编辑 manifest 让旧哈希「对上」。
+
+manifest:
+  path: mypaper/datasets/manifests/datasets_manifest.csv
+  required_columns:
+    - instance_id
+    - repo
+    - base_commit
+    - split
+    - filter_reason
+    - leakage_flag
+    - infra_valid
+    - profile_version
+  unique_key: [instance_id, base_commit]
+  generated_by: scripts/build_dataset_manifest.py
+  generator_rationale: >
+    划分必须可复算，因此禁止人工编辑与随机种子。
+    脚本以 instance_id 的 SHA-256 做确定性分桶，同输入必得同结果；
+    脚本内置分层硬约束（D1 禁 final）与容量下限（每份 ≥30）自检。
+  actual_columns:
+    # 实际写出的列，比 required_columns 多两项用于可追溯
+    - layer_id          # 归属层，便于按层核对分层约束
+    - source_dataset    # 源数据集名
+    - source_commit     # 源数据集 commit 指纹
+  status: frozen

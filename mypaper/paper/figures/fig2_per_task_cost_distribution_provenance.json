@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.0",
+  "artifact_id": "fig2_per_task_cost_distribution",
+  "artifact_type": "figure",
+  "artifact_path": "paper/figures/fig2_per_task_cost_distribution.pdf",
+  "artifact_sha256": "fc651c17c79bf90d8857155baf6e093e26c13c87c08f66da575171ebceccc7be",
+  "png_sha256": "67f1812332907d8cc44a062c655cf2c2ba0085f0c898db1ff7db32671c9a730e",
+  "dpi": 300,
+  "generated_at": "2026-11-24T03:14:40Z",
+  "generator": {
+    "path": "experiments/scripts/generate_jss_paper_artifacts.py",
+    "commit": "52d81efc2b8aaccb495683fc65f29054f603f6ae",
+    "version": "1.2"
+  },
+  "inputs": [
+    {
+      "result_id": "RQ1_MEAN_COST_DJANGO_DEV32_B4",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "result_id": "RQ1_MEAN_COST_DJANGO_DEV32_B5",
+      "source_data_path": "experiments/registry/result_registry.jsonl",
+      "source_data_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "registry_sha256": "2d6fea2f3c3c1d1a112dd48713878c9d9d22785331d0bcc98acea2eb858f5480",
+      "role": "comparison"
+    },
+    {
+      "source_data_path": "experiments/runs/RUN-20261122T113621Z-bc7a84/raw/p1_sessions.jsonl",
+      "source_data_sha256": "d84c457bab5f582dbdf0345255715ab8e4c3603e283433dd0a5cb7bab1e0a8eb",
+      "role": "series"
+    },
+    {
+      "source_data_path": "experiments/runs/RUN-20261122T113621Z-721527/raw/p1_sessions.jsonl",
+      "source_data_sha256": "36a7541a7c192824d7ef92dc7685410c7f2e912beb5fecf92a619f4d2133f2d8",
+      "role": "series"
+    }
+  ],
+  "transform": {
+    "transform_id": "jss_django_paired_cost_scatter",
+    "script_sha256": "94585d26f1ffa6e065b3bf0c0241e25690efa03af4a4b5e5faec930d7b9270db",
+    "style_module": "paper/figures/plot_style.py",
+    "parameters": {
+      "style_sha256": "48a18870c39387c71c3f43ed0898aed61d9b3dd6d3ea3401275e834d70d0c308",
+      "python": "3.12.3",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5"
+    }
+  },
+  "gate_check": {
+    "exit_code": 0,
+    "checked_at": "2026-11-24T03:14:40Z"
+  }
+}

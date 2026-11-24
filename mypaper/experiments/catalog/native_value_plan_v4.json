@@ -1,0 +1,91 @@
+{
+  "schema_version": "2.0",
+  "plan_id": "native_value_plan_v4",
+  "created_at": "2026-11-20T16:56:00+08:00",
+  "status": "pre_registered",
+  "purpose": "在六个从未参与算法开发与任何一轮工程验证、且具备封存 P0 环境观测的 Django 实例（4 dev + 2 train，各重复 2 次 = 12 独立配对）上，验证冻结版 v27 B5 相对 B4 的质量非劣、全成本下降、机制可审计归因与零回归安全。",
+  "supersedes": "native_value_plan_v3",
+  "metric_catalog_ref": {
+    "path": "mypaper/experiments/catalog/metric_catalog.yaml",
+    "sha256": "32ca198293237c09be1eb98719432d99a02b392b244ad23cbfa60056f8a6487b"
+  },
+  "exposure_audit": {
+    "ledger_path": "mypaper/experiments/catalog/native_exposure_ledger_v2.json",
+    "ledger_sha256": "22190e3a75ba2c85888d352482a5affaa8cae527d13d1543d13e954d1c02bd62",
+    "rule": "证据树中存在该实例的 session_events.jsonl 即视为已暴露；P0 环境观测不构成暴露。"
+  },
+  "algorithm_binding": {
+    "b4_config": {
+      "path": "mypaper/configs/execution/native_b4_evidence_v27.yaml",
+      "sha256": "a0e06f39c82cbae98d64382c131475b4d41facc70040303772962f2a2fa7e9dd"
+    },
+    "b5_config": {
+      "path": "mypaper/configs/execution/native_b5_features_v27.yaml",
+      "sha256": "134d926d636ffcb6d5a6031121394d8787dfe41f87f380eb763b267d7b2fb1d5"
+    },
+    "probe_stats": {
+      "path": "mypaper/configs/execution/references/b5_probe_stats_measured_v1.json",
+      "sha256": "b26226c6dd759f6d161837da6fbfaf7d471d7462470f135031fa2d73c276f3af"
+    },
+    "runner_source": {
+      "path": "mypaper/experiments/runner/native_execution.py",
+      "sha256": "b58bd303ecb22a99e7040ff8342cad1a7b774f1e398a3a75dea080fb3280e78b"
+    },
+    "profile_source": {
+      "path": "mypaper/profiles/django.yaml",
+      "sha256": "565ecb0c4592b0ff8e8843a0815d41210043a51e41e0461cec92de3dec1610c2"
+    },
+    "metrics_source": {
+      "path": "mypaper/experiments/runner/native_metrics.py",
+      "sha256": "800c574b1d67a899c70460cf3311ae9e2b2d95e90b6e75b312facee0ba6cf565"
+    }
+  },
+  "sample_plan": {
+    "split": "dev_plus_train_unexposed",
+    "layer": "D1",
+    "exposure": "unexposed_by_algorithm_development",
+    "task_ids": [
+      "django__django-11999",
+      "django__django-12125",
+      "django__django-13158",
+      "django__django-14351",
+      "django__django-13028",
+      "django__django-13033"
+    ],
+    "repetitions": 2,
+    "planned_pairs": 12,
+    "min_n_for_primary": 30,
+    "no_substitution_rule": "失败与阻断配对原样保留并计入分母，不替换任务、不事后改阈值。"
+  },
+  "statistics": {
+    "method": "task_clustered_paired_bootstrap",
+    "cluster_key": "instance_id",
+    "resamples": 10000,
+    "seed": 20261120,
+    "confidence": 0.95,
+    "secondary_tests": [
+      "exact_sign_test",
+      "exact_permutation_test",
+      "mcnemar_exact",
+      "wilson_interval"
+    ]
+  },
+  "acceptance": {
+    "engineering_signal": {
+      "effectiveness_non_inferiority_margin": 0.05,
+      "minimum_cost_reduction": 0.1,
+      "minimum_improved_tasks": 3,
+      "minimum_attributed_model_call_omissions": 6,
+      "minimum_auditable_share_of_paired_model_call_reduction": 0.1,
+      "require_omission_evidence_binding": true,
+      "require_zero_regression_and_missing": true,
+      "require_ci_lower_bound_above_zero": false
+    },
+    "primary_claim": {
+      "minimum_cost_reduction": 0.05,
+      "require_ci_lower_bound_above_zero": true,
+      "min_n_for_primary": 30,
+      "minimum_auditable_share_of_paired_model_call_reduction": 0.25
+    }
+  }
+}

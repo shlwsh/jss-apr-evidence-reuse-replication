@@ -1,0 +1,170 @@
+# 仓库画像（RSP）—— Django
+#
+# 画像是「这个仓库长什么样」的事实集合，来源只能是仓库自身的文件。
+# 铁律：source_commit 必须是任务 base_commit 的祖先（DQ-GATE-PROFILE-001）。
+# 用到 base_commit 之后的文档 = 未来泄漏。
+
+schema_version: "2.0"
+profile_id: django
+profile_version: v1
+repo: django/django
+language: python
+status: active
+
+source:
+  # 画像来源 commit：取本仓库全部 231 个 SWE-bench Verified 实例 base_commit
+  # 中最早的一个（2016-11-09），已逐一验证它是其余 230 个 base_commit 的祖先。
+  # 因此任何 D1 实例在其仓库状态下检出的文件，都不含该实例的修复信息。
+  # 校验命令（可复算）：
+  #   git -C E:/cactus-data/repo-cache/django__django.git \
+  #       merge-base --is-ancestor f8fab6f9… <每个 base_commit>
+  commit: "f8fab6f90233c7114d642dfe01a4e6d4cb14ee7d"
+  commit_verified: true
+  verified_against_base_commit: all_231_instances
+  commit_date: "2016-11-09T07:11:46-05:00"
+  commit_subject: "Fixed #27414 -- Doc'd that F() expressions on relations return pk values."
+  files_inspected:
+    - setup.py
+    - setup.cfg
+    - tox.ini
+    - django/__init__.py
+  note: >
+    files_inspected 记录的是用于确定构建/测试命令的四个文件。
+    完整文件清单可由 `git ls-tree -r <commit>` 复算，
+    此处只列出实际读取过的文件，不虚报覆盖面。
+
+# ---------------------------------------------------------------------------
+# 环境构建
+# ---------------------------------------------------------------------------
+# ⚠ 命令依据 source.commit（2016-11）处的仓库实际文件，而非现代 Django 惯例。
+#   该时期的 Django 测试栈是自研的 tests/runtests.py + unittest，
+#   仓库里没有 pytest.ini、没有 [tool.pytest]、也没有 pytest 依赖。
+#   证据：source.commit 处的 tox.ini 写明
+#     changedir = tests
+#     commands  = {envpython} runtests.py {posargs}
+#   若沿用「Django = pytest」会直接导致测试收集数为 0，
+#   触发 R05（收集数为 0 且应有测试 = 失败）并被误判为 infra_invalid。
+environment:
+  base_image:
+    repository: python
+    tag: "3.11"
+    digest: null          # P0 由 scripts/fetch_images.sh --explicit 预取后回填
+    digest_status: pending_p0_provision
+  setup:
+    # 2016 年的 setup.py 无 extras_require=test，故不用 -e .[test]
+    install_command: "pip install -e ."
+    requirements_file: tests/requirements/py3.txt
+    test_command: "python tests/runtests.py"
+    test_command_form: "python tests/runtests.py <test_label>"
+    compile_command: "python -m compileall -q django"
+  network_required_during_setup: true
+  network_note: >
+    依赖安装需要网络。这属于 P0 PROVISION 阶段的显式联网步骤，
+    不在 datactl 默认校验路径内（默认校验禁止联网）。
+  pinned_dependencies:
+    note: >
+      2016 年的依赖声明（tests/requirements/py3.txt）没有上限约束，
+      直接 pip install 会拉到当代版本并大概率失败。
+      P0 必须先生成带上限的 lock 文件并提交，
+      否则「可复现」无从谈起 —— 这正是 K-1 风险（依赖漂移）。
+    lock_file: constraints/py3.lock
+    lock_status: pending_p0_provision
+
+# ---------------------------------------------------------------------------
+# 测试发现
+# ---------------------------------------------------------------------------
+test_discovery:
+  framework: django_custom_runner   # tests/runtests.py + unittest，非 pytest
+  runner_entrypoint: tests/runtests.py
+  runner_flags:
+    parallel: "--parallel"
+    verbosity: "--verbosity"
+  expected_collected_when_healthy: "> 0"   # 健康环境下测试收集数必须 > 0
+  zero_collected_is_failure: true      # R05
+  markers: []
+  known_flaky_markers: []
+  related_test_labels_by_source_path:
+    django/contrib/contenttypes/fields.py:
+      - prefetch_related
+    django/db/models/aggregates.py:
+      - aggregation
+      - annotations
+      - expressions_case
+    django/db/models/sql/compiler.py:
+      - queries
+      - aggregation
+      - aggregation_regress
+      - annotations
+      - expressions
+      - expressions_case
+      - filtered_relation
+      - lookup
+      - ordering
+  marker_note: >
+    pytest 的 slow/databases/selenium 标记属于现代 Django，2016 年不存在。
+    此处保留空列表而非沿用，是为避免画像暗示仓库具备它实际没有的能力。
+  sqlite_default: >
+    该期 runtests.py 默认用 SQLite 内存/文件库，无需外部数据库服务。
+    涉及 PostgreSQL/MySQL/Oracle 的测试需显式指定 settings，
+    本项目默认排除，避免把数据库依赖计入 infra_valid 判定。
+
+# ---------------------------------------------------------------------------
+# 可形式化的确定性检查（R10 的依据）
+# ---------------------------------------------------------------------------
+deterministic_checks:
+  - check_id: DJ-01
+    kind: patch_applicability
+    command: "git apply --check"
+    rule: R01
+  - check_id: DJ-02
+    kind: syntax
+    command: "python -m compileall -q <changed_files>"
+    rule: R02
+  - check_id: DJ-03
+    kind: import_smoke
+    command: "python -c 'import django'"
+    rule: R10
+  - check_id: DJ-04
+    kind: target_test_module
+    command_template: "python -m pytest -q {module}::{test_class}::{test_name}"
+    rule: R10
+
+# ---------------------------------------------------------------------------
+# 成本路由参数
+# ---------------------------------------------------------------------------
+probes:
+  - probe_id: DJ-P01
+    description: 补丁套用性检查
+    kind: static
+    estimated_cost_usd: 0.0
+    expects: patch_applies
+    command_template: "git diff --check HEAD"
+  - probe_id: DJ-P02
+    description: 语法编译检查
+    kind: static
+    estimated_cost_usd: 0.0
+    expects: syntax_ok
+    command_template: "python -m compileall -q {changed_files}"
+  - probe_id: DJ-P03
+    description: 目标测试模块执行
+    kind: dynamic
+    estimated_cost_usd: null       # W5 依 model_pricing.yaml 冻结后回填
+    expects: test_result
+    command_template: "python tests/runtests.py {module} --settings=test_sqlite --parallel 4 --verbosity 1"
+  - probe_id: DJ-P04
+    description: 关联模块定向回归测试（收敛为变更路径映射模块集，避免全量套件超时）
+    kind: dynamic
+    estimated_cost_usd: null
+    expects: regression_free
+    command_template: "python tests/runtests.py {module} --settings=test_sqlite --parallel 4 --verbosity 1"
+
+# ---------------------------------------------------------------------------
+# 维护
+# ---------------------------------------------------------------------------
+maintenance:
+  owner: null              # 待 project_owner 指定
+  reviewed_at: null
+  rule_costs_measured: false
+  note: >
+    画像维护成本是独立指标（K-2 风险）。若跨仓库迁移需要逐任务手写画像，
+    必须把维护成本作为论文的独立结果报告，而不是隐藏在工程细节里。

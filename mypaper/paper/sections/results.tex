@@ -1,0 +1,75 @@
+\section{Results}
+\label{sec:results}
+
+Table~\ref{tab:formal-main-results} reports the outcome of each arm. Table~\ref{tab:paired-summary} compares arms on the same tasks.
+
+\input{tables/tab_main_results}
+
+\subsection{RQ1. Test identity and evidence reuse}
+
+Isolated evaluation produced a verdict for 190 of 214 attempts (88.8\%). Of the remaining 24, 13 ended with an empty diff and 11 were blocked, including both arms on \texttt{django\_\_django-15863}. In all 190 verdicts, each expected test appeared once and had a terminal outcome without being skipped.
+
+We matched 214/214 supervisor logs to the sealed attempts and verified 764/764 evidence-file hashes across 105 sessions. Fourteen events recorded a patch hash at reuse time, and each matched the referenced evidence. For the remaining events, we linked records by action, probe, and evidence IDs. All 750/750 patch hashes in this group matched the action-scheduling snapshots.
+
+Regressions were uncommon in Phase~II. On Django, \texttt{B5-v33} had one session with four regressed tests, and \texttt{B4-v33} had none. On SymPy, \texttt{B5-v33} had none, while \texttt{B4-v33} had one session with one regressed test.
+
+\subsection{RQ2. Cost, resolution, and latency on Django}
+
+In Phase~I, \texttt{B5} cost less than \texttt{B4} on 24 of 32 tasks (median reduction 20.0\%, \(p=0.0070\)). The fixed-order control cost less on 25 tasks (median reduction 27.6\%, \(p=0.0021\)). The fixed-order control matched the baseline's resolution rate of \ResultRval{RQ1_RESOLVED_RATE_DJANGO_DEV32_B4} and had the lowest observed cost per resolved issue, \ResultRval{RQ1_COST_PER_RESOLVED_DJANGO_DEV32_B3_FIXED}. The initial \texttt{B5} resolved \ResultRval{RQ1_RESOLVED_RATE_DJANGO_DEV32_B5} of tasks, 9.4 percentage points below the baseline. The difference was \(-7.4\) points among the 27 pairs with two verdicts. Figure~\ref{fig:django-three-arm} summarizes the arms, and Fig.~\ref{fig:django-per-task} shows the paired costs behind the \texttt{B5} comparison.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_django_three_arm_comparison.pdf}
+\caption{Phase~I comparison on 32 Django tasks. Separate axes show (a) the fraction of tasks resolved, (b) mean estimated API cost, (c) cost per resolved task, and (d) mean model calls. \texttt{B3 fixed} denotes the fixed-order control. \plotcredit}
+\label{fig:django-three-arm}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.64\linewidth]{figures/fig2_per_task_cost_distribution.pdf}
+\caption{Paired Phase~I API costs on Django. Each point represents one task. Points below the equality line cost less with the dynamic router (\texttt{B5}) than with the baseline (\texttt{B4}). Both axes use a logarithmic scale. \plotcredit}
+\label{fig:django-per-task}
+\end{figure}
+
+\paragraph{API cost and model calls}
+Across the 27 Phase~II Django tasks, estimated API cost fell from \$0.23442 with \texttt{B4-v33} to \$0.13102 with \texttt{B5-v33}, a reduction of 44.11\% (95\% CI 17.59\% to 58.03\%). Repair-session requests fell from 554 to 371, a reduction of 33.03\% (95\% CI 13.13\% to 49.38\%). These counts exclude the 196 calls used to generate shared Django reproduction scripts. The cost totals assign half of that preparation cost to each arm. Ten early Django submissions omitted the next model call, compared with none on SymPy. The reduction in calls also reflects changes elsewhere in the repair sessions.
+
+The cost win/loss/tie count was 22/4/1. The exact two-sided sign test gave \(p_{\mathrm{excl}}=0.00053\) without the blocked zero-cost tie and \(p_{\mathrm{all}}=0.00151\) when the tie counted as a non-win. Median cost fell by 20.93\% among the 26 tasks with positive baseline cost. Omitting the pair with the highest combined cost reduced the pooled saving to 37.57\%. Cost per resolved issue fell by 46.54\%. The first batch showed a 32.93\% pooled reduction and the second showed a 47.54\% reduction. Figure~\ref{fig:v33-strong-positive} and Table~\ref{tab:paired-summary} give the batch estimates and intervals.
+
+\PairedCohortTable
+
+\paragraph{Resolution}
+\texttt{B5-v33} resolved 23/27 tasks and \texttt{B4-v33} resolved 22/27. The paired difference was \(+3.70\) percentage points (95\% CI \(-7.41\) to \(+14.81\), exact McNemar \(p=1.000\)). Both arms resolved 21 tasks, two were resolved only by \texttt{B5-v33}, one only by \texttt{B4-v33}, and three by neither. Among 24 both-evaluated pairs, each arm resolved 22 (difference \(+0.00\) points). The full interval extends below the \(-5\)-point reference margin and above zero, leaving non-inferiority and superiority unresolved. Decision-level \texttt{wrong\_route\_rate} is recorded as unmeasured (\texttt{null}, \texttt{context\_only}) because sealed runs do not include an independent per-decision correctness oracle, and attempt-level unresolved proportions are not substituted as a proxy.
+
+\paragraph{Wall time}
+Across all 27 Phase~II Django pairs (zero missing wall-time values), median wall time rose from 154.8\,s under \texttt{B4-v33} to 225.3\,s under \texttt{B5-v33}, and linear-interpolation P95 rose from \ResultRval{RQ1_WALL_P95_DJANGO_DEV27_V33_B4} to \ResultRval{RQ1_WALL_P95_DJANGO_DEV27_V33_B5}. The paired wall-time difference (\texttt{B5-v33} minus \texttt{B4-v33}) had a median of \(+55.5\)\,s (IQR \(+8.4\) to \(+236.2\)\,s), with \texttt{B5-v33} slower on 22/27 tasks. Excluding the single shared blocked pair (\texttt{django-15863}, 16.7 vs.\ 15.9\,s), the 26 non-blocked pairs showed medians of 155.2 vs.\ 234.6\,s and a paired median difference of \(+62.8\)\,s (IQR \(+13.8\) to \(+251.4\)\,s). Both frozen batches had higher \texttt{B5-v33} medians—first batch (\(N=12\)): 159.4 vs.\ 234.6\,s (paired median \(+99.5\)\,s, IQR \(+4.7\) to \(+371.7\)\,s); second batch (\(N=15\)): 128.5 vs.\ 222.6\,s (paired median \(+46.6\)\,s, IQR \(+23.7\) to \(+153.3\)\,s)—whereas P95 moved in opposite directions (396.1 to 959.0\,s in the first batch vs.\ 685.8 to 674.1\,s in the second). Using a post hoc descriptive 600\,s (10-minute) threshold, 1/27 \texttt{B4-v33} attempts (3.7\%; 0/12 first batch, 1/15 second) exceeded 600\,s versus 4/27 \texttt{B5-v33} attempts (14.8\%; 3/12 first batch, 1/15 second). Recorded limit exits with salvaged diffs numbered 3/27 for \texttt{B4-v33} and 1/27 for \texttt{B5-v33}. The runs do not isolate the time effects of local probes, model waiting, and limit exits.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_v33_full_strong_positive_comparison.pdf}
+\caption{Paired Phase~II outcomes. Points and bars in (a) and (b) mark estimates and 95\% paired bootstrap intervals. The dotted line marks the \(-5\) percentage-point reference margin for resolution. Positive values in (b) and (c) favor \texttt{B5-v33} on cost. Panel (c) shows the 26 Django pairs with positive baseline cost. One blocked zero-cost tie is excluded, and the dashed line marks the median. \plotcredit}
+\label{fig:v33-strong-positive}
+\end{figure}
+
+\subsection{RQ3. Limit exits and missing calibration entries}
+
+On \texttt{django-11749} and \texttt{django-14053}, \texttt{B5} reached a limit and submitted an empty result despite having edited the working tree. On SymPy, the router could not match repository-specific probe IDs to the calibration records and produced no \texttt{RUN\_PROBE} decisions. The shared terminal path still executed the \texttt{SY-P02} command 11 times.
+
+The revised runner recovered eight diffs at limit exits. On Django, \texttt{B4-v33} recovered three diffs and resolved one task. \texttt{B5-v33} recovered one diff and did not resolve that task. On SymPy, \texttt{B4-v33} recovered one diff and resolved that task, and \texttt{B5-v33} recovered three diffs and resolved all three. All eight recovered diffs reached isolated evaluation.
+
+\subsection{RQ4. SymPy adaptation and retest}
+
+The SymPy adaptation supplied four command templates, a test-result hook, and the fallback by expected probe outcome. We did not measure the developer time required to prepare these components.
+
+The revised Django arm logged 104 pre-model syntax-probe decisions, of which 14 executed a command and 90 reused evidence. The revised SymPy arm logged 258 pre-model decisions, with 47 executions and 211 reuses. Django and SymPy also logged 25 and 13 shared terminal \texttt{RUN\_PROBE} decisions, respectively. Each of those terminal decisions followed a reuse. On SymPy, the combined count increased from zero in Phase~I to 271 in Phase~II.
+
+Figure~\ref{fig:cross-repo-transfer} reports two comparisons on the same 16 SymPy tasks. Across versions, the \texttt{B5} resolution count rose from 9/16 to 12/16. Within \texttt{v33}, \texttt{B5} resolved 12/16 and \texttt{B4} resolved 10/16 (difference \(+12.50\) percentage points, 95\% CI \(-12.50\) to \(+37.50\), exact McNemar \(p=0.625\)). The difference was \(+9.09\) points among the 11 both-evaluated pairs. \texttt{B5-v33} had no observed regressions.
+
+Estimated API cost fell by 0.99\% (95\% CI \(-73.22\%\) to \(+35.21\%\)). The arm cost less on six tasks and more on ten (\(p=0.4545\)). Omitting the highest combined-cost pair changed the pooled estimate to a 32.81\% increase. Cost per resolved issue fell by 17.49\%, but repair-session calls rose from 436 to 468 and P95 wall time rose from \ResultRval{RQ1_WALL_P95_SYMPY_FINAL16_V33_B4} to \ResultRval{RQ1_WALL_P95_SYMPY_FINAL16_V33_B5}. The retest establishes that the revised controller selected the syntax probe on these tasks. It leaves the API cost difference uncertain.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_cross_repo_sympy_transfer.pdf}
+\caption{Same-task comparison on 16 SymPy tasks. Lines connect the baseline (\texttt{B4}, circles) and router (\texttt{B5}, squares) within each phase. Panel (a) shows resolution and (b) shows estimated API cost per resolved task. \plotcredit}
+\label{fig:cross-repo-transfer}
+\end{figure}

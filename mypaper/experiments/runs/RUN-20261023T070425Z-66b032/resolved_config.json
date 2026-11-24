@@ -1,0 +1,54 @@
+{
+  "schema_version": "2.0",
+  "run_id": "RUN-20261023T070425Z-66b032",
+  "experiment_id": "EXP-ENV-P0-DJANGO-V6",
+  "purpose": "exploratory",
+  "contract": {
+    "path": "contract.json",
+    "sha256": "f3545365da061fb3c39274038ad5b64959a87ad9c0a74b88810e07e0d5e164a0",
+    "source_path": "experiments/scripts/p0_env_verification_container.py"
+  },
+  "workload": {
+    "entrypoint": "python -m experiments.scripts.p0_env_verification_container",
+    "repetitions": 1,
+    "split": "dev",
+    "instances": [
+      "django__django-10554",
+      "django__django-10880",
+      "django__django-10914",
+      "django__django-10999",
+      "django__django-11066",
+      "django__django-11119",
+      "django__django-11141",
+      "django__django-11179",
+      "django__django-11211",
+      "django__django-11276"
+    ]
+  },
+  "baseline": {
+    "path": "datasets/baselines/swe-bench-verified_baseline.json",
+    "sha256": "36e03b2963177f1f5207c001d30c61d59dc4c18f168a40ade748bf3459adee22"
+  },
+  "runtime": {
+    "compose_sha256": "efe0a453688e68193fc70bceedafa58a74c43b6994a79ea65b10483c76e41c90",
+    "compose_path": "experiments/compose/p0_envcheck.compose.yaml",
+    "host_profile": "REF-CPU-LAPTOP",
+    "network_default": "disabled",
+    "model": "deepseek-flash",
+    "model_version": "DeepSeek-V4.1-Flash-1017",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_output_tokens": 16384,
+    "max_turns": 30,
+    "seed": null,
+    "budget_usd": 8.0,
+    "pricing_ref": "mypaper/experiments/catalog/model_pricing.yaml",
+    "profile_version": "v1",
+    "rule_catalog_sha256": "7da482faa4b3c1eb8760dc9848d4ab7887fd151988ddf3954641cfccdb929e5b",
+    "router_policy_sha256": "6f5db365b0122f36899b3dd8a0dc4b17aa4599a2c34e1ec551d9f07ba2dddb76"
+  },
+  "image_digest_registry": {
+    "path": "experiments/catalog/image_digest_registry.json",
+    "sha256": "1166c43cf1c186cb0887f151e6051154bc7c9f72fd990ed0f2d4aa06d0fb8dfd"
+  }
+}

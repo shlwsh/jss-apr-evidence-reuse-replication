@@ -1,0 +1,117 @@
+{
+  "schema_version": "2.0",
+  "plan_id": "native_value_plan_v5",
+  "created_at": "2026-11-21T17:49:52+0800",
+  "status": "pre_registered",
+  "purpose": "在六个未暴露且具备有效 P0 证据的 Django 实例（各重复 2 次 = 12 独立配对）上，验证冻结版 v29（含 stagnation_control=on）相对匹配 B4 v28 的质量非劣、全成本下降、机制可审计归因与零回归安全。",
+  "supersedes": "native_value_plan_v4",
+  "metric_catalog_ref": {
+    "path": "mypaper/experiments/catalog/metric_catalog.yaml",
+    "sha256": "32ca198293237c09be1eb98719432d99a02b392b244ad23cbfa60056f8a6487b"
+  },
+  "exposure_audit": {
+    "ledger_path": "mypaper/experiments/catalog/native_exposure_ledger_v3.json",
+    "ledger_sha256": "c8699afadb53e83c96f200edcf7d92df3c36d8a2ab7417abc67bb252d7959ea1",
+    "rule": "证据树中存在该实例的 session_events.jsonl 即视为已暴露；P0 环境观测不构成暴露。"
+  },
+  "algorithm_binding": {
+    "b4_config": {
+      "path": "mypaper/configs/execution/native_b4_evidence_v28.yaml",
+      "sha256": "07fec6234f647c9b96b2f35663168cec0d5588c397a70ee25f11023cb1c190f7"
+    },
+    "b5_config": {
+      "path": "mypaper/configs/execution/native_b5_features_v29.yaml",
+      "sha256": "3769098a0e7c074405969bfcfd0d6b6266def1d8b1621873a5022c874d186d9e",
+      "stagnation_control": "on"
+    },
+    "probe_stats": {
+      "path": "mypaper/configs/execution/references/b5_probe_stats_measured_v1.json",
+      "sha256": "b26226c6dd759f6d161837da6fbfaf7d471d7462470f135031fa2d73c276f3af"
+    },
+    "runner_source": {
+      "path": "mypaper/experiments/runner/native_execution.py",
+      "sha256": "6c31778b49c019ec4f8c65ee99c316859ea64e0811b0c2c989ddcbe957a69656"
+    },
+    "stagnation_control_source": {
+      "path": "mypaper/src/stagnation_control.py",
+      "sha256": "c706e153008f38e335383a99acaec306f2b57c10071b8591e26735324435a193"
+    },
+    "profile_source": {
+      "path": "mypaper/profiles/django.yaml",
+      "sha256": "565ecb0c4592b0ff8e8843a0815d41210043a51e41e0461cec92de3dec1610c2"
+    },
+    "metrics_source": {
+      "path": "mypaper/experiments/runner/native_metrics.py",
+      "sha256": "800c574b1d67a899c70460cf3311ae9e2b2d95e90b6e75b312facee0ba6cf565"
+    }
+  },
+  "sample_plan": {
+    "split": "dev_plus_train_unexposed",
+    "layer": "D1",
+    "exposure": "unexposed_by_algorithm_development",
+    "task_ids": [
+      "django__django-13449",
+      "django__django-14672",
+      "django__django-10973",
+      "django__django-11066",
+      "django__django-11087",
+      "django__django-11820"
+    ],
+    "task_splits": {
+      "django__django-10973": "train",
+      "django__django-11066": "dev",
+      "django__django-11087": "train",
+      "django__django-11820": "train",
+      "django__django-13449": "train",
+      "django__django-14672": "train"
+    },
+    "p0_evidence": {
+      "django__django-13449": "RUN-20261120T004125Z-2b5909",
+      "django__django-14672": "RUN-20261120T004125Z-2b5909",
+      "django__django-10973": "RUN-20261023T101259Z-bbc6bc",
+      "django__django-11066": "RUN-20261023T070425Z-66b032",
+      "django__django-11087": "RUN-20261023T101259Z-bbc6bc",
+      "django__django-11820": "RUN-20261121T094927Z-a6ee0b"
+    },
+    "repetitions": 2,
+    "planned_pairs": 12,
+    "min_n_for_primary": 30,
+    "no_substitution_rule": "失败与阻断配对原样保留并计入分母，不替换任务、不事后改阈值。"
+  },
+  "statistics": {
+    "method": "task_clustered_paired_bootstrap",
+    "cluster_key": "instance_id",
+    "resamples": 10000,
+    "seed": 20261121,
+    "confidence": 0.95,
+    "secondary_tests": [
+      "exact_sign_test",
+      "exact_permutation_test",
+      "mcnemar_exact",
+      "wilson_interval"
+    ]
+  },
+  "acceptance": {
+    "engineering_signal": {
+      "effectiveness_non_inferiority_margin": 0.05,
+      "minimum_cost_reduction": 0.1,
+      "minimum_improved_tasks": 3,
+      "minimum_attributed_model_call_omissions": 6,
+      "minimum_auditable_share_of_paired_model_call_reduction": 0.1,
+      "require_omission_evidence_binding": true,
+      "require_zero_regression_and_missing": true,
+      "require_ci_lower_bound_above_zero": false
+    },
+    "primary_claim": {
+      "minimum_cost_reduction": 0.05,
+      "require_ci_lower_bound_above_zero": true,
+      "min_n_for_primary": 30,
+      "minimum_auditable_share_of_paired_model_call_reduction": 0.25
+    }
+  },
+  "t07_candidate_delivery": {
+    "report": "docs-md/report/v1.0_20261121-141713_T07停滞控制R3开发退出裁决.md",
+    "b5_on_evidence": "docs-md/audit-evidence/native_v29_stagnation_switch_on_r3_20261121",
+    "b5_off_evidence": "docs-md/audit-evidence/native_v28_stagnation_switch_off_r3_20261121"
+  }
+}

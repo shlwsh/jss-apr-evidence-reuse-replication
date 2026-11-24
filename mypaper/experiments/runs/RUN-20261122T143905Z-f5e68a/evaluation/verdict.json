@@ -1,0 +1,32 @@
+{
+  "schema_version": "2.0",
+  "run_id": "RUN-20261122T143905Z-f5e68a",
+  "experiment_id": "EXP-P1-B5-SYMPY-V1",
+  "arm": "B5",
+  "evaluated_at": "2026-11-22T14:39:05Z",
+  "isolated_evaluator": true,
+  "n_tasks": 16,
+  "resolved_count": 9,
+  "resolved_rate": 0.5625,
+  "identity_invalid_count": 0,
+  "regressed_tests_total": 1,
+  "all_identities_valid": true,
+  "per_task_sha256": {
+    "sympy__sympy-12419": null,
+    "sympy__sympy-12481": "7fbdb77964275394c49c32e0d7c92bc9e7ba6ec5b4406e84a189c9edaa7fd4a2",
+    "sympy__sympy-12489": "605cc10e751293abdd3b9b7a5708f91268d124e29238a32fcc9aab3ff177883d",
+    "sympy__sympy-13031": null,
+    "sympy__sympy-13480": "9c3f93aa4abcdd6313ae124a06c16807c38a49d274d1f9ef8f627a16976c3cd4",
+    "sympy__sympy-13551": null,
+    "sympy__sympy-14711": "305258f758b245d6872da6e88ac7c0085601cc13c7eb78afb5c4ac2af9c5523e",
+    "sympy__sympy-15017": "5016553289e11a5711a6c2dab6a399ecf5ae207560ca6ee208c820c92e44d43b",
+    "sympy__sympy-15345": "5e770d311ef338a88d2e93e3b63ff0449ef1817b5ad1ad4345e5708cf5f0f80f",
+    "sympy__sympy-15809": "187493d59824a8fdb933c321f120fb8332c48e774e212c5259c5d36db37905d3",
+    "sympy__sympy-15976": "f599c8e9e22968f97daf9f26c367d5e3b9e9db010552f16e8779b5fd7d20055a",
+    "sympy__sympy-16766": "20fe5372a3b1d71a44aaae3576d2555fad1c92d1d394f2d5227296549857fcc0",
+    "sympy__sympy-16792": "5f0ee6e442c66a8df20fdf0e9a0441827eebf8d80562c2b73b377af9b97663eb",
+    "sympy__sympy-16886": "217279e15344699d7fc463b6ad0e6e3ee0611313576080fba85ae17fd9362188",
+    "sympy__sympy-17318": null,
+    "sympy__sympy-17655": null
+  }
+}

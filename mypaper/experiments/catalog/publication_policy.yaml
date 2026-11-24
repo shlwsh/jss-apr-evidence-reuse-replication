@@ -1,0 +1,126 @@
+# 只读镜像：configs/policies/publication_policy.json
+#
+# 存在理由：让评审者能在不读 JSON 的情况下审阅策略。
+# 唯一权威：configs/policies/publication_policy.json。compute_claim_status 只读 JSON。
+# 若二者不一致，datactl schema validate 报 DQ-SCHEMA-POLICY-001 并退出 2。
+#
+# 本文件由 scripts/check_policy_mirror.py 生成，禁止手工编辑。
+
+schema_version: '2.0'
+mirror_of: mypaper/configs/policies/publication_policy.json
+generated_by: scripts/check_policy_mirror.py
+authoritative: false
+enums:
+  claim_status:
+  - primary
+  - supporting
+  - context_only
+  - blocked
+  integrity_status:
+  - verified
+  - reconstructed
+  - incomplete
+  - invalid
+  capture_mode:
+  - observed
+  - reconstructed
+  analysis_profile:
+  - proportion
+  - paired_numeric
+  - latency_distribution
+  - descriptive
+  - null_informative
+cap_order:
+- context_only
+- supporting
+- primary
+cap_resolution: min
+rules_priority_order:
+- rule_id: PUB-INVALID-001
+  priority: 10
+  effect: claim_status=blocked
+- rule_id: PUB-MISSINGSTATS-001
+  priority: 20
+  effect: claim_status=blocked
+- rule_id: PUB-CONFLICT-001
+  priority: 30
+  effect: claim_status=blocked
+- rule_id: PUB-EVALLEAK-001
+  priority: 40
+  effect: claim_status=blocked
+- rule_id: PUB-PROFILELEAK-001
+  priority: 50
+  effect: claim_status=blocked
+- rule_id: PUB-PROBESTATLEAK-001
+  priority: 60
+  effect: claim_status=blocked
+- rule_id: PUB-ARMATTR-001
+  priority: 70
+  effect: claim_status=blocked
+- rule_id: PUB-INVALIDUSE-001
+  priority: 80
+  effect: claim_status=blocked
+- rule_id: PUB-EVIDSTALE-001
+  priority: 90
+  effect: claim_status=blocked
+- rule_id: PUB-CONFLICTDOWNGRADE-001
+  priority: 100
+  effect: claim_status=blocked
+- rule_id: PUB-PROXY-WRONG-ROUTE-001
+  priority: 105
+  effect: claim_status=blocked
+- rule_id: PUB-SIMULATED-001
+  priority: 110
+  effect: claim_status=context_only
+- rule_id: PUB-RECONSTRUCTED-001
+  priority: 120
+  effect: claim_status_cap=supporting
+- rule_id: PUB-INFERRED-001
+  priority: 130
+  effect: claim_status=context_only
+- rule_id: PUB-INCOMPLETE-001
+  priority: 140
+  effect: claim_status_cap=supporting
+- rule_id: PUB-NOTREPRODUCED-001
+  priority: 150
+  effect: claim_status=blocked
+- rule_id: PUB-WITHCAVEAT-001
+  priority: 160
+  effect: claim_status_cap=supporting
+- rule_id: PUB-NOTAPPLICABLE-001
+  priority: 170
+  effect: claim_status=context_only
+- rule_id: PUB-PRIMARY-TIER-001
+  priority: 200
+  effect: claim_status=primary
+- rule_id: PUB-SUPPORTING-DEFAULT
+  priority: 900
+  effect: claim_status=context_only
+no_catch_all_primary: true
+catch_all_primary_present: false
+derived_claim_rules:
+  null_informative:
+    when:
+      denominator_is_zero: true
+    then:
+      claim_status: context_only
+      record_as: 'null'
+      forbid_zero_substitution: true
+    note: cost_per_resolved 在 sum(Y)=0 时记 null，禁止设 0
+required_report_metrics:
+- resolved_rate
+- mean_cost_per_task
+- cost_per_resolved
+- wall_time_p95
+conditional_report_metrics:
+  wrong_route_rate:
+    observation_unit: decision
+    required_denominator: decisions_with_truth > 0
+    when_unmeasured:
+      claim_status: context_only
+      record_as: 'null'
+      usable_in_paper: false
+      forbid_zero_substitution: true
+      forbid_attempt_unresolved_proxy: true
+    note: 仅当具备独立可判定的决策级真值(decisions_with_truth > 0)时可作为 primary/supporting 报告；缺失真值时记
+      null 与 context_only，严禁置 0 或用尝试级未解题比例代理。

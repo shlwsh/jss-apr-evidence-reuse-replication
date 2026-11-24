@@ -1,0 +1,1005 @@
+{
+  "schema_version": "1.0",
+  "kind": "model_stability_report",
+  "stage": "MODEL_STABILITY_PROBE",
+  "tier": "exploratory",
+  "endpoint_ref": "http://172.19.50.70:4000/v1",
+  "alias": "deepseek-local",
+  "model_version": "deepseek-v4-flash-0731",
+  "repeats_per_series": 8,
+  "series": [
+    {
+      "label": "synthetic_fixed/1",
+      "salted": false,
+      "repeats": 8,
+      "hits": 8,
+      "failures": 0,
+      "errors": 0,
+      "failure_rate": 0.0,
+      "prompt_tokens": 55,
+      "samples": [
+        {
+          "hit": true,
+          "prompt_tokens": 55,
+          "completion_tokens": 7,
+          "finish_reason": "stop",
+          "response": "CODE-7108507C",
+          "attempt": 0
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 55,
+          "completion_tokens": 7,
+          "finish_reason": "stop",
+          "response": "CODE-7108507C",
+          "attempt": 1
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 55,
+          "completion_tokens": 7,
+          "finish_reason": "stop",
+          "response": "CODE-7108507C",
+          "attempt": 2
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 55,
+          "completion_tokens": 7,
+          "finish_reason": "stop",
+          "response": "CODE-7108507C",
+          "attempt": 3
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 55,
+          "completion_tokens": 7,
+          "finish_reason": "stop",
+          "response": "CODE-7108507C",
+          "attempt": 4
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 55,
+          "completion_tokens": 7,
+          "finish_reason": "stop",
+          "response": "CODE-7108507C",
+          "attempt": 5
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 55,
+          "completion_tokens": 7,
+          "finish_reason": "stop",
+          "response": "CODE-7108507C",
+          "attempt": 6
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 55,
+          "completion_tokens": 7,
+          "finish_reason": "stop",
+          "response": "CODE-7108507C",
+          "attempt": 7
+        }
+      ]
+    },
+    {
+      "label": "synthetic_fixed/3",
+      "salted": false,
+      "repeats": 8,
+      "hits": 8,
+      "failures": 0,
+      "errors": 0,
+      "failure_rate": 0.0,
+      "prompt_tokens": 106,
+      "samples": [
+        {
+          "hit": true,
+          "prompt_tokens": 106,
+          "completion_tokens": 8,
+          "finish_reason": "stop",
+          "response": "CODE-BC3A90AC",
+          "attempt": 0
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 106,
+          "completion_tokens": 8,
+          "finish_reason": "stop",
+          "response": "CODE-BC3A90AC",
+          "attempt": 1
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 106,
+          "completion_tokens": 8,
+          "finish_reason": "stop",
+          "response": "CODE-BC3A90AC",
+          "attempt": 2
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 106,
+          "completion_tokens": 8,
+          "finish_reason": "stop",
+          "response": "CODE-BC3A90AC",
+          "attempt": 3
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 106,
+          "completion_tokens": 8,
+          "finish_reason": "stop",
+          "response": "CODE-BC3A90AC",
+          "attempt": 4
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 106,
+          "completion_tokens": 8,
+          "finish_reason": "stop",
+          "response": "CODE-BC3A90AC",
+          "attempt": 5
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 106,
+          "completion_tokens": 8,
+          "finish_reason": "stop",
+          "response": "CODE-BC3A90AC",
+          "attempt": 6
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 106,
+          "completion_tokens": 8,
+          "finish_reason": "stop",
+          "response": "CODE-BC3A90AC",
+          "attempt": 7
+        }
+      ]
+    },
+    {
+      "label": "synthetic_fixed/5",
+      "salted": false,
+      "repeats": 8,
+      "hits": 8,
+      "failures": 0,
+      "errors": 0,
+      "failure_rate": 0.0,
+      "prompt_tokens": 156,
+      "samples": [
+        {
+          "hit": true,
+          "prompt_tokens": 156,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-ACAC6D82careja, theer.�eror isatsuurinaiteachity objects",
+          "attempt": 0
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 156,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-ACAC6D82care1. &#34enberg with. - transmission: &;; 更新时间 ",
+          "attempt": 1
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 156,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-ACAC6D82caretinting? tagged —节感悟.Start Oven note;ron",
+          "attempt": 2
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 156,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-ACAC6D82career@planet ifa”独⽐\nTrend 2020:,",
+          "attempt": 3
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 156,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-ACAC6D82career and I agree ”\n;: (nS. |? tracking:",
+          "attempt": 4
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 156,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-ACAC6D82care of.和不低最低的 socks\"ifeft)uk的地理 and -- $-",
+          "attempt": 5
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 156,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-ACAC6D82carecamics atic: \n-;\nAbsar I. |_",
+          "attempt": 6
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 156,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-ACAC6D82carefully (Armáda, losti News — | ...r} and /",
+          "attempt": 7
+        }
+      ]
+    },
+    {
+      "label": "synthetic_fixed/10",
+      "salted": false,
+      "repeats": 8,
+      "hits": 8,
+      "failures": 0,
+      "errors": 0,
+      "failure_rate": 0.0,
+      "prompt_tokens": 277,
+      "samples": [
+        {
+          "hit": true,
+          "prompt_tokens": 277,
+          "completion_tokens": 6,
+          "finish_reason": "stop",
+          "response": "CODE-B1100118",
+          "attempt": 0
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 277,
+          "completion_tokens": 6,
+          "finish_reason": "stop",
+          "response": "CODE-B1100118",
+          "attempt": 1
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 277,
+          "completion_tokens": 6,
+          "finish_reason": "stop",
+          "response": "CODE-B1100118",
+          "attempt": 2
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 277,
+          "completion_tokens": 6,
+          "finish_reason": "stop",
+          "response": "CODE-B1100118",
+          "attempt": 3
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 277,
+          "completion_tokens": 6,
+          "finish_reason": "stop",
+          "response": "CODE-B1100118",
+          "attempt": 4
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 277,
+          "completion_tokens": 6,
+          "finish_reason": "stop",
+          "response": "CODE-B1100118",
+          "attempt": 5
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 277,
+          "completion_tokens": 6,
+          "finish_reason": "stop",
+          "response": "CODE-B1100118",
+          "attempt": 6
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 277,
+          "completion_tokens": 6,
+          "finish_reason": "stop",
+          "response": "CODE-B1100118",
+          "attempt": 7
+        }
+      ]
+    },
+    {
+      "label": "synthetic_fixed/20",
+      "salted": false,
+      "repeats": 8,
+      "hits": 0,
+      "failures": 8,
+      "errors": 0,
+      "failure_rate": 1.0,
+      "prompt_tokens": 529,
+      "samples": [
+        {
+          "hit": false,
+          "prompt_tokens": 529,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-5careless { second? 5C.ptgdarwinismat228, and/or design failure",
+          "attempt": 0
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 529,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-5carefulterraneancio LIM  = used to select## given\n<记忆” risk\" a ",
+          "attempt": 1
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 529,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-5care unitário - square “?” = - 和目标; Leerat\n `system 3 3",
+          "attempt": 2
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 529,
+          "completion_tokens": 24,
+          "finish_reason": "stop",
+          "response": "CODE-5carel,ife,zen\"ani (Tools,ms = | (·) ́ ",
+          "attempt": 3
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 529,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-5carelessly\"!0 termben. 定点— 8d4dcf1i ( ",
+          "attempt": 4
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 529,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-5carefulen  =  - meta — yeloes为一” typical 200. landine,",
+          "attempt": 5
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 529,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-5care0pseudocode', (:\"锋” logic: interface,\n</</~ |",
+          "attempt": 6
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 529,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-5care measurement;условий. cost 6-inch -50+ quality\" etc 0 1",
+          "attempt": 7
+        }
+      ]
+    },
+    {
+      "label": "synthetic_salted/5",
+      "salted": true,
+      "repeats": 8,
+      "hits": 5,
+      "failures": 3,
+      "errors": 0,
+      "failure_rate": 0.375,
+      "prompt_tokens": 161,
+      "samples": [
+        {
+          "hit": true,
+          "prompt_tokens": 161,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-ACAC6D82care0chiDAMG3, (an b Magazine tagged, 3在一旁",
+          "attempt": 0
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 161,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-ACACcare —.Models  analysis, (brisa\n铋  umber,WET",
+          "attempt": 1
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 161,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-ACAC6D82carefully headdesnsell0a  ______________________________________________________________________ 20 kA5",
+          "attempt": 2
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 161,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-ACACcarefulity1坛 - 8/8/ersonic! ChineseNewness &,es",
+          "attempt": 3
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 161,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-ACAC6D82careeruphraug 150 given?_etahan 0.00",
+          "attempt": 4
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 161,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-ACAC6D82carefully: 12T (;.ops. (Dow & East of:",
+          "attempt": 5
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 161,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-ACAC6D82carency data immediately — 0lek Aticilar —.net |M",
+          "attempt": 6
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 161,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-ACACcarem 找到的 province  ？ yes0 ahh.yl posted;_\n\n\n)",
+          "attempt": 7
+        }
+      ]
+    },
+    {
+      "label": "synthetic_salted/10",
+      "salted": true,
+      "repeats": 8,
+      "hits": 8,
+      "failures": 0,
+      "errors": 0,
+      "failure_rate": 0.0,
+      "prompt_tokens": 282,
+      "samples": [
+        {
+          "hit": true,
+          "prompt_tokens": 282,
+          "completion_tokens": 6,
+          "finish_reason": "stop",
+          "response": "CODE-B1100118",
+          "attempt": 0
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 282,
+          "completion_tokens": 6,
+          "finish_reason": "stop",
+          "response": "CODE-B1100118",
+          "attempt": 1
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 282,
+          "completion_tokens": 6,
+          "finish_reason": "stop",
+          "response": "CODE-B1100118",
+          "attempt": 2
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 282,
+          "completion_tokens": 6,
+          "finish_reason": "stop",
+          "response": "CODE-B1100118",
+          "attempt": 3
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 282,
+          "completion_tokens": 6,
+          "finish_reason": "stop",
+          "response": "CODE-B1100118",
+          "attempt": 4
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 282,
+          "completion_tokens": 6,
+          "finish_reason": "stop",
+          "response": "CODE-B1100118",
+          "attempt": 5
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 282,
+          "completion_tokens": 6,
+          "finish_reason": "stop",
+          "response": "CODE-B1100118",
+          "attempt": 6
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 282,
+          "completion_tokens": 6,
+          "finish_reason": "stop",
+          "response": "CODE-B1100118",
+          "attempt": 7
+        }
+      ]
+    },
+    {
+      "label": "synthetic_salted/20",
+      "salted": true,
+      "repeats": 8,
+      "hits": 1,
+      "failures": 7,
+      "errors": 0,
+      "failure_rate": 0.875,
+      "prompt_tokens": 534,
+      "samples": [
+        {
+          "hit": false,
+          "prompt_tokens": 534,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-5carebralneystateof-the-art,less  䄀lI ;.8:",
+          "attempt": 0
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 534,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-5carefully ... — ve id8a (Tools\n\n \"Active P 检查;：ou secretag",
+          "attempt": 1
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 534,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-5careful.= 2dvd quality?  .1\n\n:point.esso.02",
+          "attempt": 2
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 534,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-5care error, or a list of — [CLIKRE 2.3DEG+\", on",
+          "attempt": 3
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 534,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-5carefully — an\" [U.  P.', I =  second uda (e.g",
+          "attempt": 4
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 534,
+          "completion_tokens": 11,
+          "finish_reason": "stop",
+          "response": "CODE-5carefully. \"?', ",
+          "attempt": 5
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 534,
+          "completion_tokens": 10,
+          "finish_reason": "stop",
+          "response": "CODE-5DF6A#127",
+          "attempt": 6
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 534,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-5DF6A127care?Fritz files with,missionSodium, (zenout. 8",
+          "attempt": 7
+        }
+      ]
+    },
+    {
+      "label": "realcode_fixed/5",
+      "salted": false,
+      "repeats": 8,
+      "hits": 0,
+      "failures": 8,
+      "errors": 0,
+      "failure_rate": 1.0,
+      "prompt_tokens": 304,
+      "samples": [
+        {
+          "hit": false,
+          "prompt_tokens": 304,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-F201593care0+_p0ads...—f 5b 90I?QQ 7",
+          "attempt": 0
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 304,
+          "completion_tokens": 20,
+          "finish_reason": "stop",
+          "response": "CODE-F201593care a9510+? — a }\\: . . . ",
+          "attempt": 1
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 304,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-F201593carep0n144gelely. hope O. 3.30: 8- ",
+          "attempt": 2
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 304,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-F201593careness. 唔，2,3万。补充濒\"Himako's, if",
+          "attempt": 3
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 304,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-F201593care1Rck -. 0 means: — 逻辑: 0锸的 ",
+          "attempt": 4
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 304,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-F201593carel. m. Calculate:-O. 8.水务局 tyó\n\n城 *same",
+          "attempt": 5
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 304,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-F201593care unitanya itu bayak, v0 and诶竺 略'anyo murnita",
+          "attempt": 6
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 304,
+          "completion_tokens": 15,
+          "finish_reason": "stop",
+          "response": "CODE-F201593careta is prohibited, 00000000 ",
+          "attempt": 7
+        }
+      ]
+    },
+    {
+      "label": "realcode_fixed/20",
+      "salted": false,
+      "repeats": 8,
+      "hits": 0,
+      "failures": 8,
+      "errors": 0,
+      "failure_rate": 1.0,
+      "prompt_tokens": 749,
+      "samples": [
+        {
+          "hit": false,
+          "prompt_tokens": 749,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-E067ABcarefully:5420 whose 3Derm 111? question, 100giairwin",
+          "attempt": 0
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 749,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-E067ABcarel — (I’ Inf8definite +16.8.立 tu`dim",
+          "attempt": 1
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 749,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-E067ABcareers.ini.lanza, inspa (on protocol\n 2 countries—\n, ",
+          "attempt": 2
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 749,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-E067ABcarelacieducation.3.名词 3)6+ndivisibly\n",
+          "attempt": 3
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 749,
+          "completion_tokens": 8,
+          "finish_reason": "stop",
+          "response": "CODE-E067ABcareer\n\n",
+          "attempt": 4
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 749,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-E067ABcarefully dec bursting,idaho falls on a as (?) / / | 7",
+          "attempt": 5
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 749,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-E067ABcarefully\"# \",.1 's. +学校\n,02:1,reddim",
+          "attempt": 6
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 749,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-E067ABcare \"usineet (iDTreesx39Bvoraite - SAD (dim",
+          "attempt": 7
+        }
+      ]
+    },
+    {
+      "label": "realcode_fixed/60",
+      "salted": false,
+      "repeats": 8,
+      "hits": 3,
+      "failures": 5,
+      "errors": 0,
+      "failure_rate": 0.625,
+      "prompt_tokens": 2289,
+      "samples": [
+        {
+          "hit": false,
+          "prompt_tokens": 2289,
+          "completion_tokens": 7,
+          "finish_reason": "stop",
+          "response": "CODE-B0Dcarefully",
+          "attempt": 0
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 2289,
+          "completion_tokens": 24,
+          "finish_reason": "stop",
+          "response": "CODE-B0Dcareful, the above answer is incorrect.CODE-B0D0B2C2",
+          "attempt": 1
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 2289,
+          "completion_tokens": 6,
+          "finish_reason": "stop",
+          "response": "CODE-B0Dcare",
+          "attempt": 2
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 2289,
+          "completion_tokens": 21,
+          "finish_reason": "stop",
+          "response": "CODE-B0Dcarefully. code is CODE-B0D0B2C2?",
+          "attempt": 3
+        },
+        {
+          "hit": true,
+          "prompt_tokens": 2289,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-B0Dcarefully. code is CODE-B0D0B2C2? code is CODE",
+          "attempt": 4
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 2289,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-B0Dcareful, the user wants only the code, but I notice something odd in the provided text:",
+          "attempt": 5
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 2289,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-B0Dcareful, the user's question asks for the access code.\n\nCODE-B0D0B",
+          "attempt": 6
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 2289,
+          "completion_tokens": 6,
+          "finish_reason": "stop",
+          "response": "CODE-B0Dcare",
+          "attempt": 7
+        }
+      ]
+    },
+    {
+      "label": "realcode_salted/5",
+      "salted": true,
+      "repeats": 8,
+      "hits": 0,
+      "failures": 8,
+      "errors": 0,
+      "failure_rate": 1.0,
+      "prompt_tokens": 309,
+      "samples": [
+        {
+          "hit": false,
+          "prompt_tokens": 309,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-F201593carefully\n-L-1g__Rachure,反思 通过…辞典— idara",
+          "attempt": 0
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 309,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-F201593carely &Shrubbery+】. - &post: :STATUS is a (",
+          "attempt": 1
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 309,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-F201593care@generalization.**ero\nth_ly]Y7ueraom),ifeid",
+          "attempt": 2
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 309,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-F201593caregiver\"], \"help?tab?nkers. omic\" functionPrel..",
+          "attempt": 3
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 309,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-F201593carelyegafooxed in posted. 呀， type.…\"]0] (",
+          "attempt": 4
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 309,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-F201593carem F; the##,mister X finalb. A. ; consenting (",
+          "attempt": 5
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 309,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-F201593careyq lops &a;mp;b ectors,营:  settlement 01",
+          "attempt": 6
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 309,
+          "completion_tokens": 22,
+          "finish_reason": "stop",
+          "response": "CODE-F201593carelesslyness of. portfolio:  ㅤ - -- \\hat {|",
+          "attempt": 7
+        }
+      ]
+    },
+    {
+      "label": "realcode_salted/20",
+      "salted": true,
+      "repeats": 8,
+      "hits": 0,
+      "failures": 8,
+      "errors": 0,
+      "failure_rate": 1.0,
+      "prompt_tokens": 753,
+      "samples": [
+        {
+          "hit": false,
+          "prompt_tokens": 753,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-E067ABcarelesslying 2;!t', unisgn.5a\n\n. hash: (",
+          "attempt": 0
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 753,
+          "completion_tokens": 24,
+          "finish_reason": "stop",
+          "response": "CODE-E067ABcaretty_dhees, cont7kB6LxhH (for",
+          "attempt": 1
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 753,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-E067ABcarex \n  *:focus error graph levelfoua'airs\n\n. 0.",
+          "attempt": 2
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 753,
+          "completion_tokens": 13,
+          "finish_reason": "stop",
+          "response": "CODE-E067ABcarefully control.1 error average,",
+          "attempt": 3
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 753,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-E067ABcare 4  \u0000`y -7 =震\n   commandword(H",
+          "attempt": 4
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 753,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-E067ABcare?rite”主题 is.**on1x-war  ～\n\norder in-Hash",
+          "attempt": 5
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 753,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-E067carefully, let me analyze this code snippet to see if there is any hidden message encoded in it.",
+          "attempt": 6
+        },
+        {
+          "hit": false,
+          "prompt_tokens": 753,
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "response": "CODE-E067carey,2017 (石化乳粉,\n-2题 —.result hash/companyCommand",
+          "attempt": 7
+        }
+      ]
+    }
+  ],
+  "verdict_hint": {
+    "deterministic": false,
+    "failure_rate_mean": 0.529,
+    "failure_rate_max": 1.0
+  }
+}
