@@ -1,0 +1,28 @@
+{
+  "schema_version": "2.0",
+  "artifact_id": "fig_ist_5_latency_breakdown",
+  "artifact_type": "figure",
+  "artifact_path": "paper/figures/ist/fig_ist_5_latency_breakdown.pdf",
+  "artifact_sha256": "f279c4012db278870bf693fbba8867b2921fe32305597a102b6b9b2eda4f34c3",
+  "png_sha256": "e8c5c9f920b0d9d9e850c921eeecda2c0ae9ef056d817419e7fc2ef47b07cc43",
+  "dpi": 300,
+  "generated_at": "2026-12-01T09:40:46Z",
+  "generator": {
+    "path": "experiments/scripts/generate_ist_paper_artifacts.py",
+    "commit": "81502eeb6b55cc2d7bf864db074c554b7ebb17d6",
+    "version": "3.0-r4-portable"
+  },
+  "inputs": [
+    {
+      "source_data_path": "experiments/derived/ist_r4_audit/t73_10_identity_and_latency.json",
+      "source_data_sha256": "fba38a3e97f177d84bd84aa81ab62beee93512fe62ff45982efa1ee1cc8e6255",
+      "role": "primary_derived_input"
+    }
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "matplotlib": "3.11.2",
+    "platform": "Linux-6.14.0-1013-nvidia-aarch64-with-glibc2.39"
+  },
+  "note": "Mean wall-clock decomposition with explicit unattributed residual and median annotations."
+}

@@ -1,0 +1,342 @@
+{
+  "generated_at": "2026-12-01T07:21:17Z",
+  "t73_14_django_batches": {
+    "inference_boundary": "post_expansion_exploratory_pooled_observation_not_confirmatory",
+    "batches": {
+      "batch_1_initial_n12": {
+        "n": 12,
+        "role": "initial_batch_inspected_before_expansion",
+        "repair_calls_b4": 197,
+        "repair_calls_b5": 132,
+        "repair_calls_delta_pct": -32.99,
+        "repair_calls_ci95_pct": [
+          -48.72,
+          -7.46
+        ],
+        "repair_calls_sign_p": 0.179688,
+        "resolved_b4": 10,
+        "resolved_b5": 9,
+        "resolved_diff_pp": -8.33,
+        "resolved_ci95_pp": [
+          -25.0,
+          0.0
+        ],
+        "mcnemar_p": 1.0
+      },
+      "batch_2_expansion_n15": {
+        "n": 15,
+        "role": "unseen_post_peek_expansion_batch",
+        "repair_calls_b4": 357,
+        "repair_calls_b5": 239,
+        "repair_calls_delta_pct": -33.05,
+        "repair_calls_ci95_pct": [
+          -57.02,
+          -3.64
+        ],
+        "repair_calls_sign_p": 0.092285,
+        "resolved_b4": 12,
+        "resolved_b5": 14,
+        "resolved_diff_pp": 13.33,
+        "resolved_ci95_pp": [
+          0.0,
+          33.33
+        ],
+        "mcnemar_p": 0.5
+      },
+      "pooled_n27": {
+        "n": 27,
+        "role": "post_expansion_pooled_exploratory",
+        "repair_calls_b4": 554,
+        "repair_calls_b5": 371,
+        "repair_calls_delta_pct": -33.03,
+        "repair_calls_ci95_pct": [
+          -49.37,
+          -13.13
+        ],
+        "repair_calls_sign_p": 0.016901,
+        "wins_losses_ties": [
+          17,
+          5,
+          5
+        ],
+        "resolved_b4": 22,
+        "resolved_b5": 23,
+        "resolved_diff_pp": 3.7,
+        "resolved_ci95_pp": [
+          -7.41,
+          14.81
+        ],
+        "mcnemar_p": 1.0
+      }
+    }
+  },
+  "t73_15_early_submit_reachability": {
+    "sealed_contract_commit": "fde410aa71a6bb345527a00858e8ef1683e315f3",
+    "code_dispatch_finding": "In native_execution.py, pre-model public verification (RUN_REQUIRED_PUBLIC_CHECK) and route-triggered early submission are dispatched strictly inside `if features['cost_router']:`. Consequently, B4 has early_submit=true in configuration.json, but because cost_router=false, the pre-model public-check and early-submit branch is unreachable during B4 repair steps (0 triggers).",
+    "arms": {
+      "django_v33_B4": {
+        "config_cost_router": false,
+        "config_early_submit": true,
+        "config_stagnation_control": "off",
+        "pre_model_public_check_reachable": false,
+        "early_submit_via_route_reachable": false,
+        "run_required_public_check_decisions": 0,
+        "run_required_public_check_tasks": 0,
+        "route_action_counts": {
+          "RUN_PROBE": 0,
+          "REUSE_EVIDENCE": 0,
+          "EXPAND_NEGATIVE_LOOKUP": 0,
+          "RUN_REQUIRED_PUBLIC_CHECK": 0,
+          "CALL_LLM_OR_BLOCK": 0,
+          "BLOCKED": 0
+        },
+        "route_effect_omission_basis_counts": {},
+        "early_submit_route_effect_count": 0,
+        "stagnation_abort_count": 0
+      },
+      "django_v33_B5": {
+        "config_cost_router": true,
+        "config_early_submit": true,
+        "config_stagnation_control": "on",
+        "pre_model_public_check_reachable": true,
+        "early_submit_via_route_reachable": true,
+        "run_required_public_check_decisions": 31,
+        "run_required_public_check_tasks": 19,
+        "route_action_counts": {
+          "RUN_PROBE": 129,
+          "REUSE_EVIDENCE": 0,
+          "EXPAND_NEGATIVE_LOOKUP": 0,
+          "RUN_REQUIRED_PUBLIC_CHECK": 31,
+          "CALL_LLM_OR_BLOCK": 248,
+          "BLOCKED": 0
+        },
+        "route_effect_omission_basis_counts": {},
+        "early_submit_route_effect_count": 0,
+        "stagnation_abort_count": 0
+      },
+      "django_t68_A_no_abort": {
+        "config_cost_router": true,
+        "config_early_submit": false,
+        "config_stagnation_control": "off",
+        "pre_model_public_check_reachable": true,
+        "early_submit_via_route_reachable": false,
+        "run_required_public_check_decisions": 0,
+        "run_required_public_check_tasks": 0,
+        "route_action_counts": {
+          "RUN_PROBE": 291,
+          "REUSE_EVIDENCE": 0,
+          "EXPAND_NEGATIVE_LOOKUP": 0,
+          "RUN_REQUIRED_PUBLIC_CHECK": 0,
+          "CALL_LLM_OR_BLOCK": 168,
+          "BLOCKED": 0
+        },
+        "route_effect_omission_basis_counts": {},
+        "early_submit_route_effect_count": 0,
+        "stagnation_abort_count": 0
+      },
+      "django_t68_A_no_reuse": {
+        "config_cost_router": true,
+        "config_early_submit": true,
+        "config_stagnation_control": "on",
+        "pre_model_public_check_reachable": true,
+        "early_submit_via_route_reachable": true,
+        "run_required_public_check_decisions": 40,
+        "run_required_public_check_tasks": 22,
+        "route_action_counts": {
+          "RUN_PROBE": 137,
+          "REUSE_EVIDENCE": 0,
+          "EXPAND_NEGATIVE_LOOKUP": 0,
+          "RUN_REQUIRED_PUBLIC_CHECK": 40,
+          "CALL_LLM_OR_BLOCK": 225,
+          "BLOCKED": 0
+        },
+        "route_effect_omission_basis_counts": {},
+        "early_submit_route_effect_count": 0,
+        "stagnation_abort_count": 0
+      },
+      "django_t68_B3_fixed": {
+        "config_cost_router": true,
+        "config_early_submit": true,
+        "config_stagnation_control": "off",
+        "pre_model_public_check_reachable": true,
+        "early_submit_via_route_reachable": true,
+        "run_required_public_check_decisions": 37,
+        "run_required_public_check_tasks": 22,
+        "route_action_counts": {
+          "RUN_PROBE": 144,
+          "REUSE_EVIDENCE": 0,
+          "EXPAND_NEGATIVE_LOOKUP": 0,
+          "RUN_REQUIRED_PUBLIC_CHECK": 37,
+          "CALL_LLM_OR_BLOCK": 179,
+          "BLOCKED": 0
+        },
+        "route_effect_omission_basis_counts": {},
+        "early_submit_route_effect_count": 0,
+        "stagnation_abort_count": 0
+      }
+    }
+  },
+  "t73_16_request_and_fixture_reconciliation": {
+    "django_v33_shared_prep_reconciliation": {
+      "total_model_requests": 197,
+      "total_model_responses": 196,
+      "total_model_errors": 1,
+      "total_llm_usage_rows": 196,
+      "error_tasks": [
+        {
+          "task_id": "django__django-15863",
+          "model_requests": 1,
+          "model_responses": 0,
+          "model_errors": 1,
+          "usage_rows": 0
+        }
+      ],
+      "standalone_e2e_requests_b4_to_b5": [
+        751,
+        568
+      ],
+      "standalone_e2e_usage_rows_b4_to_b5": [
+        750,
+        567
+      ],
+      "shared_prep_physical_cost_usd": 0.06189,
+      "shared_prep_amortized_per_arm_usd": 0.030945
+    },
+    "django_v33_fixture_qualification_split": {
+      "both_qualified_same_sha256": 21,
+      "neither_qualified": 6
+    },
+    "sympy_v33_fixture_qualification_split": {
+      "both_qualified_same_sha256": 16
+    },
+    "sphinx_t70_fixture_qualification_split": {
+      "both_qualified_same_sha256": 12,
+      "neither_qualified": 8
+    },
+    "qwen27b_t69_fixture_qualification_split": {
+      "one_side_qualified_only": 7,
+      "neither_qualified": 8,
+      "both_qualified_diff_sha256": 12
+    }
+  },
+  "t73_17_historical_214_and_policy": {
+    "historical_214_composition": [
+      {
+        "cohort": "Phase I Django B4 (N=32)",
+        "run_id": "RUN-20261122T113621Z-bc7a84",
+        "sessions": 32,
+        "run_purpose": "paper_primary",
+        "role_in_ist": "historical_sealed_background"
+      },
+      {
+        "cohort": "Phase I Django B5 (N=32)",
+        "run_id": "RUN-20261122T113621Z-721527",
+        "sessions": 32,
+        "run_purpose": "paper_primary",
+        "role_in_ist": "historical_sealed_background"
+      },
+      {
+        "cohort": "Phase I Django B3_fixed (N=32)",
+        "run_id": "RUN-20261122T113621Z-f1d635",
+        "sessions": 32,
+        "run_purpose": "paper_supporting",
+        "registry_claim_status": "context_only (5 arm metrics)",
+        "role_in_ist": "historical_supporting_context_only"
+      },
+      {
+        "cohort": "Phase I SymPy B4 (N=16)",
+        "run_id": "RUN-20261122T143905Z-72b84a",
+        "sessions": 16,
+        "run_purpose": "paper_primary",
+        "role_in_ist": "historical_sealed_background"
+      },
+      {
+        "cohort": "Phase I SymPy B5 (N=16)",
+        "run_id": "RUN-20261122T143905Z-f5e68a",
+        "sessions": 16,
+        "run_purpose": "paper_primary",
+        "role_in_ist": "historical_sealed_background"
+      },
+      {
+        "cohort": "Phase II Django v33 B4/B5 (N=27x2)",
+        "run_id": "RUN-20261123T025819Z-871adf / 11da32",
+        "sessions": 54,
+        "run_purpose": "paper_primary",
+        "role_in_ist": "current_main_paired_comparison"
+      },
+      {
+        "cohort": "Phase II SymPy v33 B4/B5 (N=16x2)",
+        "run_id": "RUN-20261123T025819Z-836b7c / dd877f",
+        "sessions": 32,
+        "run_purpose": "paper_primary",
+        "role_in_ist": "current_cross_repo_retest_comparison"
+      }
+    ],
+    "historical_total_sessions": 214,
+    "historical_b3_fixed_registry_entries": [],
+    "exploratory_g10_sessions": 175
+  },
+  "t73_18_worktree_fingerprint_demo": {
+    "implementation_ref": "mypaper/experiments/runner/docker_env.py:183-212",
+    "exact_procedure": "Isolated temporary GIT_INDEX_FILE initialized via `git read-tree HEAD`, staged with `git add -A .` (including untracked non-ignored files), then hashed via SHA-256 of `git diff --cached --binary`.",
+    "local_demo_with_untracked_file": {
+      "plain_git_diff_binary_head_sha256": "62fa63e460d26a503463793addabae4c2e0a01304181cb8c05c603765379cd99",
+      "temp_index_cached_binary_sha256": "1f7fbdb8b01d2bb396f7d5232c05eb22dcffd0edc4260340ae5c7beb53fcd461",
+      "hashes_differ_when_new_file_added": true,
+      "new_file_captured_in_temp_index": true,
+      "new_file_captured_in_plain_diff": false
+    }
+  },
+  "t73_19_sphinx_sample_flow": {
+    "candidates_screened": 44,
+    "disqualified_baseline": 12,
+    "qualified_total": 32,
+    "pilot_reserved_4": [
+      "sphinx-doc__sphinx-10323",
+      "sphinx-doc__sphinx-10449",
+      "sphinx-doc__sphinx-10466",
+      "sphinx-doc__sphinx-10614"
+    ],
+    "pilot_executed_and_logged_3": [
+      "sphinx-doc__sphinx-10323",
+      "sphinx-doc__sphinx-10449",
+      "sphinx-doc__sphinx-10466"
+    ],
+    "pilot_4th_reserved_unlogged_in_summary": [
+      "sphinx-doc__sphinx-10614"
+    ],
+    "exploratory_evaluated_20": [
+      "sphinx-doc__sphinx-10673",
+      "sphinx-doc__sphinx-11445",
+      "sphinx-doc__sphinx-11510",
+      "sphinx-doc__sphinx-7454",
+      "sphinx-doc__sphinx-7590",
+      "sphinx-doc__sphinx-7748",
+      "sphinx-doc__sphinx-7757",
+      "sphinx-doc__sphinx-7889",
+      "sphinx-doc__sphinx-7910",
+      "sphinx-doc__sphinx-8035",
+      "sphinx-doc__sphinx-8459",
+      "sphinx-doc__sphinx-8548",
+      "sphinx-doc__sphinx-8551",
+      "sphinx-doc__sphinx-8593",
+      "sphinx-doc__sphinx-8595",
+      "sphinx-doc__sphinx-8638",
+      "sphinx-doc__sphinx-9229",
+      "sphinx-doc__sphinx-9230",
+      "sphinx-doc__sphinx-9258",
+      "sphinx-doc__sphinx-9281"
+    ],
+    "remaining_qualified_unused_8": [
+      "sphinx-doc__sphinx-9320",
+      "sphinx-doc__sphinx-9461",
+      "sphinx-doc__sphinx-9591",
+      "sphinx-doc__sphinx-9602",
+      "sphinx-doc__sphinx-9658",
+      "sphinx-doc__sphinx-9673",
+      "sphinx-doc__sphinx-9698",
+      "sphinx-doc__sphinx-9711"
+    ],
+    "accounting_check": "12 disqualified + 4 pilot-reserved (3 logged, 1 reserved/unlogged) + 20 evaluated + 8 unused qualified = 44"
+  }
+}

@@ -1,0 +1,1505 @@
+{
+  "generated_at": "2026-12-01T06:31:08Z",
+  "step": "T73-07",
+  "fixture_pairing": {
+    "django_v33_n27": {
+      "counts": {
+        "both_qualified_same_sha256": 21,
+        "neither_qualified": 6
+      },
+      "per_task": [
+        {
+          "task_id": "django__django-15098",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "d44d00b8daf161ffa8b35ded303fc4ead770d074b2d18e7cd76056a74347e2f7",
+          "b5_sha256": "d44d00b8daf161ffa8b35ded303fc4ead770d074b2d18e7cd76056a74347e2f7",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-15103",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-15268",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "f65068474e31eee01a4a0ad66fd1e7a2f478e3ba106ca91cf5776c50a4109803",
+          "b5_sha256": "f65068474e31eee01a4a0ad66fd1e7a2f478e3ba106ca91cf5776c50a4109803",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-15278",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "b59aafc575d47620de942c5cc664fec7e52d55dfe2852c8c764c3ee7762397f8",
+          "b5_sha256": "b59aafc575d47620de942c5cc664fec7e52d55dfe2852c8c764c3ee7762397f8",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-15368",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "9e25112d8f37deb17a16805bcd9df5bf226e42cfca6bffcce3142336b042f786",
+          "b5_sha256": "9e25112d8f37deb17a16805bcd9df5bf226e42cfca6bffcce3142336b042f786",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-15380",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "1f2ac859b15e247a42b7523742abd165f309a66cf46f5dfb8a1256faf3c8d792",
+          "b5_sha256": "1f2ac859b15e247a42b7523742abd165f309a66cf46f5dfb8a1256faf3c8d792",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-15467",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "b6e6f43e0d263a34f233361dc173f92fced7aab0ed786945cd4c72f2144dbd02",
+          "b5_sha256": "b6e6f43e0d263a34f233361dc173f92fced7aab0ed786945cd4c72f2144dbd02",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-15499",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "1a26427652cfd015fde9c7871c373ba61f9a09bd6aff52ceef5786a64b0dd7e1",
+          "b5_sha256": "1a26427652cfd015fde9c7871c373ba61f9a09bd6aff52ceef5786a64b0dd7e1",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-15569",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "3ec686a60fb883a75759548d015c6d7660daad553991e2a7f26c8b5c26371da1",
+          "b5_sha256": "3ec686a60fb883a75759548d015c6d7660daad553991e2a7f26c8b5c26371da1",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-15572",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "553b3282b5bbda7cf764a138f6c09dd6cf68486b0a756b71288a6acf0dcc98f4",
+          "b5_sha256": "553b3282b5bbda7cf764a138f6c09dd6cf68486b0a756b71288a6acf0dcc98f4",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-15851",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "42bd1ab90d7bb6e132468d3e9fdb6dc8790008f94ce5f86ea93833e733cb8902",
+          "b5_sha256": "42bd1ab90d7bb6e132468d3e9fdb6dc8790008f94ce5f86ea93833e733cb8902",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-15863",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-15987",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-16032",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "64b14e6fac0e30da6fb81ea5013702fd22c05d93c24deab6375f4f7e6ef44347",
+          "b5_sha256": "64b14e6fac0e30da6fb81ea5013702fd22c05d93c24deab6375f4f7e6ef44347",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-16139",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "349d7ee4cd6d0152bb5c7f43bfe48cca4e941b480b84ebbc638b90a561a1e6f6",
+          "b5_sha256": "349d7ee4cd6d0152bb5c7f43bfe48cca4e941b480b84ebbc638b90a561a1e6f6",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-16255",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "386f02702da3ba41c3700dd7f09fb83de566da8969ff5ebccc77486cdeac7fda",
+          "b5_sha256": "386f02702da3ba41c3700dd7f09fb83de566da8969ff5ebccc77486cdeac7fda",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-16333",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-16429",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "c26f0dcc25ed61a3010aa88ca930ec508b58864c630f4cc6fc79c072e2e3e043",
+          "b5_sha256": "c26f0dcc25ed61a3010aa88ca930ec508b58864c630f4cc6fc79c072e2e3e043",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-16485",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "0f1f283b3c70622dd83750653a800f2a3cb631bc6fe1f48d07edd41f93548d02",
+          "b5_sha256": "0f1f283b3c70622dd83750653a800f2a3cb631bc6fe1f48d07edd41f93548d02",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-16642",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-16661",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "047700f23d769c66f1b28347a87267cda550ff6e0767c0e44fbdff66da6280c9",
+          "b5_sha256": "047700f23d769c66f1b28347a87267cda550ff6e0767c0e44fbdff66da6280c9",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-16801",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "5225d2e22c7d3e1d4d67dd028c8fe9ac37fb595896edfc039d4f70cf7db4c584",
+          "b5_sha256": "5225d2e22c7d3e1d4d67dd028c8fe9ac37fb595896edfc039d4f70cf7db4c584",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-16877",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "e9bf7b134816f29467b704af7ed7371dcc30ad738cfa34c7098542354f8a9565",
+          "b5_sha256": "e9bf7b134816f29467b704af7ed7371dcc30ad738cfa34c7098542354f8a9565",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-16899",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "c63beb53da65002fd5b3ce03d62702c03a363e076c67999faae4be538a0f8323",
+          "b5_sha256": "c63beb53da65002fd5b3ce03d62702c03a363e076c67999faae4be538a0f8323",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-16938",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "81c3b478a0c9af726690630030dd8652008040817339d2fb3298cb1dfd7c8a95",
+          "b5_sha256": "81c3b478a0c9af726690630030dd8652008040817339d2fb3298cb1dfd7c8a95",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-17029",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "193fe2725f5bc63fc1a720476939b9b2fdb4641a9a48ee197fcab98a40d0bbb3",
+          "b5_sha256": "193fe2725f5bc63fc1a720476939b9b2fdb4641a9a48ee197fcab98a40d0bbb3",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-9296",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        }
+      ]
+    },
+    "sympy_v33_n16": {
+      "counts": {
+        "both_qualified_same_sha256": 16
+      },
+      "per_task": [
+        {
+          "task_id": "sympy__sympy-12419",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "fa4e46ee95c875a1a1e2e7a11f33dcbd3c35558a60a5474dc51702566747f44c",
+          "b5_sha256": "fa4e46ee95c875a1a1e2e7a11f33dcbd3c35558a60a5474dc51702566747f44c",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sympy__sympy-12481",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "fd1e01da9c1ffdd98f12f78a6dc6a4ecf920725fcfbef6c532cece153655e543",
+          "b5_sha256": "fd1e01da9c1ffdd98f12f78a6dc6a4ecf920725fcfbef6c532cece153655e543",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sympy__sympy-12489",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "921307727bf8163518561448998f6993e07fe03f385ef269370766e757f638e8",
+          "b5_sha256": "921307727bf8163518561448998f6993e07fe03f385ef269370766e757f638e8",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sympy__sympy-13031",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "9d0810b0f070b2054ed64a6639c8118bb5d126fc9d936781afaea591033eb415",
+          "b5_sha256": "9d0810b0f070b2054ed64a6639c8118bb5d126fc9d936781afaea591033eb415",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sympy__sympy-13480",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "62726bedbef41283b1fb6452175a7434146faa3e5401682dfd6f6ce6961764fd",
+          "b5_sha256": "62726bedbef41283b1fb6452175a7434146faa3e5401682dfd6f6ce6961764fd",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sympy__sympy-13551",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "52b640255a047a8f4da9100eb85f23692338a4d113d3cdbde2e9c1b0cbd9615a",
+          "b5_sha256": "52b640255a047a8f4da9100eb85f23692338a4d113d3cdbde2e9c1b0cbd9615a",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sympy__sympy-14711",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "b458f8f971aa51411d0badf05046b9626a8db704d57ca1a7df56ff976f4bedfe",
+          "b5_sha256": "b458f8f971aa51411d0badf05046b9626a8db704d57ca1a7df56ff976f4bedfe",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sympy__sympy-15017",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "d0a3c12b1236690958bcc5b45f798fb70b41931a1a88b5644b375d6a8a322ae0",
+          "b5_sha256": "d0a3c12b1236690958bcc5b45f798fb70b41931a1a88b5644b375d6a8a322ae0",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sympy__sympy-15345",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "29b79df2dd3f240c5d9da31dfe5d970f85cd73bcb41bf0b715aece999184ba36",
+          "b5_sha256": "29b79df2dd3f240c5d9da31dfe5d970f85cd73bcb41bf0b715aece999184ba36",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sympy__sympy-15809",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "033587b33b3c718535de98343ee35c28f265b09724d5e26a12d4cd0483396c7a",
+          "b5_sha256": "033587b33b3c718535de98343ee35c28f265b09724d5e26a12d4cd0483396c7a",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sympy__sympy-15976",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "21c48144e38b25f4f0ed65c17b5cbd83a01e6b924b801567f1141cfbfb80f885",
+          "b5_sha256": "21c48144e38b25f4f0ed65c17b5cbd83a01e6b924b801567f1141cfbfb80f885",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sympy__sympy-16766",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "cecdb602be87abfba2623a534268d7cc72a144613be7bc0ef49bbebdec72b016",
+          "b5_sha256": "cecdb602be87abfba2623a534268d7cc72a144613be7bc0ef49bbebdec72b016",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sympy__sympy-16792",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "a0067b426ba2685165b7ca16b064c918bd632150014dc586571f9deb384a64d2",
+          "b5_sha256": "a0067b426ba2685165b7ca16b064c918bd632150014dc586571f9deb384a64d2",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sympy__sympy-16886",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "4fb2b36e13168320733fef7cf5dd2405cf867daa25bff1f82520ba9400417bfb",
+          "b5_sha256": "4fb2b36e13168320733fef7cf5dd2405cf867daa25bff1f82520ba9400417bfb",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sympy__sympy-17318",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "518a3c689a36255a975a5523fedfc32250a66d254f42f780f45122b0525d3ec1",
+          "b5_sha256": "518a3c689a36255a975a5523fedfc32250a66d254f42f780f45122b0525d3ec1",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sympy__sympy-17655",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "e727d8bcef84c929d3039f1469efbf379b33f5b57c1ac5ac08fd5b36088957bc",
+          "b5_sha256": "e727d8bcef84c929d3039f1469efbf379b33f5b57c1ac5ac08fd5b36088957bc",
+          "b4_file_match": null,
+          "b5_file_match": null
+        }
+      ]
+    },
+    "sphinx_t70_n20": {
+      "counts": {
+        "both_qualified_same_sha256": 12,
+        "neither_qualified": 8
+      },
+      "per_task": [
+        {
+          "task_id": "sphinx-doc__sphinx-10673",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "3e528e5373849c37ca9e0ad0ed9f9d708152fd4406123397a78e7b7893809757",
+          "b5_sha256": "3e528e5373849c37ca9e0ad0ed9f9d708152fd4406123397a78e7b7893809757",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-11445",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "e131c96591048546608b5cae61f356a605e418e649d5d130e9b93dbd1a5972d8",
+          "b5_sha256": "e131c96591048546608b5cae61f356a605e418e649d5d130e9b93dbd1a5972d8",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-11510",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-7454",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-7590",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-7748",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "ccb9f7fbf86e8230d86e438a6d5894c4f33648cd573f253320a0e233729c1965",
+          "b5_sha256": "ccb9f7fbf86e8230d86e438a6d5894c4f33648cd573f253320a0e233729c1965",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-7757",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "cc2759706112cb4eb1f9604ff8c85a27e57fb32b1412dbdc30d20e4a7504bcc3",
+          "b5_sha256": "cc2759706112cb4eb1f9604ff8c85a27e57fb32b1412dbdc30d20e4a7504bcc3",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-7889",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "dce0f5fe2d6eaf13367279e3aa2dd6c71331786124f7118717e2ad6ccaefc425",
+          "b5_sha256": "dce0f5fe2d6eaf13367279e3aa2dd6c71331786124f7118717e2ad6ccaefc425",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-7910",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "420dc890a81e09d55dcf276cfa5ac88aaed62e04b2fd8414a31806061430c949",
+          "b5_sha256": "420dc890a81e09d55dcf276cfa5ac88aaed62e04b2fd8414a31806061430c949",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-8035",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "5baf2aa9f9a6126fba9fb2ad0b08864c6eeaa0251c2d35bf8dcc8380905dc059",
+          "b5_sha256": "5baf2aa9f9a6126fba9fb2ad0b08864c6eeaa0251c2d35bf8dcc8380905dc059",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-8459",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "0486c566a8e4d90dda3e4f2b96dcec2cab0ae22e1b7456bfd573e2a08c13f8dd",
+          "b5_sha256": "0486c566a8e4d90dda3e4f2b96dcec2cab0ae22e1b7456bfd573e2a08c13f8dd",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-8548",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-8551",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "a10887b7898f68e78ce63283fdaa81125d1546ed73e00261c4dd060a3a48f771",
+          "b5_sha256": "a10887b7898f68e78ce63283fdaa81125d1546ed73e00261c4dd060a3a48f771",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-8593",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-8595",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-8638",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "ccc6a460497af9666bd659475e71ab66553887bbe2040eb9a24661deaaefa89b",
+          "b5_sha256": "ccc6a460497af9666bd659475e71ab66553887bbe2040eb9a24661deaaefa89b",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-9229",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-9230",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "51d2ef5bcdcf9cbdcb0d1c5b610309f0c8abee1e969fa1af06530b2a690969d5",
+          "b5_sha256": "51d2ef5bcdcf9cbdcb0d1c5b610309f0c8abee1e969fa1af06530b2a690969d5",
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-9258",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "sphinx-doc__sphinx-9281",
+          "category": "both_qualified_same_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "d930d0e261934e0fd90d774984e2e10bdc1d5382ee9e9077b367dd9a8148e33a",
+          "b5_sha256": "d930d0e261934e0fd90d774984e2e10bdc1d5382ee9e9077b367dd9a8148e33a",
+          "b4_file_match": null,
+          "b5_file_match": null
+        }
+      ]
+    },
+    "qwen27b_t69_n27": {
+      "counts": {
+        "one_side_qualified_only": 7,
+        "neither_qualified": 8,
+        "both_qualified_diff_sha256": 12
+      },
+      "per_task": [
+        {
+          "task_id": "django__django-15098",
+          "category": "one_side_qualified_only",
+          "b4_qualified": true,
+          "b5_qualified": false,
+          "b4_sha256": "2646a81f6307ccac67602a4f80f35f9b85d7027d21d433a3ec1da27ceba1636e",
+          "b5_sha256": null,
+          "b4_file_match": true,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-15103",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-15268",
+          "category": "both_qualified_diff_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "346ede740e68a08e44b998626de8f587b8451a9c57ce3cda52b73633bd987620",
+          "b5_sha256": "4334295645c9908bb60afeabd90173c7a00c37e8e7adf5835286477af8f7e6e6",
+          "b4_file_match": true,
+          "b5_file_match": true
+        },
+        {
+          "task_id": "django__django-15278",
+          "category": "one_side_qualified_only",
+          "b4_qualified": true,
+          "b5_qualified": false,
+          "b4_sha256": "646ab770637e64a886cb125410a9a15a3e60c3a8a7ddc2233d3b8d7c30afbc11",
+          "b5_sha256": null,
+          "b4_file_match": true,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-15368",
+          "category": "both_qualified_diff_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "73f255e6577c83f8d50141e6a5d718653ec9046eb1d787de3fad1a8a10157ae0",
+          "b5_sha256": "488075c8b6977f96f20b097028069fa890c9e6c0e8035207bbd640a88440167f",
+          "b4_file_match": true,
+          "b5_file_match": true
+        },
+        {
+          "task_id": "django__django-15380",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-15467",
+          "category": "both_qualified_diff_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "0cc9abaf11f97dd944ad7a4e980e786a9a7e1e10e96d61b770a631c028ba2169",
+          "b5_sha256": "fb148c23713e6c1d236a41e366493083810142de4137c8fdfd6f5da0a3586294",
+          "b4_file_match": true,
+          "b5_file_match": true
+        },
+        {
+          "task_id": "django__django-15499",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-15569",
+          "category": "both_qualified_diff_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "40cca2470f82cfa894efa717e342f148decc7f9a98a1826eff8d073befe8dddf",
+          "b5_sha256": "9fa87cd0b58a3c3579f7fe33c40e2016ed2f2e922d23f69d9fca879fe520eb8e",
+          "b4_file_match": true,
+          "b5_file_match": true
+        },
+        {
+          "task_id": "django__django-15572",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-15851",
+          "category": "both_qualified_diff_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "a4ed5a454e45e70611000451c10e8dc79d5376753cd356d157068516272fbdc3",
+          "b5_sha256": "de184635bfe79bc93d9ad876cd76d2207efed345e64f29512d16f8c898de083e",
+          "b4_file_match": true,
+          "b5_file_match": true
+        },
+        {
+          "task_id": "django__django-15863",
+          "category": "both_qualified_diff_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "6ff61e4437c2382f89f83f2c57eaceca49f6092feb0edfc13aecb694b19e34a1",
+          "b5_sha256": "7daed3e404b67d3cbc6652a5a1cd0b09dcc68bbfb9f36f0c37193c798eb8b95c",
+          "b4_file_match": true,
+          "b5_file_match": true
+        },
+        {
+          "task_id": "django__django-15987",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-16032",
+          "category": "one_side_qualified_only",
+          "b4_qualified": true,
+          "b5_qualified": false,
+          "b4_sha256": "692485885bdc416cb2475ffa84a81721861514fd12ed81e1e4678e92397f8777",
+          "b5_sha256": null,
+          "b4_file_match": true,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-16139",
+          "category": "one_side_qualified_only",
+          "b4_qualified": true,
+          "b5_qualified": false,
+          "b4_sha256": "6a47b8c55987beed29809b71b6919f4e9545638be63828e9710b3ee916f01392",
+          "b5_sha256": null,
+          "b4_file_match": true,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-16255",
+          "category": "both_qualified_diff_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "f5407e1c2f4e2e131b6b4aa01fe6617ed6a20bac8d40cb3745e4f77b1815d282",
+          "b5_sha256": "b46a12bcf86fd9c8a683bdbaa92658682c8cbb5fa4c5c4d0cf30e392fd2a4ada",
+          "b4_file_match": true,
+          "b5_file_match": true
+        },
+        {
+          "task_id": "django__django-16333",
+          "category": "one_side_qualified_only",
+          "b4_qualified": false,
+          "b5_qualified": true,
+          "b4_sha256": null,
+          "b5_sha256": "f21ff1c9e073eed8c5895aa669ee18364ee9baa13edc84aa86a4f59e41777f9c",
+          "b4_file_match": null,
+          "b5_file_match": true
+        },
+        {
+          "task_id": "django__django-16429",
+          "category": "both_qualified_diff_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "a0cdd48f4d8be15f79df986a4d4e34c561d15cabd51e19c1f59daf40bb098f91",
+          "b5_sha256": "0b3fd851556a448454f0c127b3f74ee56cda7d99b24700092764c2e07d3105b5",
+          "b4_file_match": true,
+          "b5_file_match": true
+        },
+        {
+          "task_id": "django__django-16485",
+          "category": "both_qualified_diff_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "d1a7b458c2660df98f1eae71021d332ce77ed25c12546248e5c1924919d7ae03",
+          "b5_sha256": "6c7f728f830021fa9674178786fe6c6fdf0e87ac3bb7fe038e8b9e18ce31eda3",
+          "b4_file_match": true,
+          "b5_file_match": true
+        },
+        {
+          "task_id": "django__django-16642",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-16661",
+          "category": "one_side_qualified_only",
+          "b4_qualified": false,
+          "b5_qualified": true,
+          "b4_sha256": null,
+          "b5_sha256": "4de5a577a94e1a6ab45306993379d9a99e81334f131f6039d3663e1aa1adda55",
+          "b4_file_match": null,
+          "b5_file_match": true
+        },
+        {
+          "task_id": "django__django-16801",
+          "category": "one_side_qualified_only",
+          "b4_qualified": false,
+          "b5_qualified": true,
+          "b4_sha256": null,
+          "b5_sha256": "5c989788e8d4bc1bc2b9edb29d902d9645108380122e4129973d6d1c69cd52ac",
+          "b4_file_match": null,
+          "b5_file_match": true
+        },
+        {
+          "task_id": "django__django-16877",
+          "category": "both_qualified_diff_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "ee8d67be91a15a714e4579332d0e86eecf0565c5dc97d2a6fc339d6a18e42448",
+          "b5_sha256": "1f25749a033f7c24d6e4acc479483eb390ac95406b6e0d9f729d7c93c1a185b1",
+          "b4_file_match": true,
+          "b5_file_match": true
+        },
+        {
+          "task_id": "django__django-16899",
+          "category": "both_qualified_diff_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "7e254787e79d50731202eb030ce6380075a47a2d35d0de515f8d7c7605d56354",
+          "b5_sha256": "5de4b23e1d403171c8fd7294c7a6e99530cc7bd44240991d15f5cb124aa6ff63",
+          "b4_file_match": true,
+          "b5_file_match": true
+        },
+        {
+          "task_id": "django__django-16938",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        },
+        {
+          "task_id": "django__django-17029",
+          "category": "both_qualified_diff_sha256",
+          "b4_qualified": true,
+          "b5_qualified": true,
+          "b4_sha256": "f40b1b089914b4d28ddb9dd12294f900dda4c0427c9309a7821082732cc04d58",
+          "b5_sha256": "ad3345d168666b4c9462f26583be4e9247aa44aa37c664f31734d1ca5ab768e9",
+          "b4_file_match": true,
+          "b5_file_match": true
+        },
+        {
+          "task_id": "django__django-9296",
+          "category": "neither_qualified",
+          "b4_qualified": false,
+          "b5_qualified": false,
+          "b4_sha256": null,
+          "b5_sha256": null,
+          "b4_file_match": null,
+          "b5_file_match": null
+        }
+      ]
+    },
+    "django_t68_vs_v33_n27": {
+      "counts": {
+        "t68_three_arms_distinct_values_3": 24,
+        "t68_three_arms_distinct_values_1": 3
+      },
+      "per_task": [
+        {
+          "task_id": "django__django-15098",
+          "shas": {
+            "v33_B4": "d44d00b8daf161ffa8b35ded303fc4ead770d074b2d18e7cd76056a74347e2f7",
+            "v33_B5": "d44d00b8daf161ffa8b35ded303fc4ead770d074b2d18e7cd76056a74347e2f7",
+            "t68_B3_fixed": "642bc00620d1859d7d45b9d08cf82891ded6b81b4865a0e59837f51263289392",
+            "t68_A_no_reuse": "85c327dfea1fb0e108c3b59b38d237056cccb19de4cd6bef040df15a76f75341",
+            "t68_A_no_abort": "c0f0a544ab51827160d6b8d86c94a72468c98212b4ecc8beb50a27c488a393ed"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-15103",
+          "shas": {
+            "v33_B4": null,
+            "v33_B5": null,
+            "t68_B3_fixed": null,
+            "t68_A_no_reuse": null,
+            "t68_A_no_abort": null
+          },
+          "t68_distinct_sha_values_incl_none": 1,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-15268",
+          "shas": {
+            "v33_B4": "f65068474e31eee01a4a0ad66fd1e7a2f478e3ba106ca91cf5776c50a4109803",
+            "v33_B5": "f65068474e31eee01a4a0ad66fd1e7a2f478e3ba106ca91cf5776c50a4109803",
+            "t68_B3_fixed": "0fb8f7bfbe7a3fcba0902bfeff1aebf9706ef2d771f1e6af2b933ef60d1a7610",
+            "t68_A_no_reuse": "974947106c7f443a203edc528f63b68f3f9143be6a805b90d2594dd7f2ff618a",
+            "t68_A_no_abort": "becb768e4d37e3c05e9de579ed42b17e9ebc45ce74eeb6ad06f14529b15e8d0e"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-15278",
+          "shas": {
+            "v33_B4": "b59aafc575d47620de942c5cc664fec7e52d55dfe2852c8c764c3ee7762397f8",
+            "v33_B5": "b59aafc575d47620de942c5cc664fec7e52d55dfe2852c8c764c3ee7762397f8",
+            "t68_B3_fixed": "4a34196b227b91bd389a773f0426523271e102973eed6d3a45968a48fb78cd39",
+            "t68_A_no_reuse": "8da68672d51d1106e2768e1a35e9ac919fc54d5147cec36f271d40067a48c4c1",
+            "t68_A_no_abort": "b917f15b90e9358ca972c070e16dcf9f2691c65a1532a7eb70eacd24b932ef11"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-15368",
+          "shas": {
+            "v33_B4": "9e25112d8f37deb17a16805bcd9df5bf226e42cfca6bffcce3142336b042f786",
+            "v33_B5": "9e25112d8f37deb17a16805bcd9df5bf226e42cfca6bffcce3142336b042f786",
+            "t68_B3_fixed": "17d2ce451f66f484328ea326365083f9fc0f15afb2d39ffa54cfe07c04bfc9a9",
+            "t68_A_no_reuse": "335f108fb177206b553604d50cacf1200334627755934c21c4251a0ba2b604f1",
+            "t68_A_no_abort": "c85962963316adde4551452ac51cc8b0fae3db1753f4337f68ab602d02dee7fe"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-15380",
+          "shas": {
+            "v33_B4": "1f2ac859b15e247a42b7523742abd165f309a66cf46f5dfb8a1256faf3c8d792",
+            "v33_B5": "1f2ac859b15e247a42b7523742abd165f309a66cf46f5dfb8a1256faf3c8d792",
+            "t68_B3_fixed": "b533846db4d0cd3a6e868133076bee19fddeafef1ac8014fe4c44f52510df740",
+            "t68_A_no_reuse": "9ef5fb21ea0762246fac0833d2220efa41baacbdf1cb006cb74619c299099b3d",
+            "t68_A_no_abort": "a36e0ee13d5670fc4a2a6ecea6e0e06be5013c636bb271e5b379b8ca82d6e0bb"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-15467",
+          "shas": {
+            "v33_B4": "b6e6f43e0d263a34f233361dc173f92fced7aab0ed786945cd4c72f2144dbd02",
+            "v33_B5": "b6e6f43e0d263a34f233361dc173f92fced7aab0ed786945cd4c72f2144dbd02",
+            "t68_B3_fixed": "b6bd2104c789f9e35d7e74675d4c3be4adbe2f1c7e05881dc03359ac9325d878",
+            "t68_A_no_reuse": "0a025f4908de0207d2b7d8e7e233bf3bfe4be42049a9b990cf68846d45345941",
+            "t68_A_no_abort": "2fd367ae4f6f0b3f4cd35118d4f1877767493d7181f48524eb40fbdedb7ca066"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-15499",
+          "shas": {
+            "v33_B4": "1a26427652cfd015fde9c7871c373ba61f9a09bd6aff52ceef5786a64b0dd7e1",
+            "v33_B5": "1a26427652cfd015fde9c7871c373ba61f9a09bd6aff52ceef5786a64b0dd7e1",
+            "t68_B3_fixed": "bcd8b75be386650f4fc97c00df77076ceca430224380de6691391a0b6604f26e",
+            "t68_A_no_reuse": "877f32af945db5e84df106f3742a42a11c6c586d0a92b67b6420232c1edc598b",
+            "t68_A_no_abort": "ce5053475480626e6fca79c2887d3c288bf8b52c69342b2c13769f8bb3952738"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-15569",
+          "shas": {
+            "v33_B4": "3ec686a60fb883a75759548d015c6d7660daad553991e2a7f26c8b5c26371da1",
+            "v33_B5": "3ec686a60fb883a75759548d015c6d7660daad553991e2a7f26c8b5c26371da1",
+            "t68_B3_fixed": "1b3fd02b531d33aefcd0e18e60ed9115d59e4a29277151ee1a30445d2b47460c",
+            "t68_A_no_reuse": "3d5f6779964ad2256087d277ed36cfeca10d567544aa0e8040f4b288b1d5d1ce",
+            "t68_A_no_abort": "c4a3db22efe4ee6fc6a10c28cd06cd1b030dc4e6ef3407043440e058af61b90c"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-15572",
+          "shas": {
+            "v33_B4": "553b3282b5bbda7cf764a138f6c09dd6cf68486b0a756b71288a6acf0dcc98f4",
+            "v33_B5": "553b3282b5bbda7cf764a138f6c09dd6cf68486b0a756b71288a6acf0dcc98f4",
+            "t68_B3_fixed": "6770a2a2b6aa81cd200a1a637367dd330b639542d97dac771ba535ab257e10f8",
+            "t68_A_no_reuse": "6d0f6b112d88ab69ad791e6b5cdae2b458f20f766af5a82760c3f3008e09a8a4",
+            "t68_A_no_abort": "2c4a44fa91e6a3ef079b41f0942a42b0623933576b7e166c19c788bc438cb977"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-15851",
+          "shas": {
+            "v33_B4": "42bd1ab90d7bb6e132468d3e9fdb6dc8790008f94ce5f86ea93833e733cb8902",
+            "v33_B5": "42bd1ab90d7bb6e132468d3e9fdb6dc8790008f94ce5f86ea93833e733cb8902",
+            "t68_B3_fixed": "40c42404be07ab81f19f4c9d4cfd43e805016160c0c87b985028a3abf54ebb48",
+            "t68_A_no_reuse": "58461d5385e183caee7cdf8ee03b7085088854701f3a699b97f13f691266c25d",
+            "t68_A_no_abort": "0c8b55dd490098b0c3f9298e0fba1ebdeb2051069a5bee6472cdb03c6100e422"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-15863",
+          "shas": {
+            "v33_B4": null,
+            "v33_B5": null,
+            "t68_B3_fixed": "93534932f8077b2c5e42cb4ab1b10bc073c927bb8b2621995c5e49a8f942755a",
+            "t68_A_no_reuse": "c942e087d2fafea4e99abde9ce529592f1fa317a51ed1495628b4bd833c5daef",
+            "t68_A_no_abort": "9054329630c2aaeab5c5471894cb863447fdb26bd0368b812d3e7500213e1a8e"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-15987",
+          "shas": {
+            "v33_B4": null,
+            "v33_B5": null,
+            "t68_B3_fixed": "1492d666f906e4c8418906cb7ccfa24d8dd477cdd8a368d4adbc20d260f4de73",
+            "t68_A_no_reuse": "ffbc19c488afa87fe288976cd2793c41071cf64e23daa39495a468c40a63af88",
+            "t68_A_no_abort": "ec32e53af8e163b20cb03fa55958a134b4c92baad03c2fab9512c4965c176cbe"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-16032",
+          "shas": {
+            "v33_B4": "64b14e6fac0e30da6fb81ea5013702fd22c05d93c24deab6375f4f7e6ef44347",
+            "v33_B5": "64b14e6fac0e30da6fb81ea5013702fd22c05d93c24deab6375f4f7e6ef44347",
+            "t68_B3_fixed": "5cbbf9f3db52cc2e716a3029b6c38481dc65594ff147b2642506a4a2dce3de52",
+            "t68_A_no_reuse": "a260900d44ded28c088286be9c98480779b3b9b8e92ee510b9958105d17079bf",
+            "t68_A_no_abort": "f7fd6198594e77b4b388f4060b0031f8a8d71e9a136f693a3e1d1a1ce741a594"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-16139",
+          "shas": {
+            "v33_B4": "349d7ee4cd6d0152bb5c7f43bfe48cca4e941b480b84ebbc638b90a561a1e6f6",
+            "v33_B5": "349d7ee4cd6d0152bb5c7f43bfe48cca4e941b480b84ebbc638b90a561a1e6f6",
+            "t68_B3_fixed": "50fecd6dc2a335ab743d3179f372e5766f4eaa5bfdc14df63b2dc4270f3cedd2",
+            "t68_A_no_reuse": "1cbdf520a3c0940ffd77178486fdc4d38763eaa1493c1e9ea1302deb4549a267",
+            "t68_A_no_abort": "490ae6e197ea1b3b91967f280952d443f2df1d0895bc81353bd44444c7e4f71b"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-16255",
+          "shas": {
+            "v33_B4": "386f02702da3ba41c3700dd7f09fb83de566da8969ff5ebccc77486cdeac7fda",
+            "v33_B5": "386f02702da3ba41c3700dd7f09fb83de566da8969ff5ebccc77486cdeac7fda",
+            "t68_B3_fixed": "1372e08f8ba31b90ff44a15cf14f43694dc93e1d8fbc9e0752c6ee7dda0d17c2",
+            "t68_A_no_reuse": "ba690450d1895c9fc849d702b31ef03baa245c047d78ab3e639b4628107fd197",
+            "t68_A_no_abort": "64bb21440108c41923028cac3c31fc1f76ae5cd1ebcd9c33b9e0bc45f5c90b88"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-16333",
+          "shas": {
+            "v33_B4": null,
+            "v33_B5": null,
+            "t68_B3_fixed": "959962a5864998178c757ab34fb7e425320e835030fa11dfb8d9caecb4180b9b",
+            "t68_A_no_reuse": "68fce61a9bde709dea70ae6bca79fc1100af1be573e70fc187dbedd10d1b8685",
+            "t68_A_no_abort": "566ea0187bca1a0ae66d3b3574e99a07d4778bd2b3d5325c7902da4b3abac2d3"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-16429",
+          "shas": {
+            "v33_B4": "c26f0dcc25ed61a3010aa88ca930ec508b58864c630f4cc6fc79c072e2e3e043",
+            "v33_B5": "c26f0dcc25ed61a3010aa88ca930ec508b58864c630f4cc6fc79c072e2e3e043",
+            "t68_B3_fixed": "c98bd98e52b0f19cd8270d86c67911ff0ff9769af9ed490c0f7cba87a3fdc66a",
+            "t68_A_no_reuse": "0f9fe6060e9a083d4226a1ebb7ac31d42625014eb21b2e4b3dc84070fb60b365",
+            "t68_A_no_abort": "80233cd03d197a8a11bc19929584ff1a8651dadcd26875daaf5b0879349eefac"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-16485",
+          "shas": {
+            "v33_B4": "0f1f283b3c70622dd83750653a800f2a3cb631bc6fe1f48d07edd41f93548d02",
+            "v33_B5": "0f1f283b3c70622dd83750653a800f2a3cb631bc6fe1f48d07edd41f93548d02",
+            "t68_B3_fixed": "710177331c850336a43d5b938a57ba550218022c289e00a2574791a8a60b6c03",
+            "t68_A_no_reuse": "9341462d8f6ae6908cdd2141b7867bf24519d815a7f1ff53bfc22ecb101ded25",
+            "t68_A_no_abort": "b6e6b762b3ce9b9bea397ff129afd3b81bd08c06aff628978261f5bed722705b"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-16642",
+          "shas": {
+            "v33_B4": null,
+            "v33_B5": null,
+            "t68_B3_fixed": null,
+            "t68_A_no_reuse": null,
+            "t68_A_no_abort": null
+          },
+          "t68_distinct_sha_values_incl_none": 1,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-16661",
+          "shas": {
+            "v33_B4": "047700f23d769c66f1b28347a87267cda550ff6e0767c0e44fbdff66da6280c9",
+            "v33_B5": "047700f23d769c66f1b28347a87267cda550ff6e0767c0e44fbdff66da6280c9",
+            "t68_B3_fixed": "22d58ee2c2e9b5f274990de0daf68e79a4a5c222794e64636b9153692d79b19f",
+            "t68_A_no_reuse": "432b5ee2c0d2c4c3262ff76bbc1f0fa8e8b7e20b5d7f1ef8f8351d2a0b4c9cef",
+            "t68_A_no_abort": "6c7892139e39fe6f0879420a930710d4f916b148ee2ea8c0f193a5c9b33fa4bf"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-16801",
+          "shas": {
+            "v33_B4": "5225d2e22c7d3e1d4d67dd028c8fe9ac37fb595896edfc039d4f70cf7db4c584",
+            "v33_B5": "5225d2e22c7d3e1d4d67dd028c8fe9ac37fb595896edfc039d4f70cf7db4c584",
+            "t68_B3_fixed": "7c18eb2c6b01ce5fa01279c1244fc0e83ab895023bc18d10a60e0d2aabfb9c2b",
+            "t68_A_no_reuse": "ebd80821a4126cf5cdae2a6f5b7275258879ea2ce6fa7c72cfa31a7631773af5",
+            "t68_A_no_abort": "3058f1f23c31a0cafc5299aec30051820bbbd5694d9cda5c7dc6bd7e4a6ed97a"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-16877",
+          "shas": {
+            "v33_B4": "e9bf7b134816f29467b704af7ed7371dcc30ad738cfa34c7098542354f8a9565",
+            "v33_B5": "e9bf7b134816f29467b704af7ed7371dcc30ad738cfa34c7098542354f8a9565",
+            "t68_B3_fixed": null,
+            "t68_A_no_reuse": "c4a8cb55d23ed3727a21b40c9526c9ae4cbddb2fc26182bb53e3a08012d39678",
+            "t68_A_no_abort": "38daa8ba497083cd0a3775e6a3b98b23ecc67fcf4752e44d69a0e8245d524ab2"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-16899",
+          "shas": {
+            "v33_B4": "c63beb53da65002fd5b3ce03d62702c03a363e076c67999faae4be538a0f8323",
+            "v33_B5": "c63beb53da65002fd5b3ce03d62702c03a363e076c67999faae4be538a0f8323",
+            "t68_B3_fixed": "2968fd70c1f22acb3229772bf26eb8b8a4190598abe8c8cf97702c27e07ae386",
+            "t68_A_no_reuse": "44079d65463f55df8238a1ae5976bea88474afd794a1c3be28e4c1ebbe9f2e58",
+            "t68_A_no_abort": "580ea4ae6b52b7b602bf231f17b31ab2990e06b246ae0eea66968cab1a897bc7"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-16938",
+          "shas": {
+            "v33_B4": "81c3b478a0c9af726690630030dd8652008040817339d2fb3298cb1dfd7c8a95",
+            "v33_B5": "81c3b478a0c9af726690630030dd8652008040817339d2fb3298cb1dfd7c8a95",
+            "t68_B3_fixed": "8155b81ec4c606970a8b6dcb04145cddb39ab1a85f0139e4981b33f2619f0350",
+            "t68_A_no_reuse": "e444259051459014248d77e6b6ba86880c345500122e49068108e47fb4df40a2",
+            "t68_A_no_abort": "86dd054f2f4fd48ed3cf895b00f3cf1f42a37dc4605401b19b1a8910246cb76e"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-17029",
+          "shas": {
+            "v33_B4": "193fe2725f5bc63fc1a720476939b9b2fdb4641a9a48ee197fcab98a40d0bbb3",
+            "v33_B5": "193fe2725f5bc63fc1a720476939b9b2fdb4641a9a48ee197fcab98a40d0bbb3",
+            "t68_B3_fixed": "d85e173d9d2a571a3c1c5a70651b89421d616dc554d17a8cdb0d26359b45c2ca",
+            "t68_A_no_reuse": "74ce3baaca57ce4a981142257d93a73806f7006bf2564e10487bf6e21eb342a9",
+            "t68_A_no_abort": "d4e1a4f1df1d7ad7ee3860158d6ddbe0576c34d6fe88cc36f4d940319c563037"
+          },
+          "t68_distinct_sha_values_incl_none": 3,
+          "v33_b4_eq_b5": true
+        },
+        {
+          "task_id": "django__django-9296",
+          "shas": {
+            "v33_B4": null,
+            "v33_B5": null,
+            "t68_B3_fixed": null,
+            "t68_A_no_reuse": null,
+            "t68_A_no_abort": null
+          },
+          "t68_distinct_sha_values_incl_none": 1,
+          "v33_b4_eq_b5": true
+        }
+      ]
+    }
+  },
+  "effective_switch_matrix": {
+    "django_v33_B4": {
+      "arm_key": "django_v33_B4",
+      "model_requested": "deepseek/deepseek-flash",
+      "model_catalog_version": "DeepSeek-V4.1-Flash-1017",
+      "runner_source_sha256": "d7a8932791445b90b3a7aa84f1eb3746e54f9c2da4e55bc5ffdedde09f996a2e",
+      "upstream_config_sha256": "9a9c86ac10428b86b932c972b15fefc2f7b6e92230bac5ebdc47e83232a8315e",
+      "window_start": "2026-11-22T23:19:46.428233+00:00",
+      "window_end": "2026-11-23T02:07:02.063443+00:00",
+      "features": {
+        "arm": "B4",
+        "evidence_check": true,
+        "cost_router": false,
+        "routing_policy": "dynamic_cost",
+        "supervisor": true,
+        "probe_execution": true,
+        "early_submit": true,
+        "stagnation_control": "off",
+        "public_reproduction": true
+      }
+    },
+    "django_v33_B5": {
+      "arm_key": "django_v33_B5",
+      "model_requested": "deepseek/deepseek-flash",
+      "model_catalog_version": "DeepSeek-V4.1-Flash-1017",
+      "runner_source_sha256": "d7a8932791445b90b3a7aa84f1eb3746e54f9c2da4e55bc5ffdedde09f996a2e",
+      "upstream_config_sha256": "9a9c86ac10428b86b932c972b15fefc2f7b6e92230bac5ebdc47e83232a8315e",
+      "window_start": "2026-11-22T23:21:57.373047+00:00",
+      "window_end": "2026-11-23T02:08:38.162771+00:00",
+      "features": {
+        "arm": "B5",
+        "evidence_check": true,
+        "cost_router": true,
+        "routing_policy": "dynamic_cost",
+        "supervisor": true,
+        "probe_execution": true,
+        "early_submit": true,
+        "stagnation_control": "on",
+        "public_reproduction": true
+      }
+    },
+    "django_t68_B3_fixed": {
+      "arm_key": "django_t68_B3_fixed",
+      "model_requested": "deepseek/deepseek-flash",
+      "model_catalog_version": "DeepSeek-V4.1-Flash-1017",
+      "runner_source_sha256": "968eb6a3d4bdce3c286ea7725fe4f8b0e869b62e89fddde2c85273b7bdfdee6d",
+      "upstream_config_sha256": "9a9c86ac10428b86b932c972b15fefc2f7b6e92230bac5ebdc47e83232a8315e",
+      "window_start": "2026-11-30T14:06:22.798803+00:00",
+      "window_end": "2026-11-30T17:29:08.714613+00:00",
+      "features": {
+        "arm": "B3_fixed_order",
+        "evidence_check": true,
+        "cost_router": true,
+        "routing_policy": "fixed_order",
+        "supervisor": true,
+        "probe_execution": true,
+        "early_submit": true,
+        "stagnation_control": "off",
+        "public_reproduction": true,
+        "evidence_reuse": true
+      }
+    },
+    "django_t68_A_no_reuse": {
+      "arm_key": "django_t68_A_no_reuse",
+      "model_requested": "deepseek/deepseek-flash",
+      "model_catalog_version": "DeepSeek-V4.1-Flash-1017",
+      "runner_source_sha256": "968eb6a3d4bdce3c286ea7725fe4f8b0e869b62e89fddde2c85273b7bdfdee6d",
+      "upstream_config_sha256": "9a9c86ac10428b86b932c972b15fefc2f7b6e92230bac5ebdc47e83232a8315e",
+      "window_start": "2026-11-30T14:06:22.795583+00:00",
+      "window_end": "2026-11-30T17:29:24.011135+00:00",
+      "features": {
+        "arm": "A_no_reuse",
+        "evidence_check": true,
+        "cost_router": true,
+        "routing_policy": "dynamic_cost",
+        "supervisor": true,
+        "probe_execution": true,
+        "early_submit": true,
+        "stagnation_control": "on",
+        "public_reproduction": true,
+        "evidence_reuse": false
+      }
+    },
+    "django_t68_A_no_abort": {
+      "arm_key": "django_t68_A_no_abort",
+      "model_requested": "deepseek/deepseek-flash",
+      "model_catalog_version": "DeepSeek-V4.1-Flash-1017",
+      "runner_source_sha256": "968eb6a3d4bdce3c286ea7725fe4f8b0e869b62e89fddde2c85273b7bdfdee6d",
+      "upstream_config_sha256": "9a9c86ac10428b86b932c972b15fefc2f7b6e92230bac5ebdc47e83232a8315e",
+      "window_start": "2026-11-30T14:06:22.799595+00:00",
+      "window_end": "2026-11-30T17:33:30.132951+00:00",
+      "features": {
+        "arm": "A_no_abort",
+        "evidence_check": true,
+        "cost_router": true,
+        "routing_policy": "dynamic_cost",
+        "supervisor": true,
+        "probe_execution": true,
+        "early_submit": false,
+        "stagnation_control": "off",
+        "public_reproduction": true,
+        "evidence_reuse": true
+      }
+    },
+    "qwen27b_t69_B4": {
+      "arm_key": "qwen27b_t69_B4",
+      "model_requested": "openai/Qwen/Qwen3.8-27B",
+      "model_catalog_version": "Qwen/Qwen3.8-27B",
+      "runner_source_sha256": "968eb6a3d4bdce3c286ea7725fe4f8b0e869b62e89fddde2c85273b7bdfdee6d",
+      "upstream_config_sha256": "9a9c86ac10428b86b932c972b15fefc2f7b6e92230bac5ebdc47e83232a8315e",
+      "window_start": "2026-11-30T14:06:34.335983+00:00",
+      "window_end": "2026-11-30T22:55:35.404753+00:00",
+      "features": {
+        "arm": "B4",
+        "evidence_check": true,
+        "cost_router": false,
+        "routing_policy": "dynamic_cost",
+        "supervisor": true,
+        "probe_execution": true,
+        "early_submit": true,
+        "stagnation_control": "off",
+        "public_reproduction": true,
+        "evidence_reuse": true
+      }
+    },
+    "qwen27b_t69_B5": {
+      "arm_key": "qwen27b_t69_B5",
+      "model_requested": "openai/Qwen/Qwen3.8-27B",
+      "model_catalog_version": "Qwen/Qwen3.8-27B",
+      "runner_source_sha256": "968eb6a3d4bdce3c286ea7725fe4f8b0e869b62e89fddde2c85273b7bdfdee6d",
+      "upstream_config_sha256": "9a9c86ac10428b86b932c972b15fefc2f7b6e92230bac5ebdc47e83232a8315e",
+      "window_start": "2026-11-30T14:26:26.887000+00:00",
+      "window_end": "2026-11-30T22:58:27.749980+00:00",
+      "features": {
+        "arm": "B5",
+        "evidence_check": true,
+        "cost_router": true,
+        "routing_policy": "dynamic_cost",
+        "supervisor": true,
+        "probe_execution": true,
+        "early_submit": true,
+        "stagnation_control": "on",
+        "public_reproduction": true,
+        "evidence_reuse": true
+      }
+    },
+    "sphinx_t70_B4": {
+      "arm_key": "sphinx_t70_B4",
+      "model_requested": "deepseek/deepseek-flash",
+      "model_catalog_version": "DeepSeek-V4.1-Flash-1017",
+      "runner_source_sha256": "968eb6a3d4bdce3c286ea7725fe4f8b0e869b62e89fddde2c85273b7bdfdee6d",
+      "upstream_config_sha256": "9a9c86ac10428b86b932c972b15fefc2f7b6e92230bac5ebdc47e83232a8315e",
+      "window_start": "2026-11-30T14:08:02.310410+00:00",
+      "window_end": "2026-11-30T16:43:30.196163+00:00",
+      "features": {
+        "arm": "B4",
+        "evidence_check": true,
+        "cost_router": false,
+        "routing_policy": "dynamic_cost",
+        "supervisor": true,
+        "probe_execution": true,
+        "early_submit": true,
+        "stagnation_control": "off",
+        "public_reproduction": true,
+        "evidence_reuse": true
+      }
+    },
+    "sphinx_t70_B5": {
+      "arm_key": "sphinx_t70_B5",
+      "model_requested": "deepseek/deepseek-flash",
+      "model_catalog_version": "DeepSeek-V4.1-Flash-1017",
+      "runner_source_sha256": "968eb6a3d4bdce3c286ea7725fe4f8b0e869b62e89fddde2c85273b7bdfdee6d",
+      "upstream_config_sha256": "9a9c86ac10428b86b932c972b15fefc2f7b6e92230bac5ebdc47e83232a8315e",
+      "window_start": "2026-11-30T14:12:40.075081+00:00",
+      "window_end": "2026-11-30T16:49:08.027472+00:00",
+      "features": {
+        "arm": "B5",
+        "evidence_check": true,
+        "cost_router": true,
+        "routing_policy": "dynamic_cost",
+        "supervisor": true,
+        "probe_execution": true,
+        "early_submit": true,
+        "stagnation_control": "on",
+        "public_reproduction": true,
+        "evidence_reuse": true
+      }
+    },
+    "sympy_v33_B4": {
+      "arm_key": "sympy_v33_B4",
+      "model_requested": "deepseek/deepseek-flash",
+      "model_catalog_version": "DeepSeek-V4.1-Flash-1017",
+      "runner_source_sha256": "d7a8932791445b90b3a7aa84f1eb3746e54f9c2da4e55bc5ffdedde09f996a2e",
+      "upstream_config_sha256": "9a9c86ac10428b86b932c972b15fefc2f7b6e92230bac5ebdc47e83232a8315e",
+      "window_start": "2026-11-22T23:20:00.271054+00:00",
+      "window_end": "2026-11-23T02:10:09.826885+00:00",
+      "features": {
+        "arm": "B4",
+        "evidence_check": true,
+        "cost_router": false,
+        "routing_policy": "dynamic_cost",
+        "supervisor": true,
+        "probe_execution": true,
+        "early_submit": true,
+        "stagnation_control": "off",
+        "public_reproduction": true
+      }
+    },
+    "sympy_v33_B5": {
+      "arm_key": "sympy_v33_B5",
+      "model_requested": "deepseek/deepseek-flash",
+      "model_catalog_version": "DeepSeek-V4.1-Flash-1017",
+      "runner_source_sha256": "d7a8932791445b90b3a7aa84f1eb3746e54f9c2da4e55bc5ffdedde09f996a2e",
+      "upstream_config_sha256": "9a9c86ac10428b86b932c972b15fefc2f7b6e92230bac5ebdc47e83232a8315e",
+      "window_start": "2026-11-22T23:30:41.655098+00:00",
+      "window_end": "2026-11-23T02:28:43.661922+00:00",
+      "features": {
+        "arm": "B5",
+        "evidence_check": true,
+        "cost_router": true,
+        "routing_policy": "dynamic_cost",
+        "supervisor": true,
+        "probe_execution": true,
+        "early_submit": true,
+        "stagnation_control": "on",
+        "public_reproduction": true
+      }
+    }
+  },
+  "confounding_notes": {
+    "T68_A_no_abort_vs_v33_B5": "Changes 2 controller switches simultaneously (early_submit: True->False, stagnation_control: on->off) PLUS in-session unshared fixture generation, runner code version (v34 vs v33), and 1-week calendar gap.",
+    "T68_B3_fixed_vs_v33_B5": "Changes 2 controller switches simultaneously (routing_policy: dynamic_cost->fixed_order, stagnation_control: on->off) PLUS in-session unshared fixture generation, runner code version (v34 vs v33), and 1-week calendar gap.",
+    "T68_A_no_reuse_vs_v33_B5": "Changes evidence_reuse (True->False) PLUS in-session unshared fixture generation, runner code version (v34 vs v33), and 1-week calendar gap.",
+    "T69_Qwen27B_B5_vs_B4": "In-session unshared fixture generation produced 12 diff-SHA qualified pairs, 7 one-side qualified pairs, and 8 neither-qualified pairs (0 same-SHA qualified pairs); represents pipeline-level configuration comparison rather than identical-fixture controlled comparison."
+  }
+}

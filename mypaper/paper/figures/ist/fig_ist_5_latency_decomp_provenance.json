@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.0",
+  "artifact_id": "fig_ist_5_latency_decomp",
+  "artifact_type": "figure",
+  "artifact_path": "paper/figures/ist/fig_ist_5_latency_decomp.pdf",
+  "artifact_sha256": "5c10c53ddd94f57d8e79805582ed86e0611c66883d7abfaeacec5cfeb3f59fa9",
+  "png_sha256": "d99474fa107ffc52f036791f1e92e3b440aab62ee7fb8f84d2c090feaca1d953",
+  "dpi": 300,
+  "generated_at": "2026-11-30T23:04:46Z",
+  "generator": {
+    "path": "experiments/scripts/generate_ist_paper_artifacts.py",
+    "commit": "d7f2c815baa85e3676ae771631a0fdc72b3ee776",
+    "version": "2.0"
+  },
+  "inputs": [
+    {
+      "source_data_path": "docs-md/audit-evidence/t68_django_ablation_summary_20261201.json",
+      "source_data_sha256": "053104551b103db56704aa91721caecf45b9c70b4884677e5da746847af28f9b",
+      "role": "primary_summary"
+    },
+    {
+      "source_data_path": "docs-md/audit-evidence/t69_qwen27b_n27_summary_20261201.json",
+      "source_data_sha256": "660227f3d487e4bb782e46156c577bcf59bf6de690811479a707b2cf12fcb18d",
+      "role": "primary_summary"
+    },
+    {
+      "source_data_path": "docs-md/audit-evidence/t70_sphinx_n20_summary_20261201.json",
+      "source_data_sha256": "12295e1369084a952bf781689c33687502e30ee4ae2b4a98eaffcec71c0e0817",
+      "role": "primary_summary"
+    }
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "matplotlib": "3.11.2",
+    "platform": "Linux-6.14.0-1013-nvidia-aarch64-with-glibc2.39"
+  },
+  "note": "Wall-clock latency decomposition across cohorts."
+}

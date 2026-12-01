@@ -1,7 +1,7 @@
 {
-  "title": "Replication Package: Evidence Reuse, Test-Identity Verification, and Estimated API Cost Trade-offs in Repository-Level Program Repair",
+  "title": "Replication Package v2.0: Trading Local Verification Time for Lower LLM API Cost in Repository-Level Automated Program Repair",
   "upload_type": "dataset",
-  "description": "Standalone offline replication package containing nine sealed formal P1 run summaries, frozen experiment contracts, single-source-of-truth result registry, data governance and statistical analysis scripts, figure generation code with provenance sidecars, and a de-identified 400-row route-decision index for Django and SymPy SWE-bench Verified tasks. Licensing: MIT (code) and CC-BY-4.0 (author-produced data and derived artifacts).",
+  "description": "Standalone offline replication package (v2.0.0) extending v1.0.0 (9 sealed historical P1 runs across 214 sessions) with phase-separated R4/R6 audit summaries, per-task paired statistics recomputation scripts (Django 12+15+27 batches, SymPy N=16, exploratory Sphinx N=20, Django v34 variants N=27, and Qwen3.8-27B N=27), portable LaTeX macro and figure generators with provenance sidecars, and the full IST manuscript sources. Licensing: MIT (code) and CC-BY-4.0 (data/derived artifacts).",
   "creators": [
     {
       "name": "Shi, Honglei",
@@ -23,5 +23,6 @@
   ],
   "license": "cc-by-4.0",
   "access_right": "open",
-  "language": "eng"
+  "language": "eng",
+  "version": "2.0.0"
 }

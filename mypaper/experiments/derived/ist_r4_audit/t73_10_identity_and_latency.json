@@ -1,0 +1,378 @@
+{
+  "generated_at": "2026-12-01T06:31:09Z",
+  "step": "T73-10",
+  "historical_214_identity": {
+    "by_run": {
+      "Phase_I_Django_B4_N32": {
+        "run_id": "RUN-20261122T113621Z-bc7a84",
+        "attempts": 32,
+        "evaluated_identity_valid_true": 30,
+        "evaluated_identity_valid_false": 0,
+        "no_evaluation_verdict": 2,
+        "other_missing": 0
+      },
+      "Phase_I_Django_B5_N32": {
+        "run_id": "RUN-20261122T113621Z-721527",
+        "attempts": 32,
+        "evaluated_identity_valid_true": 28,
+        "evaluated_identity_valid_false": 0,
+        "no_evaluation_verdict": 4,
+        "other_missing": 0
+      },
+      "Phase_I_Django_B3_N32": {
+        "run_id": "RUN-20261122T113621Z-f1d635",
+        "attempts": 32,
+        "evaluated_identity_valid_true": 32,
+        "evaluated_identity_valid_false": 0,
+        "no_evaluation_verdict": 0,
+        "other_missing": 0
+      },
+      "Phase_I_SymPy_B4_N16": {
+        "run_id": "RUN-20261122T143905Z-72b84a",
+        "attempts": 16,
+        "evaluated_identity_valid_true": 13,
+        "evaluated_identity_valid_false": 0,
+        "no_evaluation_verdict": 3,
+        "other_missing": 0
+      },
+      "Phase_I_SymPy_B5_N16": {
+        "run_id": "RUN-20261122T143905Z-f5e68a",
+        "attempts": 16,
+        "evaluated_identity_valid_true": 11,
+        "evaluated_identity_valid_false": 0,
+        "no_evaluation_verdict": 5,
+        "other_missing": 0
+      },
+      "Phase_II_Django_B4_N27": {
+        "run_id": "RUN-20261123T025819Z-871adf",
+        "attempts": 27,
+        "evaluated_identity_valid_true": 25,
+        "evaluated_identity_valid_false": 0,
+        "no_evaluation_verdict": 2,
+        "other_missing": 0
+      },
+      "Phase_II_Django_B5_N27": {
+        "run_id": "RUN-20261123T025819Z-11da32",
+        "attempts": 27,
+        "evaluated_identity_valid_true": 25,
+        "evaluated_identity_valid_false": 0,
+        "no_evaluation_verdict": 2,
+        "other_missing": 0
+      },
+      "Phase_II_SymPy_B4_N16": {
+        "run_id": "RUN-20261123T025819Z-836b7c",
+        "attempts": 16,
+        "evaluated_identity_valid_true": 13,
+        "evaluated_identity_valid_false": 0,
+        "no_evaluation_verdict": 3,
+        "other_missing": 0
+      },
+      "Phase_II_SymPy_B5_N16": {
+        "run_id": "RUN-20261123T025819Z-dd877f",
+        "attempts": 16,
+        "evaluated_identity_valid_true": 13,
+        "evaluated_identity_valid_false": 0,
+        "no_evaluation_verdict": 3,
+        "other_missing": 0
+      }
+    },
+    "total": {
+      "attempts": 214,
+      "evaluated_identity_valid_true": 190,
+      "evaluated_identity_valid_false": 0,
+      "no_evaluation_verdict": 24,
+      "other_missing": 0
+    }
+  },
+  "new_175_identity": {
+    "by_arm": {
+      "django_t68_B3_fixed": {
+        "attempts": 27,
+        "identity_valid_true": 26,
+        "identity_valid_false": 0,
+        "evaluation_not_started": 1,
+        "other_missing": 0
+      },
+      "django_t68_A_no_reuse": {
+        "attempts": 27,
+        "identity_valid_true": 25,
+        "identity_valid_false": 0,
+        "evaluation_not_started": 2,
+        "other_missing": 0
+      },
+      "django_t68_A_no_abort": {
+        "attempts": 27,
+        "identity_valid_true": 25,
+        "identity_valid_false": 0,
+        "evaluation_not_started": 2,
+        "other_missing": 0
+      },
+      "qwen27b_t69_B4": {
+        "attempts": 27,
+        "identity_valid_true": 22,
+        "identity_valid_false": 0,
+        "evaluation_not_started": 5,
+        "other_missing": 0
+      },
+      "qwen27b_t69_B5": {
+        "attempts": 27,
+        "identity_valid_true": 21,
+        "identity_valid_false": 0,
+        "evaluation_not_started": 6,
+        "other_missing": 0
+      },
+      "sphinx_t70_B4": {
+        "attempts": 20,
+        "identity_valid_true": 17,
+        "identity_valid_false": 0,
+        "evaluation_not_started": 3,
+        "other_missing": 0
+      },
+      "sphinx_t70_B5": {
+        "attempts": 20,
+        "identity_valid_true": 20,
+        "identity_valid_false": 0,
+        "evaluation_not_started": 0,
+        "other_missing": 0
+      }
+    },
+    "total": {
+      "attempts": 175,
+      "identity_valid_true": 156,
+      "identity_valid_false": 0,
+      "evaluation_not_started": 19,
+      "other_missing": 0
+    }
+  },
+  "latency_breakdown": {
+    "django_v33_B4": {
+      "n_sessions": 27,
+      "missing_counts": {
+        "wall_seconds": 0,
+        "llm_wall_seconds": 27,
+        "tool_wall_seconds": 1,
+        "probe_wall_seconds": 0
+      },
+      "mean_wall_s": 220.9,
+      "median_wall_s": 154.8,
+      "p95_wall_s": 538.3,
+      "mean_llm_s": 0.0,
+      "mean_tool_s": 111.3,
+      "mean_probe_s": 5.2,
+      "mean_unattributed_residual_s": 108.6,
+      "overlap_negative_residual_count": 0,
+      "min_residual_s": 16.7,
+      "max_residual_s": 239.7,
+      "components_sum_check_s": 225.1
+    },
+    "django_v33_B5": {
+      "n_sessions": 27,
+      "missing_counts": {
+        "wall_seconds": 0,
+        "llm_wall_seconds": 27,
+        "tool_wall_seconds": 1,
+        "probe_wall_seconds": 0
+      },
+      "mean_wall_s": 336.9,
+      "median_wall_s": 225.3,
+      "p95_wall_s": 928.7,
+      "mean_llm_s": 0.0,
+      "mean_tool_s": 43.1,
+      "mean_probe_s": 101.2,
+      "mean_unattributed_residual_s": 194.1,
+      "overlap_negative_residual_count": 0,
+      "min_residual_s": 15.9,
+      "max_residual_s": 649.9,
+      "components_sum_check_s": 338.5
+    },
+    "django_t68_B3_fixed": {
+      "n_sessions": 27,
+      "missing_counts": {
+        "wall_seconds": 0,
+        "llm_wall_seconds": 0,
+        "tool_wall_seconds": 0,
+        "probe_wall_seconds": 0
+      },
+      "mean_wall_s": 451.6,
+      "median_wall_s": 332.4,
+      "p95_wall_s": 1080.9,
+      "mean_llm_s": 27.7,
+      "mean_tool_s": 88.1,
+      "mean_probe_s": 145.2,
+      "mean_unattributed_residual_s": 190.6,
+      "overlap_negative_residual_count": 0,
+      "min_residual_s": 122.7,
+      "max_residual_s": 434.5,
+      "components_sum_check_s": 451.6
+    },
+    "django_t68_A_no_reuse": {
+      "n_sessions": 27,
+      "missing_counts": {
+        "wall_seconds": 0,
+        "llm_wall_seconds": 0,
+        "tool_wall_seconds": 0,
+        "probe_wall_seconds": 0
+      },
+      "mean_wall_s": 490.7,
+      "median_wall_s": 409.1,
+      "p95_wall_s": 1140.3,
+      "mean_llm_s": 31.4,
+      "mean_tool_s": 85.1,
+      "mean_probe_s": 149.4,
+      "mean_unattributed_residual_s": 224.7,
+      "overlap_negative_residual_count": 0,
+      "min_residual_s": 128.5,
+      "max_residual_s": 517.3,
+      "components_sum_check_s": 490.7
+    },
+    "django_t68_A_no_abort": {
+      "n_sessions": 27,
+      "missing_counts": {
+        "wall_seconds": 0,
+        "llm_wall_seconds": 0,
+        "tool_wall_seconds": 0,
+        "probe_wall_seconds": 0
+      },
+      "mean_wall_s": 437.1,
+      "median_wall_s": 353.4,
+      "p95_wall_s": 1213.1,
+      "mean_llm_s": 34.0,
+      "mean_tool_s": 155.2,
+      "mean_probe_s": 19.7,
+      "mean_unattributed_residual_s": 228.2,
+      "overlap_negative_residual_count": 0,
+      "min_residual_s": 120.5,
+      "max_residual_s": 707.7,
+      "components_sum_check_s": 437.1
+    },
+    "qwen27b_t69_B4": {
+      "n_sessions": 27,
+      "missing_counts": {
+        "wall_seconds": 0,
+        "llm_wall_seconds": 0,
+        "tool_wall_seconds": 0,
+        "probe_wall_seconds": 0
+      },
+      "mean_wall_s": 534.9,
+      "median_wall_s": 417.2,
+      "p95_wall_s": 1200.7,
+      "mean_llm_s": 231.0,
+      "mean_tool_s": 133.7,
+      "mean_probe_s": 4.5,
+      "mean_unattributed_residual_s": 165.7,
+      "overlap_negative_residual_count": 0,
+      "min_residual_s": 56.9,
+      "max_residual_s": 684.1,
+      "components_sum_check_s": 534.9
+    },
+    "qwen27b_t69_B5": {
+      "n_sessions": 27,
+      "missing_counts": {
+        "wall_seconds": 0,
+        "llm_wall_seconds": 0,
+        "tool_wall_seconds": 0,
+        "probe_wall_seconds": 0
+      },
+      "mean_wall_s": 655.2,
+      "median_wall_s": 533.3,
+      "p95_wall_s": 1215.8,
+      "mean_llm_s": 238.3,
+      "mean_tool_s": 103.6,
+      "mean_probe_s": 56.4,
+      "mean_unattributed_residual_s": 256.9,
+      "overlap_negative_residual_count": 0,
+      "min_residual_s": 123.8,
+      "max_residual_s": 665.2,
+      "components_sum_check_s": 655.2
+    },
+    "sphinx_t70_B4": {
+      "n_sessions": 20,
+      "missing_counts": {
+        "wall_seconds": 0,
+        "llm_wall_seconds": 0,
+        "tool_wall_seconds": 0,
+        "probe_wall_seconds": 0
+      },
+      "mean_wall_s": 359.5,
+      "median_wall_s": 278.1,
+      "p95_wall_s": 697.5,
+      "mean_llm_s": 56.1,
+      "mean_tool_s": 241.3,
+      "mean_probe_s": 3.7,
+      "mean_unattributed_residual_s": 58.4,
+      "overlap_negative_residual_count": 0,
+      "min_residual_s": 9.3,
+      "max_residual_s": 172.6,
+      "components_sum_check_s": 359.5
+    },
+    "sphinx_t70_B5": {
+      "n_sessions": 20,
+      "missing_counts": {
+        "wall_seconds": 0,
+        "llm_wall_seconds": 0,
+        "tool_wall_seconds": 0,
+        "probe_wall_seconds": 0
+      },
+      "mean_wall_s": 524.3,
+      "median_wall_s": 479.1,
+      "p95_wall_s": 1125.4,
+      "mean_llm_s": 58.3,
+      "mean_tool_s": 204.1,
+      "mean_probe_s": 63.1,
+      "mean_unattributed_residual_s": 198.9,
+      "overlap_negative_residual_count": 0,
+      "min_residual_s": 68.7,
+      "max_residual_s": 444.2,
+      "components_sum_check_s": 524.3
+    },
+    "sympy_v33_B4": {
+      "n_sessions": 16,
+      "missing_counts": {
+        "wall_seconds": 0,
+        "llm_wall_seconds": 16,
+        "tool_wall_seconds": 0,
+        "probe_wall_seconds": 0
+      },
+      "mean_wall_s": 531.3,
+      "median_wall_s": 396.1,
+      "p95_wall_s": 1228.4,
+      "mean_llm_s": 0.0,
+      "mean_tool_s": 371.0,
+      "mean_probe_s": 3.4,
+      "mean_unattributed_residual_s": 156.8,
+      "overlap_negative_residual_count": 0,
+      "min_residual_s": 56.1,
+      "max_residual_s": 389.1,
+      "components_sum_check_s": 531.3
+    },
+    "sympy_v33_B5": {
+      "n_sessions": 16,
+      "missing_counts": {
+        "wall_seconds": 0,
+        "llm_wall_seconds": 16,
+        "tool_wall_seconds": 0,
+        "probe_wall_seconds": 0
+      },
+      "mean_wall_s": 681.2,
+      "median_wall_s": 666.3,
+      "p95_wall_s": 1323.1,
+      "mean_llm_s": 0.0,
+      "mean_tool_s": 370.2,
+      "mean_probe_s": 12.5,
+      "mean_unattributed_residual_s": 298.4,
+      "overlap_negative_residual_count": 0,
+      "min_residual_s": 63.0,
+      "max_residual_s": 618.1,
+      "components_sum_check_s": 681.2
+    }
+  },
+  "sphinx_latency_delta_b5_minus_b4": {
+    "delta_mean_wall_s": 164.8,
+    "delta_median_wall_s": 201.0,
+    "delta_mean_llm_s": 2.2,
+    "delta_mean_tool_s": -37.2,
+    "delta_mean_probe_s": 59.4,
+    "delta_mean_unattributed_residual_s": 140.5
+  },
+  "fault_detection_scope_note": "Across the 175 new sessions, 156 reached isolated evaluation with identity_valid=true, 0 had identity_valid=false, and 19 had evaluation.status='not_started' (e.g., empty/unapplied patch or aborted before evaluation). Across the 214 historical sealed sessions, 190 had evaluated identity_valid=true, 0 had evaluated identity_valid=false, and 24 had no evaluation verdict. Because no planted-fault negative-control benchmark was executed here, we report observed zero invalid verdicts among evaluated sessions rather than claiming a guarantee of zero silent defects."
+}

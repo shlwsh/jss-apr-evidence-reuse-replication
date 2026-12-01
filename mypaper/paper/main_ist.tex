@@ -1,0 +1,439 @@
+\documentclass[review,12pt,number,sort&compress]{elsarticle}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{tabularx}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{lineno}
+\usepackage{hyperref}
+\Urlmuskip=0mu plus 1mu
+\renewcommand\linenumberfont{\normalfont\scriptsize\rmfamily}
+\emergencystretch=1.5em
+
+\journal{Information and Software Technology}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\input{derived/results_macros.tex}
+\input{derived/ist_route_b_macros.tex}
+
+\begin{document}
+\begin{frontmatter}
+
+\title{Trading Local Verification Time for Lower LLM API Cost in Repository-Level Automated Program Repair}
+
+\author[tyut]{Honglei Shi\corref{cor1}}
+\ead{shihonglei0042@link.tyut.edu.cn}
+\cortext[cor1]{Corresponding author.}
+\affiliation[tyut]{organization={Taiyuan University of Technology},
+  city={Taiyuan},
+  country={China}}
+
+\begin{abstract}
+\noindent\textbf{Context:} Coding agents for repository-level automated program repair (APR) often spend unnecessary LLM API calls on repeated checks and late stopping. Relying on test-runner exit codes alone can also hide skipped or uncollected tests.\\
+\textbf{Objective:} We evaluate an execution controller around \texttt{mini-swe-agent} (v2.4.6) that combines exact-state verification reuse, cost-bounded probe routing, stagnation stopping, and native test-identity recording.\\
+\textbf{Method:} We analyze \IstHistSessions{} historical Docker-isolated sessions (including 54 paired Django sessions and 32 paired SymPy sessions in the current evaluation) and \IstNewSessions{} exploratory sessions covering Sphinx (\texttt{pytest}, $N=20$), three Django configuration variants ($N=27$), and Qwen3.8-27B on Django ($N=27$). Because Django ($N=27$) combined an initial 12-pair batch with 15 subsequent unseen pairs, pooled statistics are post-expansion exploratory observations.\\
+\textbf{Results:} On sealed Django ($N=27$), the full controller (\texttt{B5}) lowered repair-phase LLM calls by \DjCallRedMag{} (\DjBfourCalls{} to \DjBfiveCalls{}, 95\% CI \DjCallDeltaCI{}, sign test $p=\DjCallSignP{}$) and amortized estimated API cost by \DjCostRedMag{} (\DjCostDeltaCI{}). Observed resolution was \DjBfiveRes{} versus \DjBfourRes{} (\DjResDiffPP{}, CI \DjResDiffCI{}), while median wall time rose from \DjBfourMedW{}\,s to \DjBfiveMedW{}\,s (\DjSlowerPairs{}/27 pairs slower). On sealed SymPy ($N=16$), repair calls increased by \SyCallIncMag{} (\SyBfourCalls{} to \SyBfiveCalls{}), yet higher resolution (\SyBfiveRes{} vs.\ \SyBfourRes{}) lowered cost per resolved task by \SyCprRedMag{}. Native hooks recorded zero identity-invalid verdicts across \IstHistEvalValid{}/\IstHistSessions{} evaluated historical sessions and \IstNewEvalValid{}/\IstNewSessions{} evaluated exploratory sessions.\\
+\textbf{Conclusion:} Live execution control trades local wall-clock latency for lower API expenditure on fast-test repositories like Django, while slow-test repositories like SymPy exhibit higher call counts offset by higher resolution.
+\end{abstract}
+
+\begin{keyword}
+Automated program repair \sep Coding agents \sep Evidence reuse \sep Cost--latency trade-off \sep Test-identity verification \sep Empirical software engineering
+\end{keyword}
+\end{frontmatter}
+
+\linenumbers
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Coding agents now resolve multi-file bugs on benchmarks such as SWE-bench Verified \citep{jimenez2024swebench,swebenchverified2024,yang2024sweagent,wang2025openhands}. For engineering teams running these agents in continuous integration (CI), adoption turns on a practical question: when does spending local test-execution time pay off in fewer LLM API calls, and how can teams trust test outcomes across different runners?
+
+Recent studies show that coding agents waste API budget on repeated checks, unproductive edit loops, and extra turns after a patch already passes public checks \citep{hu2026costinefficient,yang2026anytime}. Each additional turn resends a growing transcript, so redundant iterations inflate cost rapidly. Yet shifting verification onto local probes adds container wall time, which hurts teams working under tight CI deadlines. Comparing controllers fairly also requires knowing which tests actually ran, because a zero exit code can mask collection errors or skipped cases across heterogeneous runners such as Django's \texttt{runtests.py} (\texttt{unittest}), SymPy's \texttt{bin/test}, and Sphinx's \texttt{pytest} \citep{liu2021evaluation,wang2026solved}.
+
+We build and evaluate a live \emph{Evidence-Aware Execution Controller} that wraps an unmodified coding agent (\texttt{mini-swe-agent} v2.4.6, default unconstrained shell loop) inside offline Docker sandboxes. The controller adds four auditable components: commit-anchored repository profiles, a content-addressed session evidence store for exact-state reuse, a cost-bounded router with early public checks and stagnation stopping, and native test-identity hooks for \texttt{unittest}, \texttt{bin/test}, and \texttt{pytest}. Unlike offline trajectory replay of stopping rules \citep{yang2026anytime}, live closed-loop execution captures how local probe feedback changes later edits, triggers cache invalidation, and alters end-to-end wall time.
+
+Our central empirical finding is a repository-dependent cost--latency trade-off. On sealed zero-exposure Django tasks ($N=27$, DeepSeek-Flash), the full controller (\texttt{B5}) lowered repair-phase LLM calls by \DjCallRedMag{} (\DjBfourCalls{} to \DjBfiveCalls{}) and amortized estimated API cost by \DjCostRedMag{}, but raised median wall time from \DjBfourMedW{}\,s to \DjBfiveMedW{}\,s (\DjSlowerPairs{}/27 pairs slower). On sealed SymPy tasks ($N=16$), repair calls rose by \SyCallIncMag{} (\SyBfourCalls{} to \SyBfiveCalls{}), while higher observed resolution (\SyBfiveRes{} vs.\ \SyBfourRes{}) lowered cost per resolved task by \SyCprRedMag{}. This paper makes four contributions:
+\begin{enumerate}
+  \item \textbf{Live Execution Controller and Native Test-Identity Hooks:} We formalize a commit-anchored controller with exact-state SHA-256 reuse and native hooks for \texttt{unittest}, \texttt{bin/test}, and \texttt{pytest}. Across \IstHistEvalValid{}/\IstHistSessions{} evaluated historical sessions and \IstNewEvalValid{}/\IstNewSessions{} evaluated exploratory sessions, zero identity-invalid verdicts occurred.
+  \item \textbf{Paired Cost--Latency Evidence Across Repositories:} Using sealed paired runs on Django ($N=27$, reported across its initial 12-pair batch, 15-pair unseen expansion, and pooled total) and SymPy ($N=16$), we document when local verification reduces API spending and when it increases calls.
+  \item \textbf{Phase-Separated Diagnostics Across Variants and Models:} Using \IstNewSessions{} exploratory sessions on Sphinx ($N=20$), three Django v34 variants ($N=27$), and Qwen3.8-27B ($N=27$), we separate fixture-preparation calls from repair-phase calls. We show how mixing phases reverses cross-arm call rankings and document fixture and multi-switch confounders.
+  \item \textbf{Wall-Clock Decomposition and Layered Replication:} Fine-grained timing logs separate LLM wait, tool execution, local probes, and an explicit unattributed residual. We also provide a portable offline package that rebuilds all manuscript macros, figures, and PDF text identically while documenting which raw inputs remain restricted.
+\end{enumerate}
+
+% ============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Repository-Level APR and Coding Agents}
+Automated program repair progressed from search-based patching on Defects4J \citep{legoues2012genprog,just2014defects4j,legoues2019automated,monperrus2018automatic} to repository-scale issue resolution on SWE-bench and its verified, multilingual, and long-horizon extensions \citep{jimenez2024swebench,swebenchverified2024,zhang2025swelive,zan2025multiswe,deng2026swepro}. Harnesses such as SWE-agent \citep{yang2024sweagent}, \texttt{mini-swe-agent}, and OpenHands \citep{wang2025openhands} expose shell tools directly, while RepairAgent \citep{bouzenia2025repairagent}, SWE-Search \citep{antoniades2025swesearch}, AutoCodeRover \citep{zhang2024autocoderover}, and Agentless \citep{xia2025agentless} constrain search with state machines, tree search, or staged localization. Our controller is orthogonal to agent design: it governs local verification and stopping outside an unmodified native agent loop.
+
+\paragraph{Cost Efficiency and Anytime Control}
+Prior work shows that redundant tests and long unproductive loops dominate agent repair cost \citep{hu2026costinefficient}. \citet{lin2026execution} varied execution feedback frequency and observed task-dependent trade-offs, while benchmark harnesses evaluate full agents along cost--accuracy frontiers \citep{kapoor2026hal,srinivasan2026budget}. Most closely related, \citet{yang2026anytime} studied stopping policies via offline trajectory replay. Offline replay cannot measure how mid-trajectory probe feedback redirects later model edits or adds container wall time; live closed-loop evaluation measures both effects directly.
+
+\paragraph{Test Selection, Skills, and Evaluation Validity}
+Regression test selection tools such as Ekstazi skip unaffected tests using file-dependency analysis \citep{gligoric2015ekstazi}. Our reuse rule enforces a stricter cryptographic contract requiring identical commit, working-tree, environment, command, and scope hashes. Skill benchmarks such as SWE-Skills-Bench \citep{han2026skills} evaluate natural-language guidance, whereas our repository profiles declare executable checks verified against historical ancestry. Finally, patch overfitting and evaluation bias are well-known APR risks \citep{smith2015overfitting,liu2021evaluation,godio2026itert,yu2025utboost,wang2026solved}. Our native hooks capture structured test inventories directly from the runner rather than parsing stdout logs (Table~\ref{tab:related-comparison}).
+
+\begin{table}[t]
+\centering
+\caption{Positioning relative to closely related work on cost-aware agentic repair and evaluation rigor.}
+\label{tab:related-comparison}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xccccc}
+\toprule
+Study / System & Live Ctrl. & Reuse & Variants & Models & Identity Hook \\
+\midrule
+SWE-agent / OpenHands \citep{yang2024sweagent,wang2025openhands} & No & No & N/A & Multi & Log parse \\
+\citet{yang2026anytime} (Anytime stopping) & Offline & No & Partial & Multi & Log parse \\
+\citet{hu2026costinefficient} (Cost analysis) & Observ. & No & No & Multi & Log parse \\
+SWE-Skills-Bench \citep{han2026skills} & Prompts & No & No & Multi & Log parse \\
+\textbf{This work} & \textbf{Yes} & \textbf{SHA-256} & \textbf{5 (2 sealed, 3 expl.)} & \textbf{2 (1 sealed, 1 expl.)} & \textbf{3 runners} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Methodology}
+\label{sec:method}
+
+Figure~\ref{fig:arch} shows the controller architecture. For each task anchored at base commit $c_0$, the controller wraps \texttt{mini-swe-agent} (v2.4.6) inside an offline Docker container (\texttt{--network=none}) and mediates between LLM turns, local probes, and isolated final evaluation.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ist/fig_ist_1_architecture.pdf}
+  \caption{Controller architecture integrating commit-anchored profiles, exact-state reuse, cost-bounded routing, supervision, phase-separated logging, and native test-identity hooks.}
+  \label{fig:arch}
+\end{figure}
+
+\subsection{Commit-Anchored Profiles and Semantic Role Mapping}
+Each Repository Profile fixes a historical anchor commit $c_{\mathrm{prof}} \preceq c_0$ (checked via \texttt{git merge-base --is-ancestor} to prevent temporal leakage), declares the test runner (\texttt{django\_runtests}, \texttt{sympy\_custom\_runner}, or \texttt{pytest}), and defines four typed probes: patch applicability (\texttt{patch\_applies}), syntax compilation (\texttt{syntax\_ok}), targeted tests (\texttt{test\_result}), and broader regression checks (\texttt{regression\_free}). Calibration statistics estimated on 18 unexposed Django training tasks are indexed by both probe ID and canonical semantic role (\texttt{expects}). When transferred to SymPy or Sphinx (\texttt{SY-P02}, \texttt{SP-P02}), the router falls back deterministically to the semantic role without recalibration.
+
+\subsection{Content-Addressed Working-Tree Fingerprint and Exact-State Reuse}
+To avoid polluting the repository index needed for later evaluation, the runner computes the working-tree state hash $h_{\mathrm{patch}}$ using an isolated temporary Git index (\texttt{GIT\_INDEX\_FILE}):
+\begin{multline*}
+  h_{\mathrm{patch}} = \mathrm{SHA256}\big(\texttt{git diff --cached --binary}\big) \\
+  \text{after } \texttt{git read-tree HEAD} \text{ and } \texttt{git add -A .}
+\end{multline*}
+Unlike a plain \texttt{git diff --binary HEAD}, staging into a temporary index captures untracked, non-ignored new files created by the agent (verified locally: adding a new helper file changes $h_{\mathrm{patch}}$ while leaving plain \texttt{git diff --binary HEAD} unchanged). Let $h_{\mathrm{env}}$ denote the container environment digest. Every probe outcome is keyed by $k = (c_0, h_{\mathrm{patch}}, h_{\mathrm{env}}, \mathrm{argv}, \mathrm{scope})$. A prior \texttt{PASS} record is reused only when all five key elements match, the probe leaves $(h_{\mathrm{patch}}, h_{\mathrm{env}})$ unchanged, and the stored output passes SHA-256 readback verification. Any tracked edit or new non-ignored file changes $h_{\mathrm{patch}}$ and invalidates stale evidence.
+
+\subsection{Cost-Bounded Routing, Pre-Model Public Checks, and Supervision}
+Before each repair-phase model turn, the controller estimates the marginal LLM turn cost $c_{\mathrm{LLM}}$ from recent token usage and catalog rates. Task-cluster calibration on 18 Django training tasks ($s_a/n_a = 18/18$ clusters for \texttt{DJ-P02}, 195 decisions) yields a one-sided 90\% Wilson lower bound ($z=1.2816$) of $p^L_{\mathrm{syntax}} = 0.916$:
+\[
+  p^L_a = \frac{\hat{p}_a + \frac{z^2}{2n_a} - z\sqrt{\frac{\hat{p}_a(1-\hat{p}_a)}{n_a} + \frac{z^2}{4n_a^2}}}{1 + \frac{z^2}{n_a}},
+  \qquad \hat{p}_a = \frac{s_a}{n_a}.
+\]
+Table~\ref{tab:probe-map} separates architectural capability from frozen runtime behavior. In our frozen profiles, only static syntax checks (\texttt{P02}) have an estimated cost and enter optional pre-model cost routing ($c(a) < p^L_a c_{\mathrm{LLM}}$). Dynamic test and regression probes (\texttt{P03}/\texttt{P04}) carry \texttt{estimated\_cost\_usd=null}, bypass optional cost routing, and run only as required public obligations.
+
+\begin{table}[t]
+\centering
+\caption{Repository profile probes: architectural roles versus active frozen-profile behavior.}
+\label{tab:probe-map}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{ll>{\raggedright\arraybackslash}Xccc}
+\toprule
+Semantic Role & Probe IDs (DJ / SY / SP) & Command Pattern & Kind & Optional Pre-Model Route & Public Obligation \\
+\midrule
+\texttt{patch\_applies} & \texttt{DJ/SY/SP-P01} & \texttt{git diff --check HEAD} & Static & Calibrated & Yes \\
+\texttt{syntax\_ok} & \texttt{DJ/SY/SP-P02} & \texttt{python -m compileall -q \{files\}} & Static & Active ($p^L=0.916$) & Yes \\
+\texttt{test\_result} & \texttt{DJ/SY/SP-P03} & \texttt{runtests.py} / \texttt{bin/test} / \texttt{pytest} & Dynamic & Skipped (\texttt{null} cost) & Yes \\
+\texttt{regression\_free} & \texttt{DJ/SY/SP-P04} & Expanded module / suite command & Dynamic & Skipped (\texttt{null} cost) & Yes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Algorithm~\ref{alg:controller} matches the sealed v33 implementation (\texttt{native\_execution.py}, commit \texttt{fde410aa}). Pre-model public verification (\texttt{RUN\_REQUIRED\_PUBLIC\_CHECK}) and route-triggered early submission execute strictly inside the \texttt{cost\_router} branch. When \texttt{cost\_router} is disabled (as in \texttt{B4}), pre-model public verification and early submission are unreachable regardless of the \texttt{early\_submit} configuration flag. When \texttt{stagnation\_control} is active, a sliding window ($W=5$, $K=2$) detects repeated non-progress fingerprints and triggers a forced public check, a single plan revision, or a budget-preserving stop. Symmetrically across all arms, if a session reaches a step or wall-time limit with an empty submission but leaves a syntactically valid production diff, the runner salvages that diff for isolated evaluation.
+
+\begin{algorithm}[t]
+\caption{Pre-Model Control Step (Sealed Implementation)}
+\label{alg:controller}
+\footnotesize
+\begin{algorithmic}[1]
+\Require Container state $(c_0, h_{\mathrm{patch}}, h_{\mathrm{env}})$, budget $B$, evidence store $\mathcal{E}$, probes $\mathcal{A}$
+\If{$B \le 0$} \Return \textsc{Block}(\texttt{budget\_exhausted}) \EndIf
+\If{\texttt{stagnation\_control}=\texttt{on} \textbf{and} no-progress hits $\ge K$}
+  \State Trigger forced public check (\texttt{force\_public}), one plan revision, or budget stop
+\EndIf
+\If{\texttt{cost\_router} enabled}
+  \If{(\texttt{early\_submit} \textbf{and} qualified public repro unchecked on $h_{\mathrm{patch}}$) \textbf{or} \texttt{force\_public}}
+    \State Emit \texttt{RUN\_REQUIRED\_PUBLIC\_CHECK}; run obligations (reusing $\mathcal{E}$ if \texttt{evidence\_reuse} is on)
+    \If{all obligations \texttt{PASS} \textbf{and} \texttt{early\_submit}} \Return \textsc{PromptEarlySubmit}() \EndIf
+  \EndIf
+  \State Select $a^* = \arg\min_{a \in \mathcal{A}:\, p^L_a > 0,\, c(a) < p^L_a c_{\mathrm{LLM}}} c(a)/p^L_a$
+  \If{$a^*$ exists}
+    \If{\texttt{evidence\_reuse} \textbf{and} $\mathcal{E}.\text{reusable}(k_{a^*}) \neq \bot$}
+      \State Emit \texttt{REUSE\_EVIDENCE} without spawning subprocess
+    \Else
+      \State Execute $a^*$, verify $(h_{\mathrm{patch}}, h_{\mathrm{env}})$ invariance, and record to $\mathcal{E}$
+    \EndIf
+  \EndIf
+\EndIf
+\State Invoke underlying LLM turn and record wall-clock latency $t_{\mathrm{LLM}}$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Native Test-Identity Recording Across Three Runners}
+During isolated post-hoc evaluation, the harness injects a SHA-256-verified Python module (\texttt{sitecustomize.py}, plus \texttt{b5\_\allowbreak pytest\_\allowbreak plugin.py} for \texttt{pytest}). Native lifecycle hooks record full test inventories and per-test outcomes for Django (\texttt{unittest} \texttt{TextTestRunner}/\texttt{TestResult}), SymPy (\texttt{PyTestReporter} via \texttt{sys.meta\_path}), and Sphinx (native \texttt{pytest} hooks). A verdict is marked \texttt{identity\_\allowbreak invalid} if the inventory is empty, any expected test is missing, duplicated, or skipped, or the process exit code contradicts structured outcomes.
+
+% ============================================================================
+\section{Empirical Study Design}
+\label{sec:setup}
+
+\subsection{Research Questions}
+\begin{description}
+  \item[RQ1 (Cost--Latency Trade-Off Across Repositories):] How does \texttt{B5} compare with \texttt{B4} on repair-phase LLM calls, estimated API cost, observed resolution, and wall-clock time on sealed Django ($N=27$) and SymPy ($N=16$), and on an exploratory Sphinx ($N=20$) cohort?
+  \item[RQ2 (Phase-Separated Django Variants):] Once fixture preparation and repair phases are separated, how do calls, output tokens, cost per resolved task, and wall time compare across sealed \texttt{B4}/\texttt{B5} and three exploratory v34 variants?
+  \item[RQ3 (Exploratory Cross-Model Behavior):] On Django ($N=27$) under Qwen3.8-27B (exploratory, unshared fixtures), how do repair-phase and end-to-end calls, cost, and resolution compare between \texttt{B5} and \texttt{B4}?
+  \item[RQ4 (Latency Components and Identity Coverage):] What share of wall-clock latency comes from LLM wait, tool execution, local probes, and unattributed residual time, and what are the exact evaluation denominators for test-identity verification?
+\end{description}
+
+\subsection{Sample Flow, Evidence Tiers, and Pairing Audits}
+All tasks come from SWE-bench Verified \citep{swebenchverified2024} and run offline at temperature $0.0$ (thinking mode disabled). Table~\ref{tab:study-matrix} separates the \IstHistSessions{} historical sealed sessions from the \IstNewSessions{} newly executed exploratory sessions:
+\begin{itemize}
+  \item \textbf{Historical Sealed Sessions (\IstHistSessions{} across 9 immutable RUN bundles):} Current main comparisons comprise 54 Django v33 sessions ($N=27$, \texttt{paper\_primary}) and 32 SymPy v33 sessions ($N=16$, \texttt{paper\_primary}). The remaining 128 historical sessions belong to earlier Phase~I baselines: 64 Django \texttt{B4}/\texttt{B5} sessions (\texttt{paper\_primary}), 32 SymPy \texttt{B4}/\texttt{B5} sessions (\texttt{paper\_primary}), and 32 Django \texttt{B3\_fixed} sessions whose RUN purpose is \texttt{paper\_supporting} and whose five registered arm metrics carry \texttt{context\_only} status.
+  \item \textbf{Django and SymPy Sample Flows:} Django $N=27$ is zero-exposure relative to calibration, but it ran in two stages: an initial 12-pair batch inspected before deciding to expand, followed by 15 unseen expansion pairs. Sealing guarantees auditability but does not turn a post-peek expansion into a pre-specified confirmatory trial, so we report batch-1, batch-2, and pooled $N=27$ results explicitly as post-expansion exploratory observations. Both arms shared pre-arm fixtures: \DjQualSamePairs{}/27 pairs had byte-identical qualified scripts, and \DjQualNeitherPairs{}/27 had no qualified script on either arm. SymPy $N=16$ re-tested the Phase~I SymPy pool after fixing cross-repo probe mapping.
+  \item \textbf{Exploratory Cohorts (\IstNewSessions{} unsealed sessions):} All 175 new sessions (81 Django v34 variants, 54 Qwen3.8-27B, 40 Sphinx) are hash-verified on disk with contracts in the session authorization allowlist, but their \texttt{result.json} files carry \texttt{tier=exploratory} and \texttt{paper\_evidence=false} and lack sealed RUN manifests and registry \texttt{result\_id} entries. Under our publication policy, we report them strictly as exploratory context. For Sphinx, 44 candidates were screened: 12 failed baseline qualification and 32 passed. The first 4 qualified tasks were reserved for \texttt{pytest} adapter piloting (3 executed and logged in the pilot summary: \texttt{sphinx-10323}, \texttt{10449}, \texttt{10466}; the fourth, \texttt{sphinx-10614}, was reserved with no logged pilot record). The next 20 qualified tasks formed the exploratory evaluation cohort (12 pairs both-qualified with identical SHA-256; 8 pairs neither-qualified), and the remaining 8 qualified tasks were left unused.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Experimental matrix separating \IstHistSessions{} sealed historical sessions (54 Django + 32 SymPy current comparisons; 128 Phase~I background) from \IstNewSessions{} unsealed exploratory sessions.}
+\label{tab:study-matrix}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllcc}
+\toprule
+Cohort & Repository (Runner) & Model & Governance / Role & Tasks ($N$) & Sessions \\
+\midrule
+Django Current & Django (\texttt{unittest}) & DeepSeek-Flash & Sealed \texttt{paper\_primary} (12+15) & 27 & 54 \\
+SymPy Current & SymPy (\texttt{bin/test}) & DeepSeek-Flash & Sealed \texttt{paper\_primary} (re-test) & 16 & 32 \\
+Phase~I Background & Django + SymPy & DeepSeek-Flash & Sealed (96 prim., 32 supp./\texttt{context\_only}) & 48 & 128 \\
+\midrule
+Sphinx Held-out & Sphinx (\texttt{pytest}) & DeepSeek-Flash & Exploratory (unsealed; 20 of 32 qual.) & 20 & 40 \\
+Django v34 Variants & Django (\texttt{unittest}) & DeepSeek-Flash & Exploratory (unsealed; same 27 tasks) & 27 & 81 \\
+Qwen Cross-Model & Django (\texttt{unittest}) & Qwen3.8-27B & Exploratory (unsealed; same 27 tasks) & 27 & 54 \\
+\midrule
+\textbf{Total} & \textbf{3 Python Repos} & \textbf{2 Families} & \textbf{214 Sealed + 175 Exploratory} & --- & \textbf{\IstTotalSessions{}} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Reachability Matrix, Phase Accounting, and Statistical Protocol}
+Table~\ref{tab:ablation-design} lists configuration flags, runtime reachability, and observed \texttt{RUN\_\allowbreak REQUIRED\_\allowbreak PUBLIC\_\allowbreak CHECK} triggers across the five Django configurations. Because \texttt{B4} disables \texttt{cost\_router}, its \texttt{early\_submit=true} flag is unreachable (0 triggers), whereas \texttt{B5} triggered \DjBfivePubChecks{} pre-model public verification decisions across \DjBfivePubTasks{} tasks. Because session logs do not record a separate counter for completed early submissions, we report verification triggers only. In the exploratory v34 cohorts, two confounders block isolated causal attribution: (1) \texttt{A\_no\_abort} and \texttt{B3\_fixed} each changed two switches simultaneously and ran one week after v33 with unshared in-session fixtures (3 distinct SHAs, including missing, on 24/27 tasks); (2) Qwen3.8-27B also generated unshared in-session fixtures, yielding 0 same-SHA pairs (12 both-qualified with different SHAs, 7 one-side-qualified, 8 neither-qualified).
+
+To prevent phase-mixing bias, we separate repair-phase usage from fixture preparation and report both \emph{model requests} and \emph{usage-logged responses}. In Django shared preparation, 197 model requests yielded 196 usage rows and 1 model error (\texttt{django-15863}, 0 responses); standalone end-to-end totals are therefore \DjBfourEtwoEReqs{} to \DjBfiveEtwoEReqs{} requests (\DjBfourEtwoECalls{} to \DjBfiveEtwoECalls{} usage rows). For paired metrics, we compute 5,000-resample paired bootstrap 95\% CIs (seed 20261123) for aggregate relative ratios, two-sided exact sign tests for per-task direction, and exact McNemar tests for resolution \citep{efron1994bootstrap}. Tables show signed changes $\Delta = (B5-B4)/B4$; prose states decreases as positive magnitudes. We retain all attempted tasks (intent-to-treat), report both-evaluated sensitivity counts, and make no formal non-inferiority claims because no equivalence margin was pre-registered.
+
+\begin{table}[t]
+\centering
+\caption{Configuration switches, runtime reachability, and observed \texttt{RUN\_REQUIRED\_PUBLIC\_CHECK} triggers on Django ($N=27$).}
+\label{tab:ablation-design}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Arm (Tier/Ver.) & Fixture Prep & Cost Router & Policy & Reuse & \texttt{early\_submit} / Stag. & Path Reachable & Public-Check Triggers \\
+\midrule
+\texttt{B4} (Prim.\ v33) & Shared (21 qual., 6 none) & Off & N/A & N/A & On / Off & \textbf{No} & 0 (0 tasks) \\
+\texttt{B5} (Prim.\ v33) & Shared (21 qual., 6 none) & On & Dynamic & On & On / On & \textbf{Yes} & \DjBfivePubChecks{} (\DjBfivePubTasks{} tasks) \\
+\midrule
+\texttt{A\_no\_abort} (Expl.\ v34) & In-session (unshared) & On & Dynamic & On & \textbf{Off / Off} & \textbf{No} & 0 (0 tasks) \\
+\texttt{A\_no\_reuse} (Expl.\ v34) & In-session (unshared) & On & Dynamic & \textbf{Off} & On / On & \textbf{Yes} & \DjNoReusePubChecks{} (22 tasks) \\
+\texttt{B3\_fixed} (Expl.\ v34) & In-session (unshared) & On & \textbf{Fixed} & On & On / \textbf{Off} & \textbf{Yes} & \DjBthreePubChecks{} (22 tasks) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ1: Cost--Latency Trade-Off Across Repositories}
+Table~\ref{tab:rq1-repos} and Figure~\ref{fig:cross-repo} report paired outcomes across the three repositories using DeepSeek-Flash. The results reveal sharp cross-repository differences rather than uniform call savings:
+\begin{itemize}
+  \item \textbf{Django ($N=27$, \texttt{unittest}, Sealed Primary):} Across all 27 pairs, \texttt{B5} reduced repair-phase LLM calls by \textbf{\DjCallRedMag{}} (\DjBfourCalls{} to \DjBfiveCalls{}, 95\% CI \DjCallDeltaCI{}, 17 wins / 5 losses / 5 ties, sign test $p=\DjCallSignP{}$) and lowered amortized estimated API cost by \textbf{\DjCostRedMag{}} (\DjBfourCost{} to \DjBfiveCost{}, CI \DjCostDeltaCI{}, $p=\DjCostSignP{}$). Cost per resolved task fell by \DjCprRedMag{} (\DjBfourCpr{} to \DjBfiveCpr{}). Standalone end-to-end totals including the \DjSharedPrepReqs{} shared preparation requests (\DjSharedPrepCalls{} usage rows) fell from \DjBfourEtwoEReqs{} to \DjBfiveEtwoEReqs{} requests (\DjBfourEtwoECalls{} to \DjBfiveEtwoECalls{} usage rows). Breaking down the two stages shows consistent call reductions: Batch~1 ($N=12$) fell from \DjBatchOneBfourCalls{} to \DjBatchOneBfiveCalls{} (\DjBatchOneCallRedMag{}, sign $p=\DjBatchOneSignP{}$; resolved \DjBatchOneResBfour{} to \DjBatchOneResBfive{}), and the unseen Batch~2 expansion ($N=15$) fell from \DjBatchTwoBfourCalls{} to \DjBatchTwoBfiveCalls{} (\DjBatchTwoCallRedMag{}, aggregate bootstrap CI \DjBatchTwoCallCI{}, per-task direction sign test $p=\DjBatchTwoSignP{}$; resolved \DjBatchTwoResBfour{} to \DjBatchTwoResBfive{}). Pooled resolution was \DjBfiveRes{} versus \DjBfourRes{} (\DjResDiffPP{}, CI \DjResDiffCI{}, McNemar $p=\DjMcNemarP{}$; among \DjBothEvalN{} pairs evaluated on both arms, both resolved \DjBothEvalBfour{}/\DjBothEvalN{}). This API reduction came with longer turnaround: median wall time increased from \DjBfourMedW{}\,s to \DjBfiveMedW{}\,s (\DjSlowerPairs{}/27 pairs slower).
+  \item \textbf{SymPy ($N=16$, \texttt{bin/test}, Sealed Re-test):} With semantic-role probe fallback, \texttt{B5} \emph{increased} repair-phase requests by \textbf{\SyCallIncMag{}} (\SyBfourCalls{} to \SyBfiveCalls{} in sealed RUN manifests; 435 to 467 usage rows excluding one error request per arm) and raised median wall time (\SyBfourMedW{}\,s to \SyBfiveMedW{}\,s). Observed resolution rose from \SyBfourRes{} to \SyBfiveRes{} (\SyResDiffPP{}, CI \SyResDiffCI{}, zero regressions), which lowered amortized cost per resolved task by \SyCprRedMag{} (\SyBfourCpr{} to \SyBfiveCpr{}).
+  \item \textbf{Sphinx ($N=20$, \texttt{pytest}, Exploratory Held-out):} Observed resolution matched at \SpBfiveRes{} versus \SpBfourRes{} (McNemar $p=\SpMcNemarP{}$, zero regressions). Repair-phase calls decreased by \SpCallRedMag{} (\SpBfourCalls{} to \SpBfiveCalls{}, CI \SpCallDeltaCI{}, spanning zero; shared prep = \SpSharedPrepCalls{} calls), amortized cost decreased by 3.82\% (\SpBfourCost{} to \SpBfiveCost{}), and median wall time rose from \SpBfourMedW{}\,s to \SpBfiveMedW{}\,s.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{RQ1: Paired outcomes across three repositories (DeepSeek-Flash), including Django Batch~1 ($N=12$) and unseen Batch~2 ($N=15$). Signed $\Delta=(B5-B4)/B4$; amortized cost matches sealed RUN ledgers.}
+\label{tab:rq1-repos}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllcccccc}
+\toprule
+Cohort ($N$, Tier) & Arm & Resolved ($p$) & Repair Calls & Call $\Delta$ (95\% CI / Sign $p$) & Amort.\ Cost & Cost / Res.\ ($\Delta$) & Med.\ Wall (s) \\
+\midrule
+Django Batch~1 ($N=12$) & \texttt{B4} / \texttt{B5} & \DjBatchOneResBfour{}/12 $\rightarrow$ \DjBatchOneResBfive{}/12 & \DjBatchOneBfourCalls{} $\rightarrow$ \DjBatchOneBfiveCalls{} & \DjBatchOneCallDelta{} ($p=\DjBatchOneSignP{}$) & --- & --- & 159.4 $\rightarrow$ 234.6 \\
+Django Batch~2 ($N=15$) & \texttt{B4} / \texttt{B5} & \DjBatchTwoResBfour{}/15 $\rightarrow$ \DjBatchTwoResBfive{}/15 & \DjBatchTwoBfourCalls{} $\rightarrow$ \DjBatchTwoBfiveCalls{} & \DjBatchTwoCallDelta{} \DjBatchTwoCallCI{} ($p=\DjBatchTwoSignP{}$) & --- & --- & 128.5 $\rightarrow$ 222.6 \\
+Django Pooled ($N=27$) & \texttt{B4} & \DjBfourRes{} & \DjBfourCalls{} & --- & \DjBfourCost{} & \DjBfourCpr{} & \DjBfourMedW{} \\
+\emph{Sealed Primary (post-exp.)} & \texttt{B5} & \DjBfiveRes{} ($p=\DjMcNemarP{}$) & \textbf{\DjBfiveCalls{}} & \textbf{\DjCallDelta{}} \DjCallDeltaCI{} ($p=\DjCallSignP{}$) & \textbf{\DjBfiveCost{}} & \textbf{\DjBfiveCpr{}} (\DjCprDelta{}) & \DjBfiveMedW{} \\
+\midrule
+SymPy ($N=16$) & \texttt{B4} & \SyBfourRes{} & \SyBfourCalls{} & --- & \SyBfourCost{} & \SyBfourCpr{} & \SyBfourMedW{} \\
+\emph{Sealed Primary (re-test)} & \texttt{B5} & \SyBfiveRes{} ($p=\SyMcNemarP{}$) & \SyBfiveCalls{} & \textbf{\SyCallDelta{}} (higher) & \SyBfiveCost{} & \SyBfiveCpr{} (\SyCprDelta{}) & \SyBfiveMedW{} \\
+\midrule
+Sphinx ($N=20$) & \texttt{B4} & \SpBfourRes{} & \SpBfourCalls{} & --- & \SpBfourCost{} & \SpBfourCpr{} & \SpBfourMedW{} \\
+\emph{Exploratory (unsealed)} & \texttt{B5} & \SpBfiveRes{} ($p=\SpMcNemarP{}$) & \SpBfiveCalls{} & \SpCallDelta{} \SpCallDeltaCI{} & \SpBfiveCost{} & \SpBfiveCpr{} & \SpBfiveMedW{} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ist/fig_ist_2_cross_repo.pdf}
+  \caption{RQ1: Observed resolution rate and mean repair-phase LLM calls per task (signed $\Delta$ vs.\ \texttt{B4}) across sealed Django and SymPy and exploratory Sphinx.}
+  \label{fig:cross-repo}
+\end{figure}
+
+\subsection{RQ2: Phase-Separated Django Variants}
+Table~\ref{tab:rq2-ablation} and Figure~\ref{fig:ablation} compare sealed v33 \texttt{B4}/\texttt{B5} against the three exploratory v34 variants after separating fixture preparation from repair turns. Separating phases reverses the naive session-total ranking:
+\begin{itemize}
+  \item \textbf{Repair-Only vs.\ End-to-End Counts:} Sealed \texttt{B4} and \texttt{B5} shared \DjSharedPrepReqs{} physical preparation requests (\DjSharedPrepCalls{} usage rows) prior to branching, leaving \DjBfourCalls{} and \DjBfiveCalls{} repair calls (standalone end-to-end: \DjBfourEtwoEReqs{} and \DjBfiveEtwoEReqs{} requests; \DjBfourEtwoECalls{} and \DjBfiveEtwoECalls{} usage rows). The three v34 arms generated fixtures inside each session (\DjNoAbortPrepCalls{}, \DjNoReusePrepCalls{}, and \DjBthreePrepCalls{} prep calls). On uniform repair-phase calls, \texttt{B3\_fixed} (\DjBthreeRepCalls{}) and \texttt{A\_no\_reuse} (\DjNoReuseRepCalls{}) used fewer repair calls than v33 \texttt{B5} (\DjBfiveCalls{}), while \texttt{A\_no\_abort} used \DjNoAbortRepCalls{} calls (16.7\% above v33 \texttt{B5}, not 71.7\% as under mixed-phase counting).
+  \item \textbf{Cost Ranking and Confounders:} Session cost per resolved task was lowest for exploratory \texttt{B3\_fixed} (\DjBthreeCpr{}, \DjBthreeRes{} resolved) rather than v33 \texttt{B5} (\DjBfiveCpr{}), reflecting higher resolution and higher prompt-cache hit rates one week later. Because the v34 variants changed multiple switches together (Table~\ref{tab:ablation-design}), used unshared fixtures, and ran in a different calendar week, these figures are exploratory configuration diagnostics rather than isolated causal attributions.
+  \item \textbf{Within-Week v34 Pattern:} Among the contemporaneous v34 runs, disabling reuse (\texttt{A\_no\_reuse}) produced the longest median wall time (\DjNoReuseMedW{}\,s) and highest mean probe time (\DjNoReusePrb{}\,s), while disabling both early submission and stagnation control (\texttt{A\_no\_abort}) produced the highest repair calls (\DjNoAbortRepCalls{}), repair output tokens (\DjNoAbortRepOutK{}), and P95 wall time (\DjNoAbortPnfW{}\,s).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{RQ2: Phase-separated Django ($N=27$) configuration comparison. v33 arms are sealed primary; v34 arms are unsealed exploratory (cross-week, multi-switch, unshared fixtures).}
+\label{tab:rq2-ablation}
+\scriptsize
+\setlength{\tabcolsep}{1.9pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+Arm (Tier/Ver.) & Resolved & Repair Calls & Prep Reqs (Usage) & E2E Reqs (Usage) & Rep.\ Out Tok. & Rep.\ Cost/Res. & Sess.\ Cost/Res. & Med./P95 Wall (s) \\
+\midrule
+\texttt{B4} (Prim.\ v33) & \DjBfourRes{} & \DjBfourCalls{} & \DjSharedPrepReqs{} (\DjSharedPrepCalls{})$^\dagger$ & \DjBfourEtwoEReqs{} (\DjBfourEtwoECalls{}) & \DjBfourOutK{} & \DjBfourRepCpr{} & \DjBfourCpr{} & \DjBfourMedW{} / \DjBfourPnfW{} \\
+\texttt{B5} (Prim.\ v33) & \DjBfiveRes{} & \DjBfiveCalls{} & \DjSharedPrepReqs{} (\DjSharedPrepCalls{})$^\dagger$ & \DjBfiveEtwoEReqs{} (\DjBfiveEtwoECalls{}) & \DjBfiveOutK{} & \DjBfiveRepCpr{} & \DjBfiveCpr{} & \DjBfiveMedW{} / \DjBfivePnfW{} \\
+\midrule
+\texttt{A\_no\_abort} (Expl.) & \DjNoAbortRes{} & \DjNoAbortRepCalls{} & \DjNoAbortPrepCalls{} (\DjNoAbortPrepCalls{}) & \DjNoAbortCalls{} (\DjNoAbortCalls{}) & \DjNoAbortRepOutK{} & \DjNoAbortRepCost{}/23 & \DjNoAbortCpr{} & \DjNoAbortMedW{} / \DjNoAbortPnfW{} \\
+\texttt{A\_no\_reuse} (Expl.) & \DjNoReuseRes{} & \DjNoReuseRepCalls{} & \DjNoReusePrepCalls{} (\DjNoReusePrepCalls{}) & \DjNoReuseCalls{} (\DjNoReuseCalls{}) & \DjNoReuseRepOutK{} & \DjNoReuseRepCost{}/23 & \DjNoReuseCpr{} & \DjNoReuseMedW{} / \DjNoReusePnfW{} \\
+\texttt{B3\_fixed} (Expl.) & \DjBthreeRes{} & \DjBthreeRepCalls{} & \DjBthreePrepCalls{} (\DjBthreePrepCalls{}) & \DjBthreeCalls{} (\DjBthreeCalls{}) & \DjBthreeRepOutK{} & \DjBthreeRepCost{}/25 & \DjBthreeCpr{} & \DjBthreeMedW{} / \DjBthreePnfW{} \\
+\bottomrule
+\multicolumn{9}{l}{\tiny $^\dagger$Shared 1$\times$ physical preparation (197 requests, 196 usage rows, 1 model error on \texttt{django-15863}); Sess.\ Cost/Res.\ amortizes 50\% to each v33 arm.}
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ist/fig_ist_3_ablation.pdf}
+  \caption{RQ2: Phase-separated calls (repair vs.\ fixture preparation) and cost per resolved task across v33 primary arms and v34 exploratory variants on Django ($N=27$).}
+  \label{fig:ablation}
+\end{figure}
+
+\subsection{RQ3: Exploratory Cross-Model Behavior (Qwen3.8-27B)}
+Table~\ref{tab:rq3-model} and Figure~\ref{fig:cross-model} compare exploratory Qwen3.8-27B runs on Django ($N=27$) alongside sealed DeepSeek-Flash. Because Qwen generated reproduction scripts independently per arm (12 pairs both-qualified with different SHAs, 7 one-side-qualified, 8 neither-qualified), this is a pipeline-level configuration comparison rather than an identical-fixture test:
+\begin{itemize}
+  \item \textbf{Repair-Only and End-to-End Calls:} Under Qwen3.8-27B, \texttt{B5} lowered repair-phase calls by \textbf{\QwRepCallRedMag{}} (\QwBfourRepCalls{} to \QwBfiveRepCalls{}, CI \QwRepCallDeltaCI{}, 19/24 non-tied pairs lower, sign test $p=\QwRepCallSignP{}$) and end-to-end calls including preparation by \textbf{\QwEtwoECallRedMag{}} (\QwBfourCalls{} to \QwBfiveCalls{}, CI \QwEtwoECallDeltaCI{}, $p=\QwEtwoECallSignP{}$). Across the 12 pairs where both arms generated qualified scripts, repair calls fell by 40.8\% (CI \QwSubRepCallCI{}).
+  \item \textbf{Cost and Resolution Uncertainty:} Shadow-priced repair-phase cost changed by \QwRepCostDelta{} (CI \QwRepCostDeltaCI{}) and end-to-end cost by \QwEtwoECostDelta{} (CI \QwEtwoECostDeltaCI{}), with both intervals crossing zero. Observed resolution was \QwBfiveRes{} versus \QwBfourRes{} (\QwResDiffPP{}, CI \QwResDiffCI{}, McNemar $p=\QwMcNemarP{}$), yielding a 26.87\% lower end-to-end cost per resolved task (\QwBfourCpr{} to \QwBfiveCpr{}).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{RQ3: Sealed DeepSeek-Flash versus exploratory Qwen3.8-27B on Django ($N=27$). Cost columns explicitly distinguish DeepSeek amortized cost from Qwen repair-only shadow cost.}
+\label{tab:rq3-model}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+Model (Tier) & Arm & Resolved ($p$) & Repair (+Prep) Calls & Rep.\ Call $\Delta$ (95\% CI) & Cost Basis \& $\Delta$ (95\% CI) & Cost / Res. \\
+\midrule
+DeepSeek-Flash & \texttt{B4} & \DjBfourRes{} & \DjBfourCalls{} (+197 sh.\ req.) & --- & Amortized (registry) & \DjBfourCpr{} (amort.) \\
+\emph{Sealed Primary} & \texttt{B5} & \DjBfiveRes{} (\DjMcNemarP{}) & \DjBfiveCalls{} (+197 sh.\ req.) & \textbf{\DjCallDelta{}} \DjCallDeltaCI{} & \DjCostDelta{} \DjCostDeltaCI{} & \DjBfiveCpr{} (amort.) \\
+\midrule
+Qwen3.8-27B & \texttt{B4} & \QwBfourRes{} & \QwBfourRepCalls{} (+\QwBfourPrepCalls{}) & --- & Repair-only (shadow) & \QwBfourCpr{} (E2E) \\
+\emph{Exploratory (unsh.)} & \texttt{B5} & \QwBfiveRes{} (\QwMcNemarP{}) & \QwBfiveRepCalls{} (+\QwBfivePrepCalls{}) & \textbf{\QwRepCallDelta{}} \QwRepCallDeltaCI{} & \QwRepCostDelta{} \QwRepCostDeltaCI{} & \QwBfiveCpr{} (E2E, \QwCprDelta{}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ist/fig_ist_4_cross_model.pdf}
+  \caption{RQ3: Exploratory Qwen3.8-27B comparison by phase and qualification subset (left) and signed 95\% bootstrap CIs (right).}
+  \label{fig:cross-model}
+\end{figure}
+
+\subsection{RQ4: Wall-Clock Components and Test-Identity Coverage}
+Figure~\ref{fig:latency} breaks down mean wall-clock time across all seven v34-instrumented exploratory cohorts (zero missing timing fields across all 175 sessions), explicitly plotting the unattributed residual ($t_{\mathrm{wall}} - t_{\mathrm{LLM}} - t_{\mathrm{tool}} - t_{\mathrm{probe}}$):
+\begin{enumerate}
+  \item \textbf{Probes Explain Part of Latency, While Unattributed Residual Dominates Sphinx:} On Sphinx ($N=20$), mean wall time rose by \SpDeltaMeanW{}\,s (\SpBfourMeanW{} to \SpBfiveMeanW{}\,s; median rose by \SpDeltaMedW{}\,s, \SpBfourMedW{} to \SpBfiveMedW{}\,s). Local probes added \SpDeltaPrb{}\,s (\SpBfourPrb{} to \SpBfivePrb{}\,s), LLM wait added \SpDeltaLlm{}\,s, tool execution fell by 37.2\,s, and the unattributed residual rose by \textbf{\SpDeltaResid{}\,s} (\SpBfourResid{} to \SpBfiveResid{}\,s). Likely contributors to this residual include container setup, worktree resets, harness IPC, and isolated evaluation overhead, though our current timers do not instrument those subcomponents individually.
+  \item \textbf{Stratified Identity Denominators:} Across the \IstHistSessions{} sealed historical sessions, \textbf{\IstHistEvalValid{}} completed isolated evaluation with \texttt{identity\_\allowbreak valid=true}, \textbf{\IstHistEvalInvalid{}} had \texttt{identity\_\allowbreak valid=false}, and \textbf{\IstHistNoEval{}} had no evaluation verdict. Across the \IstNewSessions{} exploratory sessions, \textbf{\IstNewEvalValid{}} completed evaluation with \texttt{identity\_\allowbreak valid=true}, \textbf{\IstNewEvalInvalid{}} had \texttt{identity\_\allowbreak valid=false}, and \textbf{\IstNewNotStarted{}} had \texttt{evaluation.\allowbreak status=\allowbreak not\_\allowbreak started} ($\IstNewEvalValid{} + \IstNewEvalInvalid{} + \IstNewNotStarted{} = \IstNewSessions{}$). Because we did not run a planted-fault negative-control benchmark, these counts show zero observed invalid verdicts rather than a guarantee against undetected defects.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ist/fig_ist_5_latency_breakdown.pdf}
+  \caption{RQ4: Mean wall-clock breakdown across v34-instrumented exploratory cohorts (0 missing fields), showing unattributed residual time alongside session medians ($m$).}
+  \label{fig:latency}
+\end{figure}
+
+% ============================================================================
+\section{Discussion and Threats to Validity}
+\label{sec:discussion}
+
+\subsection{Guidance for CI/CD Teams}
+Our evidence points to a concrete deployment trade-off rather than a universal winner. Teams constrained by LLM API budgets on fast-test repositories like Django can deploy \texttt{B5} to cut repair calls by roughly one-third when higher median wall time (\DjBfourMedW{}\,s to \DjBfiveMedW{}\,s) fits their CI budget. Teams facing strict wall-time deadlines or slow test suites like SymPy and Sphinx should expect local verification to lengthen runs without guaranteeing fewer model calls. Regardless of controller policy, teams benchmarking agentic APR should freeze shared reproduction fixtures before arm branching, report preparation and repair phases separately, and record evaluated versus non-evaluated denominators explicitly.
+
+\subsection{Threats to Validity}
+\paragraph{Internal Validity}
+Sealed Django ($N=27$) and SymPy ($N=16$) shared pre-arm fixtures (\DjQualSamePairs{}/27 qualified on Django, \DjQualNeitherPairs{}/27 neither-qualified), whereas exploratory v34 Django variants and Qwen3.8-27B generated fixtures in-session, causing hash divergence (24/27 tasks in v34; 0/27 same-SHA pairs in Qwen). In addition, \texttt{A\_no\_abort} and \texttt{B3\_fixed} altered two switches simultaneously one week after v33. We therefore treat all 175 exploratory sessions strictly as configuration diagnostics without causal component attribution. Two Qwen \texttt{B5} sessions (\texttt{django-15268}, \texttt{django-16877}) hit same-second evidence filename collisions (\texttt{FileExistsError}) and remain unaltered in intent-to-treat denominators.
+
+\paragraph{Statistical Conclusion and Governance Validity}
+Django $N=27$ pooled an initial 12-pair batch with 15 unseen pairs after inspecting batch~1; SymPy $N=16$ re-tested the Phase~I pool; Sphinx $N=20$ drew from 32 qualified candidates after reserving 4 for piloting (3 logged, 1 reserved/unlogged) and leaving 8 unused. Resolution CIs are wide (Django \DjResDiffCI{}) and no equivalence margin was pre-registered, so we avoid non-inferiority claims. All 175 exploratory sessions lack sealed RUN bundles and registry \texttt{result\_id} entries; elevating them to primary status requires formal re-execution under shared-fixture contracts.
+
+\paragraph{Construct and External Validity}
+DeepSeek costs reflect runtime catalog rates (0.15/0.003/0.60 USD/MTok matching sealed RUN ledgers; proportional scaling to peak rates leaves all relative percentages unchanged) and exclude local compute. Qwen uses shadow pricing for within-model comparison only. Sphinx's unattributed wall-clock residual (\SpDeltaResid{}\,s delta) requires finer container-level timers in future work. Generalization to compiled languages (such as Cython-backed \texttt{scikit-learn}, C++, Rust, or Java) and multi-seed non-zero temperatures remains open.
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We evaluated an auditable execution controller around \texttt{mini-swe-agent} (v2.4.6) across \IstHistSessions{} sealed historical sessions (including 54 paired Django and 32 paired SymPy comparisons) and \IstNewSessions{} exploratory sessions spanning three Python repositories and two model families. On sealed Django ($N=27$, post-expansion pooled observation), \texttt{B5} cut repair-phase LLM calls by \DjCallRedMag{} and amortized estimated API cost by \DjCostRedMag{}, while raising median wall time from \DjBfourMedW{}\,s to \DjBfiveMedW{}\,s (\DjSlowerPairs{}/27 pairs slower). Sealed SymPy ($N=16$) showed that call reductions do not hold universally (repair calls rose \SyCallIncMag{}), yet higher observed resolution lowered cost per resolved task by \SyCprRedMag{}. Phase-separated exploratory diagnostics on Sphinx, Django v34 variants, and Qwen3.8-27B clarify how fixture-preparation accounting, unshared fixtures, multi-switch changes, and unattributed wall-clock residuals shape empirical conclusions. Native test-identity hooks recorded zero invalid verdicts across \IstHistEvalValid{} evaluated historical sessions and \IstNewEvalValid{} evaluated exploratory sessions.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Honglei Shi:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing -- original draft, Writing -- review \& editing, Visualization.
+
+\section*{Declaration of competing interest}
+The author declares no known competing financial interests or personal relationships that could have appeared to influence this work.
+
+\section*{Data availability}
+The sealed v1.0.0 archive covering the \IstHistSessions{} historical sessions (RUN bundles, registry, and baseline scripts) is permanently archived at Zenodo (\url{https://doi.org/10.5281/zenodo.24500953}; concept DOI \url{https://doi.org/10.5281/zenodo.24500951}) and mirrored at \url{https://github.com/shlwsh/jss-apr-evidence-reuse-replication}. The v2.0 replication package supports two offline verification layers in a clean directory: (1) regenerating all manuscript macros, figures, and PDF from derived audit summaries and the result registry, and (2) independently recomputing per-batch Django, Qwen, and Sphinx paired statistics from bundled per-task records. Raw Docker session trees and local authorization files are held by the corresponding author due to size and operational sensitivity and are available to reviewers upon request; full v2.0.0 archival release with a versioned DOI will follow final acceptance.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During preparation of this manuscript, the author used AI coding and writing assistants for English editing, experiment scripting, and Matplotlib plotting. All experimental designs, data governance checks, statistical recomputations, and scientific claims were verified by the author, who takes full responsibility for the publication.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

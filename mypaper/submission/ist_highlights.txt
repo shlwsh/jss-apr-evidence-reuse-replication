@@ -1,0 +1,5 @@
+- Sealed Django (N=27): B5 cuts repair calls 33.0% and cost 44.1%, wall +70.5 s.
+- Sealed SymPy (N=16): calls rise 7.3%, yet higher resolution cuts cost/fix 17.5%.
+- Separating fixture prep from repair calls reverses naive cross-arm call rankings.
+- Exploratory Qwen3.8-27B lowers repair calls 22.7% under unshared fixture prep.
+- Native test hooks record 0 invalid verdicts in 190 sealed & 156 exploratory evals.

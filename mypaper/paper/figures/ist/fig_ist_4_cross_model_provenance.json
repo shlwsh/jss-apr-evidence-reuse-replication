@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.0",
+  "artifact_id": "fig_ist_4_cross_model",
+  "artifact_type": "figure",
+  "artifact_path": "paper/figures/ist/fig_ist_4_cross_model.pdf",
+  "artifact_sha256": "d5c30fb875314940d29c9859a6aa463bac180599eaf4592aac838dbddcd5b018",
+  "png_sha256": "90a2d84f586e4addfc73a0ef27b2e51c11ef6d4849fc1c8140a0174def5ada15",
+  "dpi": 300,
+  "generated_at": "2026-12-01T09:40:46Z",
+  "generator": {
+    "path": "experiments/scripts/generate_ist_paper_artifacts.py",
+    "commit": "81502eeb6b55cc2d7bf864db074c554b7ebb17d6",
+    "version": "3.0-r4-portable"
+  },
+  "inputs": [
+    {
+      "source_data_path": "experiments/derived/ist_r4_audit/t73_08_phase_resource_accounting.json",
+      "source_data_sha256": "b0fdda1958761aa009d3dfb3a68d98401f3fd1d60e8ac31f4beaf0088f08939b",
+      "role": "primary_derived_input"
+    },
+    {
+      "source_data_path": "experiments/derived/ist_r4_audit/t73_09_paired_statistics.json",
+      "source_data_sha256": "1df252e0204eb1f69a3c48cc0a85c5078628fd944d225e9cfb51319325169cb9",
+      "role": "primary_derived_input"
+    },
+    {
+      "source_data_path": "experiments/derived/ist_r4_audit/t73_07_pairing_and_switches.json",
+      "source_data_sha256": "75a7240fe84a17b4142b0c09281e814437bd271b20aeb48f1dec634b8ebe54fe",
+      "role": "primary_derived_input"
+    }
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "matplotlib": "3.11.2",
+    "platform": "Linux-6.14.0-1013-nvidia-aarch64-with-glibc2.39"
+  },
+  "note": "Cross-model exploratory comparison with phase separation and 95% CIs."
+}

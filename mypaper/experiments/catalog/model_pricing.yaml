@@ -35,8 +35,8 @@ schema_version: "2.0"
 catalog_id: mypaper-model-pricing
 
 frozen: true
-frozen_version: 2
-frozen_at: "2026-10-23T09:50:00Z"
+frozen_version: 3
+frozen_at: "2026-11-30T11:05:00Z"
 frozen_by: project_owner
 owner_action_required: false
 
@@ -52,6 +52,12 @@ revision_log:
       unregistered_endpoints 中的 litellm 端点改为已登记条目；托管两条目的
       model_version 与单价**一字未改**，因此既有 RUN bundle 与既有合同的
       DQ-GATE-PRICING-003 校验不受影响。
+  - version: 3
+    frozen_at: "2026-11-30T11:05:00Z"
+    change: >
+      路线 B 跨模型扩展：新增 SiliconFlow 托管模型 qwen3.8-27b-siliconflow
+      （Qwen/Qwen3.8-27B）与本地 vLLM 小模型 qwen3.5-9b-local（Qwen/Qwen3.5-9B），
+      既有 DeepSeek 三条目（含 model_version 与单价）**一字未改**，不破坏历史 RUN 门禁。
 
 pricing_source:
   provider: DeepSeek
@@ -239,6 +245,67 @@ models:
       记录 provider（litellm_local）+ 权重版本（deepseek-v4-flash-0731）+ 运行日期。
       影子价随网关配置变动，因此 contract 的 pricing_ref 必须指向本文件的
       frozen_version；网关调价后须新建冻结版本，不得就地改价。
+
+  # 路线 B 跨模型验证：SiliconFlow 托管 Qwen3.8-27B（不同模型家族）
+  - model_id: qwen3.8-27b-siliconflow
+    provider: siliconflow
+    model_version: Qwen/Qwen3.8-27B
+    endpoint: https://api.siliconflow.cn/v1
+    role: cross_model_primary
+    pricing_source_ref: shadow_pricing_source
+    pricing:
+      input_per_mtok_usd: 0.25           # 目录折算单价（同模型臂间对比不依赖绝对倍率；正式合同冻结前可按官网挂牌价复核）
+      output_per_mtok_usd: 0.75
+      cached_input_per_mtok_usd: 0.25    # 保守上界：不假设缓存折扣
+      offpeak_reference:
+        input_per_mtok_usd: 0.25
+        output_per_mtok_usd: 0.75
+        cached_input_per_mtok_usd: 0.25
+    pricing_nature: shadow
+    claim_constraints:
+      - 成本降幅结论只允许同模型同口径的臂间比较（B5 vs B4）
+      - 禁止与 DeepSeek 托管单价直接跨模型比较绝对美元数，仅比较相对降幅与 token/调用降幅
+    capabilities:
+      context_length: 131072
+      max_output_tokens: 8192
+      thinking_mode: optional_disabled_via_enable_thinking_false
+    determinism:
+      seed_supported: false
+      temperature: 0.0
+      top_p: 1.0
+    reproducibility_note: |
+      记录 provider（siliconflow）+ 模型标识（Qwen/Qwen3.8-27B）+ enable_thinking=false + 运行日期。
+
+  # 路线 B 端侧小模型验证：本地 GPU vLLM（Qwen3.5-9B）
+  - model_id: qwen3.5-9b-local
+    provider: vllm_local
+    model_version: Qwen/Qwen3.5-9B
+    endpoint: http://127.0.0.1:8000/v1
+    role: cross_scale_local_slm
+    pricing_source_ref: shadow_pricing_source
+    pricing:
+      input_per_mtok_usd: 0.10           # 影子价：仅用于同模型臂间 token 折算，非真实账单
+      output_per_mtok_usd: 0.30
+      cached_input_per_mtok_usd: 0.10
+      offpeak_reference:
+        input_per_mtok_usd: 0.10
+        output_per_mtok_usd: 0.30
+        cached_input_per_mtok_usd: 0.10
+    pricing_nature: shadow
+    claim_constraints:
+      - 成本结论只允许同模型同口径的臂间比较（B5 vs B4）
+      - 禁止把影子价表述为实际支付的 API 账单；真实开销为本地 GPU 墙钟耗时
+    capabilities:
+      context_length: 131072
+      max_output_tokens: 8192
+      serving_backend: local vLLM (http://127.0.0.1:8000/v1)
+      thinking_mode: optional_disabled_via_chat_template_kwargs
+    determinism:
+      seed_supported: true
+      temperature: 0.0
+      top_p: 1.0
+    reproducibility_note: |
+      记录 provider（vllm_local）+ 权重版本（Qwen/Qwen3.5-9B）+ chat_template_kwargs.enable_thinking=false。
 
 # 已登记端点以外、**故意不登记**的自托管/第三方端点
 #

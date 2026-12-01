@@ -1,0 +1,330 @@
+{
+  "generated_at": "2026-12-01T06:31:08Z",
+  "step": "T73-06",
+  "new_7_contracts": [
+    {
+      "experiment_id": "EXP-P1-A-NO-ABORT-DJANGO-V1",
+      "contract_exists": true,
+      "lifecycle": "frozen",
+      "purpose": "paper_primary",
+      "contract_sha256": "59610ad7281f4bfb00c565feb36142ae2b4c3a0c63d32a1d85dece39b3b35d56",
+      "in_auth_allowlist": true,
+      "auth_tier": "paper_primary",
+      "auth_sha256_match": true,
+      "matched_runs": [],
+      "declared_result_ids_count": 5,
+      "matched_declared_result_ids_count": 0,
+      "registry_result_ids_for_experiment": [],
+      "gaps": [
+        "MISSING_IMMUTABLE_RUN_BUNDLE",
+        "MISSING_REGISTRY_RESULT_IDS"
+      ],
+      "admission_verdict": "exploratory_non_admitted_context_only"
+    },
+    {
+      "experiment_id": "EXP-P1-A-NO-REUSE-DJANGO-V1",
+      "contract_exists": true,
+      "lifecycle": "frozen",
+      "purpose": "paper_primary",
+      "contract_sha256": "fd314ba7aa20676072c99048584a4c01f3de2f8312f0781afeb347316b92934d",
+      "in_auth_allowlist": true,
+      "auth_tier": "paper_primary",
+      "auth_sha256_match": true,
+      "matched_runs": [],
+      "declared_result_ids_count": 5,
+      "matched_declared_result_ids_count": 0,
+      "registry_result_ids_for_experiment": [],
+      "gaps": [
+        "MISSING_IMMUTABLE_RUN_BUNDLE",
+        "MISSING_REGISTRY_RESULT_IDS"
+      ],
+      "admission_verdict": "exploratory_non_admitted_context_only"
+    },
+    {
+      "experiment_id": "EXP-P1-B3-FIXED-DJANGO-V2",
+      "contract_exists": true,
+      "lifecycle": "frozen",
+      "purpose": "paper_supporting",
+      "contract_sha256": "2d89a76be0b310929a747555df308fe1897513993331a3829a304d4e7f39f407",
+      "in_auth_allowlist": true,
+      "auth_tier": "paper_supporting",
+      "auth_sha256_match": true,
+      "matched_runs": [],
+      "declared_result_ids_count": 5,
+      "matched_declared_result_ids_count": 0,
+      "registry_result_ids_for_experiment": [],
+      "gaps": [
+        "MISSING_IMMUTABLE_RUN_BUNDLE",
+        "MISSING_REGISTRY_RESULT_IDS"
+      ],
+      "admission_verdict": "exploratory_non_admitted_context_only"
+    },
+    {
+      "experiment_id": "EXP-P1-B4-QWEN27B-DJANGO-V1",
+      "contract_exists": true,
+      "lifecycle": "frozen",
+      "purpose": "paper_primary",
+      "contract_sha256": "ffaf39c683df3eb18995e6ef8673b11759487e7ae47d0d53f8833d3a12b6cef8",
+      "in_auth_allowlist": true,
+      "auth_tier": "paper_primary",
+      "auth_sha256_match": true,
+      "matched_runs": [],
+      "declared_result_ids_count": 4,
+      "matched_declared_result_ids_count": 0,
+      "registry_result_ids_for_experiment": [],
+      "gaps": [
+        "MISSING_IMMUTABLE_RUN_BUNDLE",
+        "MISSING_REGISTRY_RESULT_IDS"
+      ],
+      "admission_verdict": "exploratory_non_admitted_context_only"
+    },
+    {
+      "experiment_id": "EXP-P1-B5-QWEN27B-DJANGO-V1",
+      "contract_exists": true,
+      "lifecycle": "frozen",
+      "purpose": "paper_primary",
+      "contract_sha256": "b068fc272b1314b8b4b58d80c1fa9a1585be1bfe18fa776dfa5b7258f6b6fce9",
+      "in_auth_allowlist": true,
+      "auth_tier": "paper_primary",
+      "auth_sha256_match": true,
+      "matched_runs": [],
+      "declared_result_ids_count": 5,
+      "matched_declared_result_ids_count": 0,
+      "registry_result_ids_for_experiment": [],
+      "gaps": [
+        "MISSING_IMMUTABLE_RUN_BUNDLE",
+        "MISSING_REGISTRY_RESULT_IDS"
+      ],
+      "admission_verdict": "exploratory_non_admitted_context_only"
+    },
+    {
+      "experiment_id": "EXP-P1-B4-SPHINX-V1",
+      "contract_exists": true,
+      "lifecycle": "frozen",
+      "purpose": "paper_primary",
+      "contract_sha256": "7379dea9fdac4c0ef48f81f9b2a1586afe57bcafd02faf9dca5adf3b191d8b3a",
+      "in_auth_allowlist": true,
+      "auth_tier": "paper_primary",
+      "auth_sha256_match": true,
+      "matched_runs": [],
+      "declared_result_ids_count": 4,
+      "matched_declared_result_ids_count": 0,
+      "registry_result_ids_for_experiment": [],
+      "gaps": [
+        "MISSING_IMMUTABLE_RUN_BUNDLE",
+        "MISSING_REGISTRY_RESULT_IDS"
+      ],
+      "admission_verdict": "exploratory_non_admitted_context_only"
+    },
+    {
+      "experiment_id": "EXP-P1-B5-SPHINX-V1",
+      "contract_exists": true,
+      "lifecycle": "frozen",
+      "purpose": "paper_primary",
+      "contract_sha256": "1068a0370d568e57411282579d813e55ae4cac97533bb00cce8ea79bc8e26830",
+      "in_auth_allowlist": true,
+      "auth_tier": "paper_primary",
+      "auth_sha256_match": true,
+      "matched_runs": [],
+      "declared_result_ids_count": 5,
+      "matched_declared_result_ids_count": 0,
+      "registry_result_ids_for_experiment": [],
+      "gaps": [
+        "MISSING_IMMUTABLE_RUN_BUNDLE",
+        "MISSING_REGISTRY_RESULT_IDS"
+      ],
+      "admission_verdict": "exploratory_non_admitted_context_only"
+    }
+  ],
+  "reference_4_sealed_contracts": [
+    {
+      "experiment_id": "EXP-P1-B4-DJANGO-V3",
+      "contract_exists": true,
+      "lifecycle": "frozen",
+      "purpose": "paper_primary",
+      "contract_sha256": "9c4933dbc19c36f529655d79da98c2de419d1b334d0780915233d3b641daca56",
+      "in_auth_allowlist": true,
+      "auth_tier": "paper_primary",
+      "auth_sha256_match": true,
+      "matched_runs": [
+        {
+          "run_id": "RUN-20261123T025819Z-871adf",
+          "experiment_id": "EXP-P1-B4-DJANGO-V3",
+          "has_pre_env": true,
+          "has_post_env": true,
+          "has_checksums": true,
+          "contract_sha256_file": "9c4933dbc19c36f529655d79da98c2de419d1b334d0780915233d3b641daca56  contract.json"
+        }
+      ],
+      "declared_result_ids_count": 4,
+      "matched_declared_result_ids_count": 0,
+      "registry_result_ids_for_experiment": [],
+      "gaps": [
+        "MISSING_REGISTRY_RESULT_IDS"
+      ],
+      "admission_verdict": "exploratory_non_admitted_context_only"
+    },
+    {
+      "experiment_id": "EXP-P1-B5-DJANGO-V3",
+      "contract_exists": true,
+      "lifecycle": "frozen",
+      "purpose": "paper_primary",
+      "contract_sha256": "ea49ad88c3e9dbd3f9c54f6522b8ad67d0941dfadc51c3ed346c507c8f1dd4f1",
+      "in_auth_allowlist": true,
+      "auth_tier": "paper_primary",
+      "auth_sha256_match": true,
+      "matched_runs": [
+        {
+          "run_id": "RUN-20261123T025819Z-11da32",
+          "experiment_id": "EXP-P1-B5-DJANGO-V3",
+          "has_pre_env": true,
+          "has_post_env": true,
+          "has_checksums": true,
+          "contract_sha256_file": "ea49ad88c3e9dbd3f9c54f6522b8ad67d0941dfadc51c3ed346c507c8f1dd4f1  contract.json"
+        }
+      ],
+      "declared_result_ids_count": 5,
+      "matched_declared_result_ids_count": 0,
+      "registry_result_ids_for_experiment": [],
+      "gaps": [
+        "MISSING_REGISTRY_RESULT_IDS"
+      ],
+      "admission_verdict": "exploratory_non_admitted_context_only"
+    },
+    {
+      "experiment_id": "EXP-P1-B4-SYMPY-V2",
+      "contract_exists": true,
+      "lifecycle": "frozen",
+      "purpose": "paper_primary",
+      "contract_sha256": "532adb54497e0a6a3e459acc76c0a70d77f57ab7adb7365bc8daedecb002751c",
+      "in_auth_allowlist": true,
+      "auth_tier": "paper_primary",
+      "auth_sha256_match": true,
+      "matched_runs": [
+        {
+          "run_id": "RUN-20261123T025819Z-836b7c",
+          "experiment_id": "EXP-P1-B4-SYMPY-V2",
+          "has_pre_env": true,
+          "has_post_env": true,
+          "has_checksums": true,
+          "contract_sha256_file": "532adb54497e0a6a3e459acc76c0a70d77f57ab7adb7365bc8daedecb002751c  contract.json"
+        }
+      ],
+      "declared_result_ids_count": 4,
+      "matched_declared_result_ids_count": 0,
+      "registry_result_ids_for_experiment": [],
+      "gaps": [
+        "MISSING_REGISTRY_RESULT_IDS"
+      ],
+      "admission_verdict": "exploratory_non_admitted_context_only"
+    },
+    {
+      "experiment_id": "EXP-P1-B5-SYMPY-V2",
+      "contract_exists": true,
+      "lifecycle": "frozen",
+      "purpose": "paper_primary",
+      "contract_sha256": "eb446afb536b8a30fb47e7a4c7aa0a5bd0fa714f180133f3b31cdcc0decbdbaf",
+      "in_auth_allowlist": true,
+      "auth_tier": "paper_primary",
+      "auth_sha256_match": true,
+      "matched_runs": [
+        {
+          "run_id": "RUN-20261123T025819Z-dd877f",
+          "experiment_id": "EXP-P1-B5-SYMPY-V2",
+          "has_pre_env": true,
+          "has_post_env": true,
+          "has_checksums": true,
+          "contract_sha256_file": "eb446afb536b8a30fb47e7a4c7aa0a5bd0fa714f180133f3b31cdcc0decbdbaf  contract.json"
+        }
+      ],
+      "declared_result_ids_count": 5,
+      "matched_declared_result_ids_count": 0,
+      "registry_result_ids_for_experiment": [],
+      "gaps": [
+        "MISSING_REGISTRY_RESULT_IDS"
+      ],
+      "admission_verdict": "exploratory_non_admitted_context_only"
+    }
+  ],
+  "new_175_attempts_total": 175,
+  "new_attempts_by_arm": {
+    "django_t68_B3_fixed": {
+      "count": 27,
+      "tiers": {
+        "exploratory": 27
+      },
+      "paper_evidence_flags": {
+        "false": 27
+      },
+      "missing_result_json": 0,
+      "admission_status": "exploratory_non_admitted_context_only"
+    },
+    "django_t68_A_no_reuse": {
+      "count": 27,
+      "tiers": {
+        "exploratory": 27
+      },
+      "paper_evidence_flags": {
+        "false": 27
+      },
+      "missing_result_json": 0,
+      "admission_status": "exploratory_non_admitted_context_only"
+    },
+    "django_t68_A_no_abort": {
+      "count": 27,
+      "tiers": {
+        "exploratory": 27
+      },
+      "paper_evidence_flags": {
+        "false": 27
+      },
+      "missing_result_json": 0,
+      "admission_status": "exploratory_non_admitted_context_only"
+    },
+    "qwen27b_t69_B4": {
+      "count": 27,
+      "tiers": {
+        "exploratory": 27
+      },
+      "paper_evidence_flags": {
+        "false": 27
+      },
+      "missing_result_json": 0,
+      "admission_status": "exploratory_non_admitted_context_only"
+    },
+    "qwen27b_t69_B5": {
+      "count": 27,
+      "tiers": {
+        "exploratory": 27
+      },
+      "paper_evidence_flags": {
+        "false": 27
+      },
+      "missing_result_json": 0,
+      "admission_status": "exploratory_non_admitted_context_only"
+    },
+    "sphinx_t70_B4": {
+      "count": 20,
+      "tiers": {
+        "exploratory": 20
+      },
+      "paper_evidence_flags": {
+        "false": 20
+      },
+      "missing_result_json": 0,
+      "admission_status": "exploratory_non_admitted_context_only"
+    },
+    "sphinx_t70_B5": {
+      "count": 20,
+      "tiers": {
+        "exploratory": 20
+      },
+      "paper_evidence_flags": {
+        "false": 20
+      },
+      "missing_result_json": 0,
+      "admission_status": "exploratory_non_admitted_context_only"
+    }
+  },
+  "policy_verdict": "All 175 G10 sessions (81 T68 + 54 T69 + 40 T70) are physically present and hash-verified, and their 7 contracts appear in _session_authorization.json, BUT all 175 result.json files carry tier='exploratory' and paper_evidence=false, none have sealed immutable RUN bundles in mypaper/experiments/runs/, and none have policy-derived result_ids in result_registry.jsonl. Under publication_policy.json they MUST NOT be claimed as paper_primary evidence; they are classified as exploratory/context-only supplementary evidence, while Django v33 (N=27) and SymPy v33 (N=16) remain fully admitted paper_primary evidence."
+}

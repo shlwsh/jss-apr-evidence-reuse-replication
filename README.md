@@ -1,3 +1,30 @@
+# Replication Package v2.0.0 (IST Submission — Layered Offline Verification)
+
+> **Release v2.0.0 (2026-12-01):** Extends v1.0.0 (214 sealed historical P1 sessions) with phase-separated audit summaries, standalone per-task statistical recomputation, and portable IST manuscript/figure reconstruction.
+
+## Quick Verification in a Clean Directory
+
+### Layer 1: Rebuild All IST Macros (187), Figures (5 PDF/PNG + Provenance), and 21-Page PDF
+```bash
+python3 mypaper/experiments/scripts/generate_ist_paper_artifacts.py
+cd mypaper/paper
+pdflatex -interaction=nonstopmode main_ist.tex
+bibtex main_ist
+pdflatex -interaction=nonstopmode main_ist.tex
+pdflatex -interaction=nonstopmode main_ist.tex
+```
+
+### Layer 2: Independently Recompute Per-Task Paired Statistics
+Verifies Django Batch 1 (`197->132`), Batch 2 unseen expansion (`357->239`), Pooled N=27 (`554->371`), Qwen3.8-27B repair calls (`671->519`, exact two-sided sign test `p=0.006611`), and Sphinx (`816->722`):
+```bash
+python3 mypaper/experiments/scripts/recompute_ist_v2_stats.py
+```
+
+### Layer 3: Restricted Raw Session Trees
+Raw Docker session logs (`docs-md/audit-evidence/*`) are held by the corresponding author (`shihonglei0042@link.tyut.edu.cn`) due to archive size and operational boundaries and are provided to peer reviewers upon request.
+
+---
+
 # Standalone Anonymous Replication Package — Evidence Reuse, Test-Identity Verification, and Estimated API Cost Trade-offs in Repository-Level Program Repair
 
 The package supports offline verification of the nine sealed formal runs, recomputation of the reported single-arm and paired statistics (cost, resolution, and wall-time distributions), and regeneration of four figures and their LaTeX macros. After installing the Python dependencies, these checks run in the unpacked directory without a network connection, model credentials, or Docker.
