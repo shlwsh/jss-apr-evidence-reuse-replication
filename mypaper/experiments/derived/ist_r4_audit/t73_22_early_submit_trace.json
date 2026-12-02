@@ -1,0 +1,1147 @@
+{
+  "generated_at": "2026-12-02T06:03:55Z",
+  "step": "T73-22",
+  "arms_summary": {
+    "django_v33_B4": {
+      "config_cost_router": false,
+      "config_early_submit": true,
+      "config_stagnation_control": "off",
+      "pre_model_public_check_reachable": false,
+      "early_submit_via_route_reachable": false,
+      "run_required_public_check_decisions": 0,
+      "run_required_public_check_tasks": 0,
+      "early_submit_omitted_decisions": 0,
+      "early_submit_non_omitted_decisions": 0,
+      "early_submit_sessions": 0,
+      "early_submit_identity_valid_sessions": 0,
+      "early_submit_resolved_sessions": 0,
+      "diagnostics": {
+        "unmatched_decisions": 0,
+        "duplicate_effect_decisions": 0,
+        "outcome_mismatches": 0
+      },
+      "route_action_counts": {
+        "RUN_PROBE": 0,
+        "REUSE_EVIDENCE": 0,
+        "EXPAND_NEGATIVE_LOOKUP": 0,
+        "RUN_REQUIRED_PUBLIC_CHECK": 0,
+        "CALL_LLM_OR_BLOCK": 0,
+        "BLOCKED": 0
+      },
+      "route_effect_omission_basis_counts": {},
+      "stagnation_abort_count": 0
+    },
+    "django_v33_B5": {
+      "config_cost_router": true,
+      "config_early_submit": true,
+      "config_stagnation_control": "on",
+      "pre_model_public_check_reachable": true,
+      "early_submit_via_route_reachable": true,
+      "run_required_public_check_decisions": 31,
+      "run_required_public_check_tasks": 19,
+      "early_submit_omitted_decisions": 10,
+      "early_submit_non_omitted_decisions": 21,
+      "early_submit_sessions": 10,
+      "early_submit_identity_valid_sessions": 10,
+      "early_submit_resolved_sessions": 10,
+      "diagnostics": {
+        "unmatched_decisions": 0,
+        "duplicate_effect_decisions": 0,
+        "outcome_mismatches": 0
+      },
+      "route_action_counts": {
+        "RUN_PROBE": 129,
+        "REUSE_EVIDENCE": 0,
+        "EXPAND_NEGATIVE_LOOKUP": 0,
+        "RUN_REQUIRED_PUBLIC_CHECK": 31,
+        "CALL_LLM_OR_BLOCK": 248,
+        "BLOCKED": 0
+      },
+      "route_effect_omission_basis_counts": {},
+      "stagnation_abort_count": 0
+    },
+    "django_t68_A_no_abort": {
+      "config_cost_router": true,
+      "config_early_submit": false,
+      "config_stagnation_control": "off",
+      "pre_model_public_check_reachable": true,
+      "early_submit_via_route_reachable": false,
+      "run_required_public_check_decisions": 0,
+      "run_required_public_check_tasks": 0,
+      "early_submit_omitted_decisions": 0,
+      "early_submit_non_omitted_decisions": 0,
+      "early_submit_sessions": 0,
+      "early_submit_identity_valid_sessions": 0,
+      "early_submit_resolved_sessions": 0,
+      "diagnostics": {
+        "unmatched_decisions": 0,
+        "duplicate_effect_decisions": 0,
+        "outcome_mismatches": 0
+      },
+      "route_action_counts": {
+        "RUN_PROBE": 291,
+        "REUSE_EVIDENCE": 0,
+        "EXPAND_NEGATIVE_LOOKUP": 0,
+        "RUN_REQUIRED_PUBLIC_CHECK": 0,
+        "CALL_LLM_OR_BLOCK": 168,
+        "BLOCKED": 0
+      },
+      "route_effect_omission_basis_counts": {},
+      "stagnation_abort_count": 0
+    },
+    "django_t68_A_no_reuse": {
+      "config_cost_router": true,
+      "config_early_submit": true,
+      "config_stagnation_control": "on",
+      "pre_model_public_check_reachable": true,
+      "early_submit_via_route_reachable": true,
+      "run_required_public_check_decisions": 40,
+      "run_required_public_check_tasks": 22,
+      "early_submit_omitted_decisions": 10,
+      "early_submit_non_omitted_decisions": 30,
+      "early_submit_sessions": 10,
+      "early_submit_identity_valid_sessions": 10,
+      "early_submit_resolved_sessions": 9,
+      "diagnostics": {
+        "unmatched_decisions": 0,
+        "duplicate_effect_decisions": 0,
+        "outcome_mismatches": 0
+      },
+      "route_action_counts": {
+        "RUN_PROBE": 137,
+        "REUSE_EVIDENCE": 0,
+        "EXPAND_NEGATIVE_LOOKUP": 0,
+        "RUN_REQUIRED_PUBLIC_CHECK": 40,
+        "CALL_LLM_OR_BLOCK": 225,
+        "BLOCKED": 0
+      },
+      "route_effect_omission_basis_counts": {},
+      "stagnation_abort_count": 0
+    },
+    "django_t68_B3_fixed": {
+      "config_cost_router": true,
+      "config_early_submit": true,
+      "config_stagnation_control": "off",
+      "pre_model_public_check_reachable": true,
+      "early_submit_via_route_reachable": true,
+      "run_required_public_check_decisions": 37,
+      "run_required_public_check_tasks": 22,
+      "early_submit_omitted_decisions": 10,
+      "early_submit_non_omitted_decisions": 27,
+      "early_submit_sessions": 10,
+      "early_submit_identity_valid_sessions": 10,
+      "early_submit_resolved_sessions": 10,
+      "diagnostics": {
+        "unmatched_decisions": 0,
+        "duplicate_effect_decisions": 0,
+        "outcome_mismatches": 0
+      },
+      "route_action_counts": {
+        "RUN_PROBE": 144,
+        "REUSE_EVIDENCE": 0,
+        "EXPAND_NEGATIVE_LOOKUP": 0,
+        "RUN_REQUIRED_PUBLIC_CHECK": 37,
+        "CALL_LLM_OR_BLOCK": 179,
+        "BLOCKED": 0
+      },
+      "route_effect_omission_basis_counts": {},
+      "stagnation_abort_count": 0
+    }
+  },
+  "django_v33_b4_trace": [
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15098",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "LimitsExceeded",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 0,
+      "decisions": []
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15103",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15268",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15278",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15368",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15380",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15467",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15499",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15569",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15572",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15851",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15863",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": null,
+      "submission_origin": null,
+      "identity_valid": null,
+      "resolved": 0,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-15987",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16032",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "LimitsExceeded",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 0,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16139",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "LimitsExceeded",
+      "submission_origin": null,
+      "identity_valid": null,
+      "resolved": 0,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16255",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16333",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16429",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16485",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16642",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16661",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "LimitsExceeded",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16801",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16877",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 0,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16899",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16938",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-17029",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-9296",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    }
+  ],
+  "django_v33_b5_trace": [
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15098",
+      "run_required_public_check_count": 4,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 4,
+      "exit_status": "TimeExceeded",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 0,
+      "decisions": [
+        {
+          "decision_id": "9002bf9c6ae34284869edf11d0116299",
+          "cost_route_seq": [
+            46
+          ],
+          "route_effect_seq": [
+            52
+          ],
+          "model_call_omitted": false
+        },
+        {
+          "decision_id": "9d6ff5b791644a2aa478d9cb727c9c66",
+          "cost_route_seq": [
+            58
+          ],
+          "route_effect_seq": [
+            64
+          ],
+          "model_call_omitted": false
+        },
+        {
+          "decision_id": "56dc8ab4c5784de6980d53547ea4ed74",
+          "cost_route_seq": [
+            106
+          ],
+          "route_effect_seq": [
+            112
+          ],
+          "model_call_omitted": false
+        },
+        {
+          "decision_id": "263bc8fcb96645adbb976c2a1553151a",
+          "cost_route_seq": [
+            222
+          ],
+          "route_effect_seq": [
+            228
+          ],
+          "model_call_omitted": false
+        }
+      ]
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15103",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15268",
+      "run_required_public_check_count": 3,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 3,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": [
+        {
+          "decision_id": "72e1f0f1043945988d34833762d8f3a4",
+          "cost_route_seq": [
+            66
+          ],
+          "route_effect_seq": [
+            72
+          ],
+          "model_call_omitted": false
+        },
+        {
+          "decision_id": "af452d03631f4fdc84ef7d72c86a9f26",
+          "cost_route_seq": [
+            78
+          ],
+          "route_effect_seq": [
+            84
+          ],
+          "model_call_omitted": false
+        },
+        {
+          "decision_id": "c549910f792c488d98c27fff41b11973",
+          "cost_route_seq": [
+            176
+          ],
+          "route_effect_seq": [
+            182
+          ],
+          "model_call_omitted": false
+        }
+      ]
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15278",
+      "run_required_public_check_count": 1,
+      "direct_submit_omitted_decisions": 1,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": "evidence_router_public_reproduction",
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": [
+        {
+          "decision_id": "0c657d04e81145fa8ccea98f328c28a4",
+          "cost_route_seq": [
+            106
+          ],
+          "route_effect_seq": [
+            112
+          ],
+          "model_call_omitted": true
+        }
+      ]
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15368",
+      "run_required_public_check_count": 1,
+      "direct_submit_omitted_decisions": 1,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": "evidence_router_public_reproduction",
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": [
+        {
+          "decision_id": "c2d91369a1b14034953ff09b5a0563dd",
+          "cost_route_seq": [
+            22
+          ],
+          "route_effect_seq": [
+            28
+          ],
+          "model_call_omitted": true
+        }
+      ]
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15380",
+      "run_required_public_check_count": 2,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 2,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": [
+        {
+          "decision_id": "6b9f28136b9942cdb45e98cefe56050f",
+          "cost_route_seq": [
+            44
+          ],
+          "route_effect_seq": [
+            50
+          ],
+          "model_call_omitted": false
+        },
+        {
+          "decision_id": "aba9fd17bc00403e9c4f6d2f222ab8a8",
+          "cost_route_seq": [
+            96
+          ],
+          "route_effect_seq": [
+            102
+          ],
+          "model_call_omitted": false
+        }
+      ]
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15467",
+      "run_required_public_check_count": 1,
+      "direct_submit_omitted_decisions": 1,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": "evidence_router_public_reproduction",
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": [
+        {
+          "decision_id": "d3463994957d43639d5c12deb6265087",
+          "cost_route_seq": [
+            22
+          ],
+          "route_effect_seq": [
+            28
+          ],
+          "model_call_omitted": true
+        }
+      ]
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15499",
+      "run_required_public_check_count": 2,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 2,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": [
+        {
+          "decision_id": "19548eb895264a2fa67c45ea3dab8ef4",
+          "cost_route_seq": [
+            36
+          ],
+          "route_effect_seq": [
+            42
+          ],
+          "model_call_omitted": false
+        },
+        {
+          "decision_id": "bfe45a0c99d3457780e3c2381d92a4d5",
+          "cost_route_seq": [
+            58
+          ],
+          "route_effect_seq": [
+            64
+          ],
+          "model_call_omitted": false
+        }
+      ]
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15569",
+      "run_required_public_check_count": 1,
+      "direct_submit_omitted_decisions": 1,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": "evidence_router_public_reproduction",
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": [
+        {
+          "decision_id": "ed4fe5d0dc2449be8c119a6fe1d50d60",
+          "cost_route_seq": [
+            16
+          ],
+          "route_effect_seq": [
+            22
+          ],
+          "model_call_omitted": true
+        }
+      ]
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15572",
+      "run_required_public_check_count": 2,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 2,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 0,
+      "decisions": [
+        {
+          "decision_id": "496c34fa46444ea2902ec9e7197013f0",
+          "cost_route_seq": [
+            22
+          ],
+          "route_effect_seq": [
+            28
+          ],
+          "model_call_omitted": false
+        },
+        {
+          "decision_id": "eb1527cadf04498dbdc73c3433511427",
+          "cost_route_seq": [
+            44
+          ],
+          "route_effect_seq": [
+            50
+          ],
+          "model_call_omitted": false
+        }
+      ]
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15851",
+      "run_required_public_check_count": 2,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 2,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": [
+        {
+          "decision_id": "712b2a178a78473da909808a9ba65579",
+          "cost_route_seq": [
+            40
+          ],
+          "route_effect_seq": [
+            46
+          ],
+          "model_call_omitted": false
+        },
+        {
+          "decision_id": "ba1418fca7074c63ba9e59d2f778fdb4",
+          "cost_route_seq": [
+            62
+          ],
+          "route_effect_seq": [
+            68
+          ],
+          "model_call_omitted": false
+        }
+      ]
+    },
+    {
+      "batch": "batch_1_n12",
+      "task_id": "django__django-15863",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": null,
+      "submission_origin": null,
+      "identity_valid": null,
+      "resolved": 0,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-15987",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16032",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "LimitsExceeded",
+      "submission_origin": null,
+      "identity_valid": null,
+      "resolved": 0,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16139",
+      "run_required_public_check_count": 2,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 2,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": [
+        {
+          "decision_id": "e77dc828b3924bd6b032c395b4dd1252",
+          "cost_route_seq": [
+            204
+          ],
+          "route_effect_seq": [
+            210
+          ],
+          "model_call_omitted": false
+        },
+        {
+          "decision_id": "b8c1bb4838b94f0db4bc5a50f849c4de",
+          "cost_route_seq": [
+            264
+          ],
+          "route_effect_seq": [
+            270
+          ],
+          "model_call_omitted": false
+        }
+      ]
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16255",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16333",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16429",
+      "run_required_public_check_count": 1,
+      "direct_submit_omitted_decisions": 1,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": "evidence_router_public_reproduction",
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": [
+        {
+          "decision_id": "8e4b33f4c0984066916eacc12a1d7609",
+          "cost_route_seq": [
+            16
+          ],
+          "route_effect_seq": [
+            22
+          ],
+          "model_call_omitted": true
+        }
+      ]
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16485",
+      "run_required_public_check_count": 2,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 2,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": [
+        {
+          "decision_id": "18f6520954ca41b885f024178a7ac8ab",
+          "cost_route_seq": [
+            36
+          ],
+          "route_effect_seq": [
+            42
+          ],
+          "model_call_omitted": false
+        },
+        {
+          "decision_id": "23524b434ac9468ebf28ca6c0116fe5c",
+          "cost_route_seq": [
+            72
+          ],
+          "route_effect_seq": [
+            78
+          ],
+          "model_call_omitted": false
+        }
+      ]
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16642",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16661",
+      "run_required_public_check_count": 1,
+      "direct_submit_omitted_decisions": 1,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": "evidence_router_public_reproduction",
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": [
+        {
+          "decision_id": "99f1dea2241141f7977e3b420558d973",
+          "cost_route_seq": [
+            106
+          ],
+          "route_effect_seq": [
+            112
+          ],
+          "model_call_omitted": true
+        }
+      ]
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16801",
+      "run_required_public_check_count": 1,
+      "direct_submit_omitted_decisions": 1,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": "evidence_router_public_reproduction",
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": [
+        {
+          "decision_id": "b5a9dc54ff834bc8a0805bd55d23d363",
+          "cost_route_seq": [
+            22
+          ],
+          "route_effect_seq": [
+            28
+          ],
+          "model_call_omitted": true
+        }
+      ]
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16877",
+      "run_required_public_check_count": 1,
+      "direct_submit_omitted_decisions": 1,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": "evidence_router_public_reproduction",
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": [
+        {
+          "decision_id": "1bda2543023f440785bcc856d5b0864f",
+          "cost_route_seq": [
+            30
+          ],
+          "route_effect_seq": [
+            36
+          ],
+          "model_call_omitted": true
+        }
+      ]
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16899",
+      "run_required_public_check_count": 2,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 2,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": [
+        {
+          "decision_id": "47df6e1e1ac243c68198587771aa1d2c",
+          "cost_route_seq": [
+            34
+          ],
+          "route_effect_seq": [
+            40
+          ],
+          "model_call_omitted": false
+        },
+        {
+          "decision_id": "f6082139d8284b88bb8c917ae929e8e7",
+          "cost_route_seq": [
+            122
+          ],
+          "route_effect_seq": [
+            128
+          ],
+          "model_call_omitted": false
+        }
+      ]
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-16938",
+      "run_required_public_check_count": 1,
+      "direct_submit_omitted_decisions": 1,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": "evidence_router_public_reproduction",
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": [
+        {
+          "decision_id": "b6474eccb1034f8a90cca3da68eef1c9",
+          "cost_route_seq": [
+            74
+          ],
+          "route_effect_seq": [
+            80
+          ],
+          "model_call_omitted": true
+        }
+      ]
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-17029",
+      "run_required_public_check_count": 1,
+      "direct_submit_omitted_decisions": 1,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": "evidence_router_public_reproduction",
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": [
+        {
+          "decision_id": "2eac40b045544877b31622c4b4dc526b",
+          "cost_route_seq": [
+            22
+          ],
+          "route_effect_seq": [
+            28
+          ],
+          "model_call_omitted": true
+        }
+      ]
+    },
+    {
+      "batch": "batch_2_n15",
+      "task_id": "django__django-9296",
+      "run_required_public_check_count": 0,
+      "direct_submit_omitted_decisions": 0,
+      "non_omitted_decisions": 0,
+      "exit_status": "Submitted",
+      "submission_origin": null,
+      "identity_valid": true,
+      "resolved": 1,
+      "decisions": []
+    }
+  ],
+  "post_hoc_descriptive_300s_deadline": {
+    "note": "Post-hoc descriptive threshold (resolved=1 and wall_seconds<=300s; full session wall time from sealed RUN p1_sessions.jsonl, denominator N=27 per arm).",
+    "django_v33_B4": {
+      "run_id": "RUN-20261123T025819Z-871adf",
+      "n": 27,
+      "resolved_within_limit": 21,
+      "limit_seconds": 300.0
+    },
+    "django_v33_B5": {
+      "run_id": "RUN-20261123T025819Z-11da32",
+      "n": 27,
+      "resolved_within_limit": 16,
+      "limit_seconds": 300.0
+    }
+  }
+}

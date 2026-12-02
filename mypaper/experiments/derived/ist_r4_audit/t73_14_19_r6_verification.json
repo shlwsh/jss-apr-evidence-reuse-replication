@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T07:21:17Z",
+  "generated_at": "2026-12-02T06:03:55Z",
   "t73_14_django_batches": {
     "inference_boundary": "post_expansion_exploratory_pooled_observation_not_confirmatory",
     "batches": {
@@ -72,7 +72,7 @@
   },
   "t73_15_early_submit_reachability": {
     "sealed_contract_commit": "fde410aa71a6bb345527a00858e8ef1683e315f3",
-    "code_dispatch_finding": "In native_execution.py, pre-model public verification (RUN_REQUIRED_PUBLIC_CHECK) and route-triggered early submission are dispatched strictly inside `if features['cost_router']:`. Consequently, B4 has early_submit=true in configuration.json, but because cost_router=false, the pre-model public-check and early-submit branch is unreachable during B4 repair steps (0 triggers).",
+    "code_dispatch_finding": "In native_execution.py, pre-model public verification (RUN_REQUIRED_PUBLIC_CHECK) and direct router submission (exit_status=Submitted, submission_origin=evidence_router_public_reproduction) are dispatched strictly inside `if features['cost_router']:`. When declared profile obligations pass, public reproduction is admitted and passes, and `git diff --binary HEAD` is non-empty, the controller writes the Submitted exit directly, emits route_effect(model_call_omitted=True), and ends the step without another LLM turn.",
     "arms": {
       "django_v33_B4": {
         "config_cost_router": false,
@@ -82,6 +82,16 @@
         "early_submit_via_route_reachable": false,
         "run_required_public_check_decisions": 0,
         "run_required_public_check_tasks": 0,
+        "early_submit_omitted_decisions": 0,
+        "early_submit_non_omitted_decisions": 0,
+        "early_submit_sessions": 0,
+        "early_submit_identity_valid_sessions": 0,
+        "early_submit_resolved_sessions": 0,
+        "diagnostics": {
+          "unmatched_decisions": 0,
+          "duplicate_effect_decisions": 0,
+          "outcome_mismatches": 0
+        },
         "route_action_counts": {
           "RUN_PROBE": 0,
           "REUSE_EVIDENCE": 0,
@@ -91,7 +101,6 @@
           "BLOCKED": 0
         },
         "route_effect_omission_basis_counts": {},
-        "early_submit_route_effect_count": 0,
         "stagnation_abort_count": 0
       },
       "django_v33_B5": {
@@ -102,6 +111,16 @@
         "early_submit_via_route_reachable": true,
         "run_required_public_check_decisions": 31,
         "run_required_public_check_tasks": 19,
+        "early_submit_omitted_decisions": 10,
+        "early_submit_non_omitted_decisions": 21,
+        "early_submit_sessions": 10,
+        "early_submit_identity_valid_sessions": 10,
+        "early_submit_resolved_sessions": 10,
+        "diagnostics": {
+          "unmatched_decisions": 0,
+          "duplicate_effect_decisions": 0,
+          "outcome_mismatches": 0
+        },
         "route_action_counts": {
           "RUN_PROBE": 129,
           "REUSE_EVIDENCE": 0,
@@ -111,7 +130,6 @@
           "BLOCKED": 0
         },
         "route_effect_omission_basis_counts": {},
-        "early_submit_route_effect_count": 0,
         "stagnation_abort_count": 0
       },
       "django_t68_A_no_abort": {
@@ -122,6 +140,16 @@
         "early_submit_via_route_reachable": false,
         "run_required_public_check_decisions": 0,
         "run_required_public_check_tasks": 0,
+        "early_submit_omitted_decisions": 0,
+        "early_submit_non_omitted_decisions": 0,
+        "early_submit_sessions": 0,
+        "early_submit_identity_valid_sessions": 0,
+        "early_submit_resolved_sessions": 0,
+        "diagnostics": {
+          "unmatched_decisions": 0,
+          "duplicate_effect_decisions": 0,
+          "outcome_mismatches": 0
+        },
         "route_action_counts": {
           "RUN_PROBE": 291,
           "REUSE_EVIDENCE": 0,
@@ -131,7 +159,6 @@
           "BLOCKED": 0
         },
         "route_effect_omission_basis_counts": {},
-        "early_submit_route_effect_count": 0,
         "stagnation_abort_count": 0
       },
       "django_t68_A_no_reuse": {
@@ -142,6 +169,16 @@
         "early_submit_via_route_reachable": true,
         "run_required_public_check_decisions": 40,
         "run_required_public_check_tasks": 22,
+        "early_submit_omitted_decisions": 10,
+        "early_submit_non_omitted_decisions": 30,
+        "early_submit_sessions": 10,
+        "early_submit_identity_valid_sessions": 10,
+        "early_submit_resolved_sessions": 9,
+        "diagnostics": {
+          "unmatched_decisions": 0,
+          "duplicate_effect_decisions": 0,
+          "outcome_mismatches": 0
+        },
         "route_action_counts": {
           "RUN_PROBE": 137,
           "REUSE_EVIDENCE": 0,
@@ -151,7 +188,6 @@
           "BLOCKED": 0
         },
         "route_effect_omission_basis_counts": {},
-        "early_submit_route_effect_count": 0,
         "stagnation_abort_count": 0
       },
       "django_t68_B3_fixed": {
@@ -162,6 +198,16 @@
         "early_submit_via_route_reachable": true,
         "run_required_public_check_decisions": 37,
         "run_required_public_check_tasks": 22,
+        "early_submit_omitted_decisions": 10,
+        "early_submit_non_omitted_decisions": 27,
+        "early_submit_sessions": 10,
+        "early_submit_identity_valid_sessions": 10,
+        "early_submit_resolved_sessions": 10,
+        "diagnostics": {
+          "unmatched_decisions": 0,
+          "duplicate_effect_decisions": 0,
+          "outcome_mismatches": 0
+        },
         "route_action_counts": {
           "RUN_PROBE": 144,
           "REUSE_EVIDENCE": 0,
@@ -171,8 +217,22 @@
           "BLOCKED": 0
         },
         "route_effect_omission_basis_counts": {},
-        "early_submit_route_effect_count": 0,
         "stagnation_abort_count": 0
+      }
+    },
+    "post_hoc_descriptive_300s_deadline": {
+      "note": "Post-hoc descriptive threshold (resolved=1 and wall_seconds<=300s; full session wall time from sealed RUN p1_sessions.jsonl, denominator N=27 per arm).",
+      "django_v33_B4": {
+        "run_id": "RUN-20261123T025819Z-871adf",
+        "n": 27,
+        "resolved_within_limit": 21,
+        "limit_seconds": 300.0
+      },
+      "django_v33_B5": {
+        "run_id": "RUN-20261123T025819Z-11da32",
+        "n": 27,
+        "resolved_within_limit": 16,
+        "limit_seconds": 300.0
       }
     }
   },

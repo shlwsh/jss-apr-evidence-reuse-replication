@@ -3,13 +3,13 @@
   "artifact_id": "fig_ist_3_ablation",
   "artifact_type": "figure",
   "artifact_path": "paper/figures/ist/fig_ist_3_ablation.pdf",
-  "artifact_sha256": "652927325333537721554057cf5b9b06a8edb0fc308b54b0381b3b6cd04235a8",
+  "artifact_sha256": "323375b6b8912a2c893b887665e20ee852ed58cf4cf15328a4bb30e9d2771f5f",
   "png_sha256": "d7163ad239a54c9d48680ae9989725c99e84035ecfd70acc9ba075510671804a",
   "dpi": 300,
-  "generated_at": "2026-12-01T09:40:46Z",
+  "generated_at": "2026-12-02T06:06:11Z",
   "generator": {
     "path": "experiments/scripts/generate_ist_paper_artifacts.py",
-    "commit": "81502eeb6b55cc2d7bf864db074c554b7ebb17d6",
+    "commit": "c947a16aaa0bb93e78f2e03e32ba428194fb5cf6",
     "version": "3.0-r4-portable"
   },
   "inputs": [

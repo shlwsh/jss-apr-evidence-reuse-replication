@@ -1,7 +1,7 @@
 {
   "title": "Replication Package v2.0: Trading Local Verification Time for Lower LLM API Cost in Repository-Level Automated Program Repair",
   "upload_type": "dataset",
-  "description": "Standalone offline replication package (v2.0.0) extending v1.0.0 (9 sealed historical P1 runs across 214 sessions) with phase-separated R4/R6 audit summaries, per-task paired statistics recomputation scripts (Django 12+15+27 batches, SymPy N=16, exploratory Sphinx N=20, Django v34 variants N=27, and Qwen3.8-27B N=27), portable LaTeX macro and figure generators with provenance sidecars, and the full IST manuscript sources. Licensing: MIT (code) and CC-BY-4.0 (data/derived artifacts).",
+  "description": "Standalone offline replication package (v2.0.1) for the IST submission, extending v1.0.0 (9 sealed historical P1 runs across 214 sessions) and v2.0.0 with decision-ID-linked direct router submission traces (t73_22_early_submit_trace.json: 31 public checks across 19 tasks, 10 direct submissions all resolved in B5 vs 0 in B4), post-hoc 300 s deadline diagnostics (21/27 B4 vs 16/27 B5), standalone paired statistics recomputation (recompute_ist_v2_stats.py), portable 194-macro & 5-figure generator with provenance, and full IST manuscript sources.",
   "creators": [
     {
       "name": "Shi, Honglei",
@@ -24,5 +24,5 @@
   "license": "cc-by-4.0",
   "access_right": "open",
   "language": "eng",
-  "version": "2.0.0"
+  "version": "2.0.1"
 }

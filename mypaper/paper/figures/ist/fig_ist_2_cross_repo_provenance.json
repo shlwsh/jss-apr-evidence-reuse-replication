@@ -3,13 +3,13 @@
   "artifact_id": "fig_ist_2_cross_repo",
   "artifact_type": "figure",
   "artifact_path": "paper/figures/ist/fig_ist_2_cross_repo.pdf",
-  "artifact_sha256": "b8a54a1b87d062f50a20fda5b8c6e518712093b30060654655ff8446c101aaed",
+  "artifact_sha256": "399881e6f89d5a928ec461758ac600cd39df13269ce3906e379ffb137066b2ec",
   "png_sha256": "f80065d70d2f7543c3aa18cf9d66ff668a19b8f1b8d067b1df00b03ffc68eec3",
   "dpi": 300,
-  "generated_at": "2026-12-01T09:40:46Z",
+  "generated_at": "2026-12-02T06:06:11Z",
   "generator": {
     "path": "experiments/scripts/generate_ist_paper_artifacts.py",
-    "commit": "81502eeb6b55cc2d7bf864db074c554b7ebb17d6",
+    "commit": "c947a16aaa0bb93e78f2e03e32ba428194fb5cf6",
     "version": "3.0-r4-portable"
   },
   "inputs": [
